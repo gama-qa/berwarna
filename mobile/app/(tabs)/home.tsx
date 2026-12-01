@@ -1,0 +1,174 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+
+import { Button } from '@/components/Button';
+import { HistoryRow } from '@/components/HistoryRow';
+import { Illustration } from '@/components/Illustration';
+import { useProfile } from '@/components/ProfileProvider';
+import { Screen } from '@/components/Screen';
+import { Wordmark } from '@/components/Wordmark';
+import { PROFILES } from '@/constants/profiles';
+import { colors, MIN_TOUCH, radius, spacing, type } from '@/constants/theme';
+import { statusLabel, useModelState } from '@/services/modelManager';
+import { getHistory } from '@/services/storage';
+import type { HistoryItem } from '@/types';
+
+export default function HomeScreen() {
+  const router = useRouter();
+  const { profile } = useProfile();
+  const [history, setHistory] = useState<HistoryItem[]>([]);
+  const model = useModelState();
+
+  useFocusEffect(
+    useCallback(() => {
+      getHistory().then(setHistory).catch(() => setHistory([]));
+    }, []),
+  );
+
+  const profileInfo = PROFILES[profile];
+  const aiReady = model.status === 'ready';
+
+  return (
+    <Screen edges={['top', 'left', 'right']}>
+      <View style={styles.header}>
+        <Wordmark size={26} />
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Profil penglihatan warna: ${profileInfo.shortLabel}. Ketuk untuk mengubah.`}
+          onPress={() => router.push({ pathname: '/profile', params: { stage: 'select' } })}
+          style={({ pressed }) => [styles.profileChip, pressed && styles.pressed]}
+        >
+          <Ionicons name="eye-outline" size={18} color={colors.ink} />
+          <Text style={[type.caption, type.strong, styles.chipText]} numberOfLines={2}>
+            {profileInfo.shortLabel}
+          </Text>
+        </Pressable>
+      </View>
+
+      <View style={styles.intro}>
+        <Text style={type.label}>Teman warnamu sehari-hari.</Text>
+        <Text style={type.display} accessibilityRole="header">
+          Apa warna benda di sekitarmu?
+        </Text>
+      </View>
+
+      <View style={styles.hero}>
+        <Illustration name="homeHero" size={210} style={styles.heroArt} />
+        <Text style={[type.section, styles.heroTitle]}>Arahkan, potret, dan dengar nama warnanya.</Text>
+        <Button
+          label="Pindai warna"
+          icon="scan"
+          variant="dark"
+          onPress={() => router.push('/scanner')}
+          accessibilityHint="Membuka kamera untuk memindai warna benda"
+        />
+      </View>
+
+      <View style={styles.section}>
+        <View style={styles.sectionHeader}>
+          <Text style={type.section} accessibilityRole="header">
+            Terakhir dipindai
+          </Text>
+          {history.length > 0 ? (
+            <Pressable accessibilityRole="button" accessibilityLabel="Lihat semua riwayat" onPress={() => router.navigate('/history')} style={styles.linkButton}>
+              <Text style={styles.link}>Lihat semua</Text>
+            </Pressable>
+          ) : null}
+        </View>
+        {history.length > 0 ? (
+          <View style={styles.list}>
+            {history.slice(0, 3).map((item) => (
+              <HistoryRow key={item.id} item={item} compact />
+            ))}
+          </View>
+        ) : (
+          <View style={styles.empty}>
+            <View style={styles.emptySwatches} accessible={false} importantForAccessibility="no-hide-descendants">
+              <View style={[styles.emptySwatch, { backgroundColor: colors.sky }]} />
+              <View style={[styles.emptySwatch, styles.emptySwatchMid, { backgroundColor: colors.peach }]} />
+              <View style={[styles.emptySwatch, { backgroundColor: colors.sage }]} />
+            </View>
+            <View style={styles.flex}>
+              <Text style={type.heading}>Belum ada warna yang dipindai.</Text>
+              <Text style={type.caption}>Mulai kenali warna benda di sekitarmu.</Text>
+            </View>
+          </View>
+        )}
+      </View>
+
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={
+          aiReady
+            ? 'AI siap dan berjalan di ponselmu, juga tanpa internet. Ketuk untuk melihat detail.'
+            : `${statusLabel(model)}. Warna tetap bisa dikenali tanpa AI. Ketuk untuk menyiapkan AI.`
+        }
+        onPress={() =>
+          model.status === 'not_installed' || model.status === 'downloading' || model.status === 'paused'
+            ? router.push({ pathname: '/model-setup', params: { from: 'settings' } })
+            : router.navigate('/settings')
+        }
+        style={({ pressed }) => [styles.aiRow, pressed && styles.pressed]}
+      >
+        <Ionicons name={aiReady ? 'sparkles-outline' : 'color-palette-outline'} size={20} color={colors.ink} />
+        <View style={styles.flex}>
+          <Text style={[type.caption, type.strong, { color: colors.ink }]}>
+            {aiReady ? 'AI di ponsel siap' : statusLabel(model)}
+          </Text>
+          <Text style={type.caption}>
+            {aiReady ? 'Berjalan di ponselmu, juga tanpa internet.' : 'Warna tetap bisa dikenali tanpa AI dan tanpa internet.'}
+          </Text>
+        </View>
+        <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
+      </Pressable>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.md },
+  profileChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    minHeight: MIN_TOUCH,
+    maxWidth: '55%',
+    paddingHorizontal: spacing.md,
+    borderRadius: radius.pill,
+    backgroundColor: colors.surface,
+  },
+  chipText: { color: colors.ink, flexShrink: 1 },
+  pressed: { opacity: 0.75 },
+  intro: { gap: spacing.sm, marginTop: spacing.sm },
+  hero: {
+    backgroundColor: colors.primary,
+    borderRadius: radius.xl,
+    padding: spacing.lg,
+    paddingTop: spacing.sm,
+    gap: spacing.md,
+    overflow: 'hidden',
+  },
+  heroArt: { alignSelf: 'flex-end', marginRight: -spacing.md, marginBottom: -spacing.md },
+  heroTitle: { color: colors.primaryText, maxWidth: 300 },
+  section: { gap: spacing.md, marginTop: spacing.sm },
+  sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  list: { gap: spacing.md },
+  linkButton: { minHeight: MIN_TOUCH, justifyContent: 'center', paddingLeft: spacing.sm },
+  link: { ...type.body, ...type.strong, textDecorationLine: 'underline' },
+  empty: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  emptySwatches: { flexDirection: 'row' },
+  emptySwatch: { width: 30, height: 44, borderRadius: radius.sm, borderWidth: 2, borderColor: colors.canvas },
+  emptySwatchMid: { marginHorizontal: -10, transform: [{ rotate: '-8deg' }] },
+  aiRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.ms,
+    minHeight: MIN_TOUCH,
+    padding: spacing.md,
+    borderRadius: radius.lg,
+    backgroundColor: colors.surface,
+  },
+  flex: { flex: 1 },
+});

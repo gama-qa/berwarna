@@ -1,12 +1,13 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Image, Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
+import { ActivityIndicator, Animated, Image, Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { useProfile } from '@/components/ProfileProvider';
 import { QualityBadge } from '@/components/QualityBadge';
 import { Screen } from '@/components/Screen';
+import { useReducedMotion } from '@/components/useReducedMotion';
 import { PERSONAL_VARIATION_NOTE, PROFILES } from '@/constants/profiles';
 import { colors, MIN_TOUCH, radius, spacing, type } from '@/constants/theme';
 import { roiToContainBox, type Size } from '@/services/roi';
@@ -46,6 +47,9 @@ export default function ResultScreen() {
   const [speechNote, setSpeechNote] = useState<string | null>(null);
   const [imageBox, setImageBox] = useState<Size | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const reducedMotion = useReducedMotion();
+  const appear = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     if (!photo) return;
@@ -95,6 +99,12 @@ export default function ResultScreen() {
   }, []);
 
   const color = scanState.kind === 'done' ? scanState.scan.color : null;
+
+  useEffect(() => {
+    if (!color) return appear.setValue(0);
+    if (reducedMotion) appear.setValue(1);
+    else Animated.timing(appear, { toValue: 1, duration: 220, useNativeDriver: true }).start();
+  }, [color, appear, reducedMotion]);
   const explanation =
     explainState.kind === 'done' ? explainState.result.explanation : color ? localExplanation(color) : '';
   const note = explainState.kind === 'done' ? explainState.result.personalized_note : null;
@@ -158,7 +168,7 @@ export default function ResultScreen() {
 
   if (!photo) {
     return (
-      <Screen footer={<Button label="Pindai Warna" icon="scan-outline" onPress={() => router.replace('/scanner')} />}>
+      <Screen footer={<Button label="Pindai warna" icon="scan" onPress={() => router.replace('/scanner')} />}>
         <Text style={type.title}>Belum ada foto untuk dianalisis</Text>
         <Text style={type.bodySecondary}>Ambil foto benda terlebih dahulu.</Text>
       </Screen>
@@ -176,101 +186,116 @@ export default function ResultScreen() {
       footer={
         scanState.kind === 'done' ? (
           <>
-            <Button
-              label={speaking ? 'Hentikan suara' : 'Dengarkan'}
-              icon={speaking ? 'stop-circle-outline' : 'volume-high-outline'}
-              variant="secondary"
-              onPress={speak}
-            />
             <View style={styles.row}>
-              <Button label="Pindai ulang" icon="camera-outline" onPress={rescan} style={styles.flex} />
+              <Button
+                label={speaking ? 'Hentikan' : 'Dengarkan'}
+                icon={speaking ? 'stop-circle-outline' : 'volume-high-outline'}
+                variant="secondary"
+                onPress={speak}
+                accessibilityHint="Membacakan nama warna dan penjelasannya"
+                style={styles.flex}
+              />
               <Button
                 label={saved ? 'Tersimpan' : 'Simpan'}
                 icon={saved ? 'checkmark' : 'bookmark-outline'}
                 variant="secondary"
                 disabled={saved || explainState.kind === 'loading'}
                 onPress={save}
+                accessibilityHint="Menyimpan hasil ke riwayat, tanpa foto"
                 style={styles.flex}
               />
             </View>
+            <Button label="Pindai lagi" icon="scan" onPress={rescan} />
           </>
         ) : scanState.kind === 'error' ? (
           <View style={styles.row}>
             <Button label="Coba lagi" icon="refresh" onPress={() => setAttempt((n) => n + 1)} style={styles.flex} />
-            <Button label="Pindai ulang" variant="secondary" onPress={rescan} style={styles.flex} />
+            <Button label="Pindai lagi" variant="secondary" onPress={rescan} style={styles.flex} />
           </View>
         ) : undefined
       }
     >
       <View style={styles.header}>
         <Pressable accessibilityRole="button" accessibilityLabel="Kembali ke beranda" onPress={goHome} style={styles.back}>
-          <Ionicons name="arrow-back" size={24} color={colors.text} />
+          <Ionicons name="arrow-back" size={24} color={colors.ink} />
         </Pressable>
         <Text style={type.heading} accessibilityRole="header">
           Hasil pindai
         </Text>
       </View>
 
-      <View style={styles.photo} onLayout={onImageLayout}>
-        <Image
-          source={{ uri: photo.uri }}
-          style={StyleSheet.absoluteFill}
-          resizeMode="contain"
-          accessibilityLabel="Foto benda yang dipindai, dengan kotak area warna"
-        />
-        {roiBox ? <View pointerEvents="none" style={[styles.roi, roiBox]} /> : null}
+      <View>
+        <View style={styles.photo} onLayout={onImageLayout}>
+          <Image
+            source={{ uri: photo.uri }}
+            style={StyleSheet.absoluteFill}
+            resizeMode="contain"
+            accessibilityLabel="Foto benda yang dipindai, dengan kotak area warna"
+          />
+          {roiBox ? <View pointerEvents="none" style={[styles.roi, roiBox]} /> : null}
+        </View>
+        {color ? (
+          <View
+            style={[styles.bigSwatch, { backgroundColor: color.measured_hex }]}
+            accessible={false}
+            importantForAccessibility="no"
+          />
+        ) : null}
       </View>
 
       {scanState.kind === 'loading' ? (
         <View style={styles.loading} accessibilityLiveRegion="polite">
-          <ActivityIndicator color={colors.text} />
+          <ActivityIndicator color={colors.ink} />
           <Text style={type.body}>Mengukur warna…</Text>
         </View>
       ) : null}
 
       {scanState.kind === 'error' ? (
         <View style={styles.errorBox} accessibilityLiveRegion="assertive">
-          <Ionicons name="alert-circle-outline" size={22} color={colors.danger} />
+          <Ionicons name="alert-circle-outline" size={22} color={colors.error} />
           <Text style={[type.body, styles.flex]}>{scanState.message}</Text>
         </View>
       ) : null}
 
       {color ? (
-        <>
-          <View style={styles.colorBlock} accessible accessibilityLiveRegion="polite"
-            accessibilityLabel={`Warna terukur: ${color.color_name}. Kelompok warna ${color.family}. Kode ${color.measured_hex}.${objectName ? ` Objek: ${objectName}.` : ''}`}
+        <Animated.View style={[styles.result, { opacity: appear }]}>
+          <View
+            style={styles.colorBlock}
+            accessible
+            accessibilityLiveRegion="polite"
+            accessibilityLabel={`Warna terukur: ${color.color_name}. Kelompok warna ${color.family}.${objectName ? ` Objek: ${objectName}.` : ''}`}
           >
-            <Text style={type.label}>WARNA TERUKUR</Text>
+            <Text style={type.label}>Warna terukur</Text>
             <Text style={styles.colorName}>{color.color_name}</Text>
-            {objectName ? <Text style={type.bodySecondary}>Objek: {objectName}</Text> : null}
+            <Text style={type.bodySecondary}>
+              Kelompok warna {color.family}
+              {objectName ? ` · ${objectName}` : ''}
+            </Text>
           </View>
 
-          <View style={styles.swatchRow}>
-            <View style={[styles.swatch, { backgroundColor: color.measured_hex }]} />
-            <View style={styles.flex}>
-              <Text style={type.body}>Kelompok warna: {color.family}</Text>
-              <Text style={type.caption}>Kode warna {color.measured_hex}</Text>
+          {color.quality.level !== 'good' ? (
+            <View style={styles.warning} accessible accessibilityLiveRegion="polite">
+              <QualityBadge level={color.quality.level} />
+              {color.quality.warnings.map((warning) => (
+                <Text key={warning.code} style={type.body}>
+                  {warning.message}
+                </Text>
+              ))}
+              <Text style={type.caption}>Ketuk “Pindai lagi” untuk memotret ulang dengan cahaya yang lebih baik.</Text>
             </View>
-          </View>
+          ) : null}
 
-          <View style={styles.qualityBlock}>
-            <QualityBadge level={color.quality.level} />
-            {color.quality.warnings.map((warning) => (
-              <Text key={warning.code} style={type.bodySecondary}>
-                • {warning.message}
-              </Text>
-            ))}
-          </View>
-
-          <View style={styles.section}>
+          <View style={styles.explainCard}>
             <View style={styles.sectionHeader}>
-              <Text style={type.label}>PENJELASAN</Text>
+              <Text style={type.section} accessibilityRole="header">
+                Penjelasan untukmu
+              </Text>
               <SourceTag state={explainState} />
             </View>
 
             {explainState.kind === 'loading' ? (
               <View style={styles.loading} accessibilityLiveRegion="polite">
-                <ActivityIndicator color={colors.text} />
+                <ActivityIndicator color={colors.ink} />
                 <Text style={[type.bodySecondary, styles.flex]}>
                   AI di ponselmu sedang mengenali objek. Ini bisa memakan waktu beberapa puluh detik. Nama warna di atas
                   sudah bisa digunakan.
@@ -281,14 +306,14 @@ export default function ResultScreen() {
                 <Text style={styles.explanationText}>{explanation}</Text>
                 {note ? (
                   <View style={styles.noteBox}>
-                    <Text style={type.label}>UNTUK PROFIL {PROFILES[profile].shortLabel.toUpperCase()}</Text>
+                    <Text style={type.label}>Untuk profil {PROFILES[profile].shortLabel}</Text>
                     <Text style={type.body}>{note}</Text>
                     <Text style={type.caption}>{PERSONAL_VARIATION_NOTE}</Text>
                   </View>
                 ) : null}
                 {recommendation ? (
                   <View style={styles.recommendation}>
-                    <Ionicons name="bulb-outline" size={20} color={colors.text} />
+                    <Ionicons name="bulb-outline" size={20} color={colors.ink} />
                     <Text style={[type.body, styles.flex]}>{recommendation}</Text>
                   </View>
                 ) : null}
@@ -298,7 +323,7 @@ export default function ResultScreen() {
                       Penjelasan di atas dibuat dari templat otomatis, bukan oleh AI ({explainState.result.fallback_reason}).
                     </Text>
                     {explainState.result.fallback_reason === 'AI di perangkat belum dipasang' ? (
-                      <Pressable accessibilityRole="button" onPress={() => router.push('/settings')} style={styles.linkButton}>
+                      <Pressable accessibilityRole="button" onPress={() => router.navigate('/settings')} style={styles.linkButton}>
                         <Text style={styles.link}>Pasang AI di perangkat</Text>
                       </Pressable>
                     ) : null}
@@ -313,21 +338,47 @@ export default function ResultScreen() {
             )}
           </View>
 
-          {color.alternatives.length > 0 ? (
-            <View style={styles.section}>
-              <Text style={type.label}>WARNA TERDEKAT LAINNYA</Text>
-              <Text style={type.body}>{color.alternatives.map((alt) => alt.name_id).join(', ')}</Text>
-            </View>
-          ) : null}
+          <View>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityState={{ expanded: detailsOpen }}
+              accessibilityLabel="Detail warna"
+              onPress={() => setDetailsOpen((open) => !open)}
+              style={styles.detailsToggle}
+            >
+              <Text style={[type.body, type.strong, styles.flex]}>Detail warna</Text>
+              <Ionicons name={detailsOpen ? 'chevron-up' : 'chevron-down'} size={20} color={colors.ink} />
+            </Pressable>
+            {detailsOpen ? (
+              <View style={styles.details}>
+                <DetailRow label="Kode HEX" value={color.measured_hex} />
+                <DetailRow label="RGB" value={color.measured_rgb.join(', ')} />
+                <DetailRow label="Kelompok warna" value={color.family} />
+                {color.alternatives.length > 0 ? (
+                  <DetailRow label="Warna terdekat lainnya" value={color.alternatives.map((alt) => alt.name_id).join(', ')} />
+                ) : null}
+                <QualityBadge level={color.quality.level} />
+              </View>
+            ) : null}
+          </View>
 
           <Text style={type.caption}>
             Warna dari kamera dipengaruhi pencahayaan dan bisa sedikit berbeda dari warna asli benda. Nama warna adalah
             perkiraan terdekat.
           </Text>
           {speechNote ? <Text style={type.caption}>{speechNote}</Text> : null}
-        </>
+        </Animated.View>
       ) : null}
     </Screen>
+  );
+}
+
+function DetailRow({ label, value }: { label: string; value: string }) {
+  return (
+    <View style={styles.detailRow} accessible accessibilityLabel={`${label}: ${value}`}>
+      <Text style={[type.caption, styles.detailLabel]}>{label}</Text>
+      <Text style={[type.body, type.strong, styles.detailValue]}>{value}</Text>
+    </View>
   );
 }
 
@@ -335,7 +386,7 @@ function SourceTag({ state }: { state: ExplainState }) {
   if (state.kind === 'done' && state.result.source === 'ai') {
     return (
       <View style={styles.tag}>
-        <Ionicons name="sparkles-outline" size={14} color={colors.text} />
+        <Ionicons name="sparkles-outline" size={14} color={colors.ink} />
         <Text style={styles.tagText}>AI di perangkat · {state.result.model}</Text>
       </View>
     );
@@ -343,7 +394,7 @@ function SourceTag({ state }: { state: ExplainState }) {
   if (state.kind === 'done' || state.kind === 'local') {
     return (
       <View style={styles.tag}>
-        <Ionicons name="document-text-outline" size={14} color={colors.text} />
+        <Ionicons name="document-text-outline" size={14} color={colors.ink} />
         <Text style={styles.tagText}>Templat otomatis</Text>
       </View>
     );
@@ -355,32 +406,39 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   back: { width: MIN_TOUCH, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center', marginLeft: -spacing.sm },
   photo: {
-    height: 220,
-    borderRadius: radius.lg,
+    height: 280,
+    borderRadius: radius.xl,
     overflow: 'hidden',
     backgroundColor: '#1A1A1A',
   },
-  roi: { position: 'absolute', borderWidth: 3, borderColor: '#FFFFFF', borderRadius: 6 },
+  roi: { position: 'absolute', borderWidth: 3, borderColor: '#FFFFFF', borderRadius: 6, boxShadow: '0 0 0 1.5px rgba(0,0,0,0.55)' },
+  bigSwatch: {
+    position: 'absolute',
+    right: spacing.lg,
+    bottom: -36,
+    width: 80,
+    height: 80,
+    borderRadius: radius.lg,
+    borderWidth: 4,
+    borderColor: colors.canvas,
+  },
+  result: { gap: spacing.lg },
   loading: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   errorBox: {
     flexDirection: 'row',
     gap: spacing.sm,
     padding: spacing.md,
     borderRadius: radius.md,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.danger,
+    backgroundColor: colors.warningSurface,
   },
-  colorBlock: { gap: spacing.xs },
-  colorName: { ...type.display, fontSize: 44, lineHeight: 52 },
-  swatchRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  swatch: { width: 64, height: 64, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border },
-  qualityBlock: { gap: spacing.sm },
-  section: { gap: spacing.md, paddingTop: spacing.lg, borderTopWidth: 1, borderTopColor: colors.border },
-  sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: spacing.sm },
+  colorBlock: { gap: spacing.xs, paddingRight: 96 },
+  colorName: { ...type.display, fontSize: 40, lineHeight: 46 },
+  warning: { gap: spacing.sm, padding: spacing.md, borderRadius: radius.lg, backgroundColor: colors.warningSurface },
+  explainCard: { gap: spacing.md, padding: spacing.lg, borderRadius: radius.lg, backgroundColor: colors.surface },
+  sectionHeader: { gap: spacing.sm, alignItems: 'flex-start' },
   explanation: { gap: spacing.md },
-  explanationText: { ...type.body, fontSize: 18, lineHeight: 27 },
-  noteBox: { gap: spacing.xs, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
+  explanationText: { ...type.body, fontSize: 18, lineHeight: 28 },
+  noteBox: { gap: spacing.xs, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.canvas },
   recommendation: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' },
   tag: {
     flexDirection: 'row',
@@ -389,12 +447,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     paddingVertical: 4,
     borderRadius: radius.pill,
-    backgroundColor: colors.accent,
+    backgroundColor: colors.canvas,
   },
-  tagText: { fontSize: 12, fontWeight: '600', color: colors.text },
+  tagText: { ...type.caption, fontSize: 12, lineHeight: 16, ...type.strong, color: colors.ink },
+  detailsToggle: { flexDirection: 'row', alignItems: 'center', minHeight: MIN_TOUCH, gap: spacing.sm },
+  details: { gap: spacing.ms, paddingTop: spacing.sm },
+  detailRow: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.md },
+  detailLabel: { width: '40%' },
+  detailValue: { flex: 1, textAlign: 'right' },
   row: { flexDirection: 'row', gap: spacing.sm },
   flex: { flex: 1 },
   fallbackNote: { gap: spacing.xs },
   linkButton: { minHeight: MIN_TOUCH, justifyContent: 'center', alignSelf: 'flex-start' },
-  link: { fontSize: 15, fontWeight: '600', textDecorationLine: 'underline', color: colors.text },
+  link: { ...type.body, ...type.strong, textDecorationLine: 'underline' },
 });

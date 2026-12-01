@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Disclaimer } from '@/components/Disclaimer';
+import { ProgressIndicator } from '@/components/ProgressIndicator';
 import { useProfile } from '@/components/ProfileProvider';
 import { Screen } from '@/components/Screen';
 import { SCREENING_DISCLAIMER } from '@/constants/profiles';
@@ -55,7 +56,7 @@ export default function ScreeningScreen() {
           </>
         }
       >
-        <Text style={type.label}>PROFIL PENGLIHATAN WARNA</Text>
+        <Text style={type.label}>Profil penglihatan warna</Text>
         <Text style={type.title} accessibilityRole="header">
           Sesuaikan Berwarna dengan penglihatanmu
         </Text>
@@ -76,15 +77,17 @@ export default function ScreeningScreen() {
             <Button label={index + 1 < pairs.length ? 'Lanjut' : 'Lihat ringkasan'} icon="arrow-forward" onPress={next} />
           ) : (
             <>
-              <Button label="Tampak berbeda" onPress={() => answer('different')} />
+              {/* Equal weight for both answers so the styling never suggests the "right" one. */}
+              <Button label="Tampak berbeda" variant="secondary" onPress={() => answer('different')} />
               <Button label="Tampak mirip" variant="secondary" onPress={() => answer('similar')} />
             </>
           )
         }
       >
-        <Text style={type.label}>
-          SIMULASI DEMONSTRASI · {index + 1} DARI {pairs.length}
-        </Text>
+        <View style={styles.progressRow}>
+          <ProgressIndicator current={index} total={pairs.length} />
+          <Text style={type.label}>Simulasi demonstrasi</Text>
+        </View>
         <Text style={type.title} accessibilityRole="header">
           Apakah kedua kotak ini tampak berbeda warnanya?
         </Text>
@@ -124,7 +127,7 @@ export default function ScreeningScreen() {
         </>
       }
     >
-      <Text style={type.label}>SIMULASI SELESAI</Text>
+      <Text style={type.label}>Simulasi selesai</Text>
       <Text style={type.title} accessibilityRole="header">
         Kamu menandai {similarCount} dari {pairs.length} pasangan sebagai tampak mirip.
       </Text>
@@ -141,6 +144,7 @@ export default function ScreeningScreen() {
 }
 
 const styles = StyleSheet.create({
+  progressRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
   pairRow: { flexDirection: 'row', gap: spacing.md },
   pairItem: { flex: 1, gap: spacing.sm },
   swatch: {

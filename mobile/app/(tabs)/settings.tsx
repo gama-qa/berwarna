@@ -1,7 +1,6 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { useProfile } from '@/components/ProfileProvider';
@@ -15,7 +14,7 @@ import {
   MODEL_TOTAL_BYTES,
 } from '@/constants/model';
 import { PROFILES } from '@/constants/profiles';
-import { colors, MIN_TOUCH, spacing, type } from '@/constants/theme';
+import { colors, radius, spacing, type } from '@/constants/theme';
 import { formatBytes } from '@/services/format';
 import {
   cancelInstall,
@@ -89,23 +88,27 @@ export default function SettingsScreen() {
   };
 
   return (
-    <Screen>
-      <View style={styles.header}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Kembali"
-          onPress={() => (router.canGoBack() ? router.back() : router.replace('/home'))}
-          style={styles.back}
-        >
-          <Ionicons name="arrow-back" size={24} color={colors.text} />
-        </Pressable>
-        <Text style={type.title} accessibilityRole="header">
-          Pengaturan
-        </Text>
+    <Screen edges={['top', 'left', 'right']}>
+      <Text style={type.title} accessibilityRole="header">
+        Profil
+      </Text>
+
+      <View style={styles.card}>
+        <Text style={type.label}>Profil penglihatan warna</Text>
+        <Text style={type.section}>{PROFILES[profile].label}</Text>
+        <Text style={type.bodySecondary}>{PROFILES[profile].description}</Text>
+        <Button
+          label="Ubah profil"
+          variant="secondary"
+          icon="eye-outline"
+          onPress={() => router.push({ pathname: '/profile', params: { stage: 'select' } })}
+        />
       </View>
 
-      <View style={styles.section}>
-        <Text style={type.label}>AI DI PERANGKAT</Text>
+      <View style={styles.card}>
+        <Text style={type.section} accessibilityRole="header">
+          AI di perangkat
+        </Text>
         <Row label="Status" value={statusLabel(state)} />
         <Row label="Model" value={`${MODEL_DISPLAY_NAME} (${MODEL_LICENSE})`} />
         <Row label="Ukuran terpasang" value={disk && disk.installed > 0 ? formatBytes(disk.installed) : '–'} />
@@ -175,19 +178,8 @@ export default function SettingsScreen() {
         </View>
       </View>
 
-      <View style={styles.section}>
-        <Text style={type.label}>PROFIL DAN RIWAYAT</Text>
-        <Button
-          label={`Profil: ${PROFILES[profile].shortLabel}`}
-          variant="secondary"
-          icon="eye-outline"
-          onPress={() => router.push({ pathname: '/profile', params: { stage: 'select' } })}
-        />
-        <Button label="Riwayat pindai" variant="secondary" icon="time-outline" onPress={() => router.push('/history')} />
-      </View>
-
-      <View style={styles.section}>
-        <Text style={type.label}>TENTANG</Text>
+      <View style={styles.about}>
+        <Text style={type.label}>Tentang Berwarna</Text>
         <Text style={type.caption}>
           Berwarna adalah prototipe aksesibilitas. Pengenalan warna dan AI berjalan sepenuhnya di ponselmu; foto tidak
           dikirim ke mana pun dan tidak disimpan. Nama warna adalah perkiraan terdekat dan bukan untuk keperluan medis.
@@ -210,12 +202,11 @@ function Row({ label, value }: { label: string; value: string }) {
 }
 
 const styles = StyleSheet.create({
-  header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  back: { width: MIN_TOUCH, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center', marginLeft: -spacing.sm },
-  section: { gap: spacing.md, paddingTop: spacing.lg, borderTopWidth: 1, borderTopColor: colors.border },
+  card: { gap: spacing.ms, padding: spacing.lg, borderRadius: radius.lg, backgroundColor: colors.surface },
+  about: { gap: spacing.sm, paddingHorizontal: spacing.xs },
   row: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.md, flexWrap: 'wrap' },
   rowLabel: { flexShrink: 1 },
-  rowValue: { fontWeight: '600', textAlign: 'right', flexShrink: 1 },
+  rowValue: { ...type.strong, textAlign: 'right', flexShrink: 1 },
   actions: { gap: spacing.sm, paddingTop: spacing.sm },
-  error: { ...type.body, color: colors.danger },
+  error: { ...type.body, color: colors.error },
 });

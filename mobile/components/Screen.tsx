@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
 import { colors, spacing } from '@/constants/theme';
 
@@ -10,11 +10,15 @@ interface ScreenProps {
   footer?: ReactNode;
   scroll?: boolean;
   contentStyle?: StyleProp<ViewStyle>;
+  /** Tab screens drop 'bottom': the tab bar owns the bottom inset. */
+  edges?: Edge[];
 }
 
-export function Screen({ children, footer, scroll = true, contentStyle }: ScreenProps) {
+const ALL_EDGES: Edge[] = ['top', 'bottom', 'left', 'right'];
+
+export function Screen({ children, footer, scroll = true, contentStyle, edges = ALL_EDGES }: ScreenProps) {
   return (
-    <SafeAreaView style={styles.safe} edges={['top', 'bottom', 'left', 'right']}>
+    <SafeAreaView style={styles.safe} edges={edges}>
       {scroll ? (
         <ScrollView contentContainerStyle={[styles.content, contentStyle]} keyboardShouldPersistTaps="handled">
           {children}
@@ -28,16 +32,14 @@ export function Screen({ children, footer, scroll = true, contentStyle }: Screen
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.background },
-  content: { paddingHorizontal: spacing.lg, paddingTop: spacing.lg, paddingBottom: spacing.xl, gap: spacing.lg },
+  safe: { flex: 1, backgroundColor: colors.canvas },
+  content: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.xl, gap: spacing.lg },
   fill: { flex: 1 },
   footer: {
     paddingHorizontal: spacing.lg,
-    paddingTop: spacing.md,
+    paddingTop: spacing.ms,
     paddingBottom: spacing.md,
     gap: spacing.sm,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: colors.border,
-    backgroundColor: colors.background,
+    backgroundColor: colors.canvas,
   },
 });

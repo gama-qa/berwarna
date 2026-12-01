@@ -21,7 +21,7 @@ in English.
    `adb install -r Berwarna.apk` also works.
 3. Open Berwarna and follow onboarding → profile → **Siapkan AI di perangkatmu**.
    Tap **Instal AI sekarang** (preferably on Wi-Fi), or **Lewati untuk sekarang** to use the basic
-   Color Engine only. The AI can be installed later from **Pengaturan → AI di Perangkat**.
+   Color Engine only. The AI can be installed later from **Profil tab → AI di perangkat**.
 
 Phone requirements:
 
@@ -100,7 +100,7 @@ Actual results, including the emulator run of the full install and on-device inf
 | Progress | real bytes on disk; pause, resume, cancel; resumes after network loss or app restart |
 | Ready when | model + vision projector loaded **and** a real image self-test answered |
 
-Removing the AI (**Pengaturan → AI di Perangkat → Hapus AI**) deletes only the model files;
+Removing the AI (**Profil tab → AI di perangkat → Hapus AI**) deletes only the model files;
 profile and scan history stay.
 
 ### Not downloading the model again
@@ -153,6 +153,7 @@ Gemma 4 E2B (the smallest Gemma with vision, 3.4 GB) was tried as a replacement 
 - [docs/PRODUCT_SCOPE.md](docs/PRODUCT_SCOPE.md)
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - [docs/TEST_REPORT.md](docs/TEST_REPORT.md)
+- [docs/PHASE_1_UI_UX_REVAMP.md](docs/PHASE_1_UI_UX_REVAMP.md) (v2 design system and redesign, screenshots in `docs/screenshots/phase-1/`)
 - [docs/API_SPEC.md](docs/API_SPEC.md) (legacy laptop backend)
 - [PROGRESS.md](PROGRESS.md)
 

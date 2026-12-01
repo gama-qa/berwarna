@@ -1,10 +1,14 @@
 import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { ProfileProvider } from '@/components/ProfileProvider';
 import { colors } from '@/constants/theme';
 import { initModelManager } from '@/services/modelManager';
+
+// The native splash shows the same wordmark at the same spot as app/index.tsx, so a short fade suffices.
+SplashScreen.setOptions({ duration: 250, fade: true });
 
 export default function RootLayout() {
   useEffect(() => {
@@ -18,10 +22,13 @@ export default function RootLayout() {
       <Stack
         screenOptions={{
           headerShown: false,
-          contentStyle: { backgroundColor: colors.background },
+          contentStyle: { backgroundColor: colors.canvas },
           animation: 'fade',
+          animationDuration: 200,
         }}
-      />
+      >
+        <Stack.Screen name="scanner" options={{ animation: 'slide_from_bottom', contentStyle: { backgroundColor: colors.camera } }} />
+      </Stack>
     </ProfileProvider>
   );
 }

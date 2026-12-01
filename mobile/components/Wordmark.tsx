@@ -1,19 +1,17 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Text } from 'react-native';
 
 import { colors, type } from '@/constants/theme';
 
-export function Wordmark({ size = 30 }: { size?: number }) {
+/** Typographic wordmark "berwarna." The native splash uses the same mark (assets/splash-wordmark.png). */
+export function Wordmark({ size = 26 }: { size?: number }) {
   return (
-    <View accessible accessibilityRole="header" accessibilityLabel="Berwarna" style={styles.row}>
-      <Text style={[type.wordmark, { fontSize: size }]} maxFontSizeMultiplier={1.4}>
-        Berwarna
-      </Text>
-      <View style={[styles.dot, { width: size * 0.22, height: size * 0.22, marginBottom: size * 0.16 }]} />
-    </View>
+    <Text
+      accessibilityRole="header"
+      accessibilityLabel="Berwarna"
+      maxFontSizeMultiplier={1.3}
+      style={[type.wordmark, { fontSize: size, lineHeight: size * 1.2, letterSpacing: -size * 0.03 }]}
+    >
+      berwarna<Text style={{ color: colors.primary }}>.</Text>
+    </Text>
   );
 }
-
-const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'flex-end' },
-  dot: { borderRadius: 999, backgroundColor: colors.accent, borderWidth: 1, borderColor: colors.text, marginLeft: 3 },
-});

@@ -2,21 +2,32 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ComponentProps } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { colors, MIN_TOUCH, radius, spacing } from '@/constants/theme';
+import { colors, MIN_TOUCH, radius, spacing, type } from '@/constants/theme';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
 interface ButtonProps {
   label: string;
   onPress: () => void;
-  /** `inverse` is an outlined button for dark surfaces such as the camera. */
-  variant?: 'primary' | 'secondary' | 'ghost' | 'inverse';
+  /**
+   * primary: yellow pill, the one main action. dark: black pill, for yellow surfaces or where yellow
+   * would compete. secondary: white with a hairline. ghost: text only. inverse: outlined, for the camera.
+   */
+  variant?: 'primary' | 'dark' | 'secondary' | 'ghost' | 'inverse';
   icon?: IconName;
   loading?: boolean;
   disabled?: boolean;
   accessibilityHint?: string;
   style?: StyleProp<ViewStyle>;
 }
+
+const FOREGROUND = {
+  primary: colors.primaryText,
+  dark: '#FFFFFF',
+  secondary: colors.ink,
+  ghost: colors.ink,
+  inverse: '#FFFFFF',
+} as const;
 
 export function Button({
   label,
@@ -29,7 +40,7 @@ export function Button({
   style,
 }: ButtonProps) {
   const isDisabled = disabled || loading;
-  const foreground = variant === 'primary' || variant === 'inverse' ? colors.onPrimary : colors.text;
+  const foreground = FOREGROUND[variant];
 
   return (
     <Pressable
@@ -41,11 +52,10 @@ export function Button({
       onPress={onPress}
       style={({ pressed }) => [
         styles.base,
-        variant === 'primary' && styles.primary,
-        variant === 'secondary' && styles.secondary,
-        variant === 'ghost' && styles.ghost,
-        variant === 'inverse' && styles.inverse,
+        styles[variant],
         pressed && styles.pressed,
+        pressed && variant === 'primary' && { backgroundColor: colors.primaryPressed },
+        pressed && (variant === 'secondary' || variant === 'ghost') && { backgroundColor: '#EAE8E2' },
         isDisabled && styles.disabled,
         style,
       ]}
@@ -56,7 +66,7 @@ export function Button({
         ) : icon ? (
           <Ionicons name={icon} size={20} color={foreground} />
         ) : null}
-        <Text style={[styles.label, { color: foreground }]}>{label}</Text>
+        <Text style={[type.button, { color: foreground }, styles.label]}>{label}</Text>
       </View>
     </Pressable>
   );
@@ -72,11 +82,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   primary: { backgroundColor: colors.primary },
+  dark: { backgroundColor: colors.ink },
   secondary: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   ghost: { backgroundColor: 'transparent' },
   inverse: { backgroundColor: 'transparent', borderWidth: 2, borderColor: '#FFFFFF' },
-  pressed: { opacity: 0.8 },
-  disabled: { opacity: 0.5 },
+  pressed: { transform: [{ scale: 0.98 }] },
+  disabled: { opacity: 0.45 },
   content: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
-  label: { fontSize: 17, fontWeight: '600', textAlign: 'center' },
+  label: { textAlign: 'center', flexShrink: 1 },
 });

@@ -16,22 +16,24 @@ function formatDate(timestamp: number): string {
   }
 }
 
+/** Swatch-led row. The color name is always written out; the swatch only illustrates it. */
 export function HistoryRow({ item, compact = false }: { item: HistoryItem; compact?: boolean }) {
-  const title = item.objectName ? `${item.objectName} · ${item.colorName}` : item.colorName;
   return (
     <View
       style={styles.row}
       accessible
-      accessibilityLabel={`${title}. Kode ${item.hex}. ${formatDate(item.timestamp)}.${compact ? '' : ` ${item.explanation}`}`}
+      accessibilityLabel={`${item.colorName}${item.objectName ? `, ${item.objectName}` : ''}. Kode ${item.hex}. ${formatDate(item.timestamp)}.${compact ? '' : ` ${item.explanation}`}`}
     >
-      <View style={[styles.swatch, { backgroundColor: item.hex }]} />
+      <View style={[styles.swatch, compact && styles.swatchCompact, { backgroundColor: item.hex }]} />
       <View style={styles.text}>
-        <Text style={type.heading}>{title}</Text>
+        <Text style={type.heading}>{item.colorName}</Text>
         <Text style={type.caption}>
-          {item.hex} · {formatDate(item.timestamp)}
+          {item.objectName ? `${item.objectName} · ` : ''}
+          {formatDate(item.timestamp)}
         </Text>
         {!compact ? <Text style={[type.bodySecondary, styles.explanation]}>{item.explanation}</Text> : null}
         {!compact && item.personalizedNote ? <Text style={type.caption}>{item.personalizedNote}</Text> : null}
+        {!compact ? <Text style={[type.caption, styles.hex]}>{item.hex}</Text> : null}
       </View>
     </View>
   );
@@ -39,7 +41,15 @@ export function HistoryRow({ item, compact = false }: { item: HistoryItem; compa
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' },
-  swatch: { width: 44, height: 44, borderRadius: radius.sm, borderWidth: 1, borderColor: colors.border },
-  text: { flex: 1, gap: 2 },
+  swatch: {
+    width: 56,
+    height: 56,
+    borderRadius: radius.md,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: 'rgba(0,0,0,0.12)',
+  },
+  swatchCompact: { width: 48, height: 48, borderRadius: radius.sm + 2 },
+  text: { flex: 1, gap: 2, justifyContent: 'center', minHeight: 48 },
   explanation: { marginTop: spacing.xs },
+  hex: { color: colors.textMuted },
 });

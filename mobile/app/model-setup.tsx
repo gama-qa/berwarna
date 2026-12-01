@@ -94,7 +94,7 @@ export default function ModelSetupScreen() {
     return (
       <Screen footer={<Button label="Mulai memindai" icon="scan-outline" onPress={leave} />}>
         <View style={styles.successIcon}>
-          <Ionicons name="checkmark" size={40} color={colors.text} />
+          <Ionicons name="checkmark" size={40} color={colors.ink} />
         </View>
         <Text style={type.display} accessibilityRole="header">
           AI siap digunakan.
@@ -121,12 +121,12 @@ export default function ModelSetupScreen() {
           </>
         }
       >
-        <Text style={type.label}>AI DI PERANGKAT</Text>
+        <Text style={type.label}>AI di perangkat</Text>
         <Text style={type.title} accessibilityRole="header">
           AI belum bisa dipasang
         </Text>
         <View style={styles.errorBox} accessibilityLiveRegion="assertive">
-          <Ionicons name="alert-circle-outline" size={22} color={colors.danger} />
+          <Ionicons name="alert-circle-outline" size={22} color={colors.error} />
           <Text style={[type.body, styles.flex]}>{state.error?.message ?? 'Terjadi kesalahan.'}</Text>
         </View>
         <ProgressSummary state={state} />
@@ -161,7 +161,7 @@ export default function ModelSetupScreen() {
         </>
       }
     >
-      <Text style={type.label}>AI DI PERANGKAT</Text>
+      <Text style={type.label}>AI di perangkat</Text>
       <Text style={type.display} accessibilityRole="header">
         Siapkan AI di perangkatmu.
       </Text>
@@ -221,7 +221,7 @@ export default function ModelSetupScreen() {
 function InfoRow({ icon, title, body, warning }: { icon: IconName; title: string; body: string; warning?: string }) {
   return (
     <View style={styles.infoRow} accessible accessibilityLabel={`${title}. ${body}${warning ? ` ${warning}` : ''}`}>
-      <Ionicons name={icon} size={22} color={colors.text} style={styles.infoIcon} />
+      <Ionicons name={icon} size={22} color={colors.ink} style={styles.infoIcon} />
       <View style={styles.flex}>
         <Text style={type.heading}>{title}</Text>
         <Text style={type.bodySecondary}>{body}</Text>
@@ -257,7 +257,7 @@ function ProgressSummary({ state }: { state: ModelState }) {
               <Ionicons
                 name={done ? 'checkmark-circle' : active ? 'ellipse' : 'ellipse-outline'}
                 size={18}
-                color={colors.text}
+                color={colors.ink}
               />
               <Text style={[type.caption, styles.flex]}>
                 File {index + 1} dari {MODEL_FILES.length}: {FILE_LABELS[file.key]} ({formatBytes(file.sizeBytes)})
@@ -333,14 +333,14 @@ function InstallProgress({
         ) : undefined
       }
     >
-      <Text style={type.label}>MEMASANG AI DI PERANGKAT</Text>
+      <Text style={type.label}>Memasang AI di perangkat</Text>
       <Text style={type.title} accessibilityRole="header" accessibilityLiveRegion="polite">
         {titles[state.status] ?? ''}
       </Text>
 
       {busy ? (
         <View style={styles.busyRow} accessibilityLiveRegion="polite">
-          <ActivityIndicator color={colors.text} />
+          <ActivityIndicator color={colors.ink} />
           <Text style={[type.body, styles.flex]}>
             {state.status === 'verifying'
               ? 'Memastikan file AI utuh dan asli. Ini bisa memakan waktu beberapa menit.'
@@ -362,7 +362,7 @@ function InstallProgress({
       ) : null}
 
       <View style={styles.hint}>
-        <Ionicons name="information-circle-outline" size={20} color={colors.text} />
+        <Ionicons name="information-circle-outline" size={20} color={colors.ink} />
         <Text style={[type.caption, styles.flex]}>
           {importing
             ? 'Biarkan aplikasi tetap terbuka. File disalin dari penyimpanan ponselmu, tanpa internet, lalu diperiksa keasliannya.'
@@ -379,7 +379,7 @@ const styles = StyleSheet.create({
   infoList: { gap: spacing.md, paddingTop: spacing.sm },
   infoRow: { flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' },
   infoIcon: { marginTop: 2 },
-  warning: { ...type.body, color: colors.danger, marginTop: spacing.xs },
+  warning: { ...type.body, color: colors.error, marginTop: spacing.xs },
   progressBlock: { gap: spacing.sm },
   progressTrack: {
     height: 12,
@@ -387,7 +387,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.border,
     overflow: 'hidden',
   },
-  progressFill: { height: '100%', backgroundColor: colors.text, borderRadius: radius.pill },
+  progressFill: { height: '100%', backgroundColor: colors.ink, borderRadius: radius.pill },
   fileList: { gap: spacing.xs },
   fileRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'center' },
   busyRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'center' },
@@ -395,19 +395,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: spacing.sm,
     padding: spacing.md,
-    borderRadius: radius.md,
+    borderRadius: radius.lg,
     backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
   },
   errorBox: {
     flexDirection: 'row',
     gap: spacing.sm,
     padding: spacing.md,
-    borderRadius: radius.md,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.danger,
+    borderRadius: radius.lg,
+    backgroundColor: colors.warningSurface,
   },
   successIcon: {
     width: 72,
@@ -415,6 +411,6 @@ const styles = StyleSheet.create({
     borderRadius: 36,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.accent,
+    backgroundColor: colors.primary,
   },
 });

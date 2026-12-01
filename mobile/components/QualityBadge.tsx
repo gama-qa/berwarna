@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ComponentProps } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, radius, spacing } from '@/constants/theme';
+import { colors, radius, spacing, type } from '@/constants/theme';
 import type { QualityLevel } from '@/types';
 
 const QUALITY: Record<QualityLevel, { label: string; icon: ComponentProps<typeof Ionicons>['name'] }> = {
@@ -11,16 +11,14 @@ const QUALITY: Record<QualityLevel, { label: string; icon: ComponentProps<typeof
   poor: { label: 'Kualitas gambar buruk', icon: 'alert-circle-outline' },
 };
 
+/** Icon shape + text carry the level; color only reinforces it. */
 export function QualityBadge({ level }: { level: QualityLevel }) {
   const info = QUALITY[level];
+  const tint = level === 'poor' ? colors.error : level === 'good' ? colors.success : colors.ink;
   return (
-    <View
-      accessible
-      accessibilityLabel={info.label}
-      style={[styles.badge, level !== 'good' && styles.attention]}
-    >
-      <Ionicons name={info.icon} size={18} color={level === 'poor' ? colors.danger : colors.text} />
-      <Text style={[styles.text, level === 'poor' && { color: colors.danger }]}>{info.label}</Text>
+    <View accessible accessibilityLabel={info.label} style={[styles.badge, level !== 'good' && styles.attention]}>
+      <Ionicons name={info.icon} size={18} color={tint} />
+      <Text style={[type.caption, type.strong, { color: tint }]}>{info.label}</Text>
     </View>
   );
 }
@@ -31,13 +29,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'flex-start',
     gap: spacing.xs,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.ms,
+    paddingVertical: 6,
     borderRadius: radius.pill,
-    borderWidth: 1,
-    borderColor: colors.border,
     backgroundColor: colors.surface,
   },
   attention: { backgroundColor: colors.warningSurface },
-  text: { fontSize: 14, fontWeight: '600', color: colors.text },
 });

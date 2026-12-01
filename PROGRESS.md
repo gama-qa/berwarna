@@ -26,6 +26,8 @@ Legend:
 | 8k. Inference speed | ✅ (emulator) / 🟡 | Gemma 4 E2B tested and rejected (~2× slower than Qwen3-VL 2B, 3.4 GB). Qwen: 384 px / ≤128 image tokens, static prompt in cached system prompt (590 → 219 prompt tokens per scan), grammar-enforced nulls + measured color in explanation (~145 → ~50 answer tokens, 0/3 rejected vs 1/3), background preload, no release on UI_HIDDEN. Emulator: 32–43 s → 21 s per scan after the first. |
 | 8i. Illustrations | ✅ | `opening page` → onboarding; `panduan kamera` → home "Cara kerja" + camera-permission screen; `contoh hasil deteksi` → home "Contoh hasil" (until the first saved scan) + empty history. Bundled as 768 px WebP copies in `mobile/assets/illustrations/` (~100 KB each); the original PNGs stay in `mobile/assets/`. |
 
+| v2 Phase 1. UI/UX revamp | ✅ (emulator) / 🟡 | Branch `feature/phase-1-ui-ux-revamp`. Design system (Manrope/Inter bundled, yellow/ink/canvas tokens), new splash, 3-slide onboarding, home with scanner hero, floating tab bar (Beranda · Pindai · Riwayat · Profil), restyled scanner and result. Logic and data unchanged. See `docs/PHASE_1_UI_UX_REVAMP.md`. TalkBack and phone checks still open. |
+
 ## Known gaps / next steps
 
 - [ ] **Run on a physical arm64 phone** (checklist in `docs/TEST_REPORT.md` §4): real latency,

@@ -1,13 +1,18 @@
 import { Image, StyleSheet, type ImageSourcePropType, type StyleProp, type ImageStyle } from 'react-native';
 
 /**
- * Decorative illustrations. Sources are the PNGs in `assets/` (`opening page.png`, `panduan kamera.png`,
- * `contoh hasil deteksi.png`); the app bundles 768 px WebP copies to keep the APK small.
+ * Decorative illustrations, 800 px WebP. The flat drawings come from the PNGs in `assets/`; the
+ * onboarding/home compositions layer them with translucent color cards (rendered from HTML/CSS,
+ * see docs/PHASE_1_UI_UX_REVAMP.md).
  */
 const SOURCES = {
   opening: require('../assets/illustrations/opening-page.webp') as ImageSourcePropType,
   cameraGuide: require('../assets/illustrations/panduan-kamera.webp') as ImageSourcePropType,
   exampleResult: require('../assets/illustrations/contoh-hasil-deteksi.webp') as ImageSourcePropType,
+  onboardingEveryday: require('../assets/illustrations/onboarding-everyday.webp') as ImageSourcePropType,
+  onboardingScan: require('../assets/illustrations/onboarding-scan.webp') as ImageSourcePropType,
+  onboardingPersonal: require('../assets/illustrations/onboarding-personal.webp') as ImageSourcePropType,
+  homeHero: require('../assets/illustrations/home-hero.webp') as ImageSourcePropType,
 };
 
 export type IllustrationName = keyof typeof SOURCES;

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Manrope; font-weight: 800; src: url(../../mobile/assets/fonts/Manrope_800ExtraBold.ttf); }
+  @font-face { font-family: Inter; font-weight: 600; src: url(../../mobile/assets/fonts/Inter_600SemiBold.ttf); }
+  html, body { margin: 0; background: transparent; }
+  .stage { position: relative; width: 400px; height: 400px; overflow: hidden; }
+  .ill { position: absolute; }
+  /* Translucent acrylic: tint + frosted backdrop + bright edge + soft drop shadow. */
+  .acrylic {
+    position: absolute;
+    border-radius: 22px;
+    backdrop-filter: blur(6px) saturate(1.15);
+    box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.55), inset 0 18px 30px -18px rgba(255,255,255,.7), 0 18px 34px -14px rgba(60,45,20,.28);
+  }
+  .yellow   { background: rgba(246,195,68,.55); }
+  .peach    { background: rgba(241,196,165,.6); }
+  .lavender { background: rgba(200,183,230,.6); }
+  .sky      { background: rgba(169,206,232,.6); }
+  .sage     { background: rgba(184,201,163,.62); }
+  .shadow { position: absolute; border-radius: 50%; background: rgba(60,45,20,.14); filter: blur(14px); }
+  .chip {
+    position: absolute; display: flex; align-items: center; gap: 10px;
+    padding: 10px 18px 10px 10px; border-radius: 999px; background: #fff;
+    box-shadow: 0 14px 30px -12px rgba(40,30,10,.3);
+    font: 600 19px Inter; color: #191919;
+  }
+  .dot { width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+  .sym { position: absolute; color: #191919; font: 800 44px Manrope; opacity: .85; }
+  .bracket { position: absolute; width: 34px; height: 34px; border-color: #191919; border-style: solid; border-width: 0; }
+  .wordmark { font: 800 96px Manrope; letter-spacing: -3px; color: #191919; padding: 10px 24px; display: inline-block; }
+  .wordmark span { color: #F6C344; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(48px); }
+</style>
+</head>
+<body>
+
+<!-- onboarding-1: everyday life, swatches drifting across -->
+<div class="stage" id="onb1">
+  <div class="acrylic sky" style="left:14px; top:54px; width:120px; height:150px; transform:rotate(-12deg)"></div>
+  <div class="acrylic yellow" style="left:262px; top:150px; width:118px; height:148px; transform:rotate(9deg)"></div>
+  <img class="ill" src="../../mobile/assets/illustrations/opening-page.webp" style="left:40px; top:20px; width:340px; height:340px">
+  <div class="acrylic lavender" style="left:8px; top:250px; width:104px; height:104px; border-radius:52px"></div>
+</div>
+
+<!-- onboarding-2: scan an object, get a named color -->
+<div class="stage" id="onb2">
+  <div class="acrylic peach" style="left:208px; top:40px; width:150px; height:190px; transform:rotate(8deg)"></div>
+  <img class="ill" src="../../mobile/assets/illustrations/panduan-kamera.webp" style="left:10px; top:24px; width:340px; height:340px">
+  <div class="chip" style="left:196px; top:300px"><div class="dot" style="background:#E8742A"></div>Oranye</div>
+</div>
+
+<!-- onboarding-3: personal, colors told apart by more than color -->
+<div class="stage" id="onb3">
+  <div class="shadow" style="left:70px; top:330px; width:270px; height:34px"></div>
+  <div class="acrylic sky" style="left:44px; top:92px; width:150px; height:200px; transform:rotate(-14deg)"><div style="position:absolute;left:24px;top:24px;width:34px;height:34px;border-radius:50%;background:#191919"></div></div>
+  <div class="acrylic sage" style="left:118px; top:70px; width:150px; height:200px; transform:rotate(-3deg)"><div style="position:absolute;left:24px;top:24px;width:0;height:0;border-left:19px solid transparent;border-right:19px solid transparent;border-bottom:34px solid #191919"></div></div>
+  <div class="acrylic peach" style="left:196px; top:96px; width:150px; height:200px; transform:rotate(10deg)"><div style="position:absolute;left:24px;top:24px;width:32px;height:32px;border-radius:4px;background:#191919"></div></div>
+  <div class="acrylic lavender" style="left:132px; top:176px; width:150px; height:150px; border-radius:75px"><div style="position:absolute;left:58px;top:58px;width:32px;height:32px;border-radius:4px;background:#191919;transform:rotate(45deg)"></div></div>
+</div>
+
+<!-- home hero: an object inside a viewfinder -->
+<div class="stage" id="hero">
+  <div class="acrylic sky" style="left:30px; top:70px; width:150px; height:150px; border-radius:75px"></div>
+  <div class="acrylic lavender" style="left:262px; top:150px; width:96px; height:120px; transform:rotate(12deg)"></div>
+  <img class="ill" src="../../mobile/assets/illustrations/contoh-hasil-deteksi.webp" style="left:56px; top:46px; width:300px; height:300px">
+  <div class="bracket" style="left:40px; top:30px; border-top-width:6px; border-left-width:6px; border-top-left-radius:16px"></div>
+  <div class="bracket" style="right:20px; top:30px; border-top-width:6px; border-right-width:6px; border-top-right-radius:16px"></div>
+  <div class="bracket" style="left:40px; bottom:30px; border-bottom-width:6px; border-left-width:6px; border-bottom-left-radius:16px"></div>
+  <div class="bracket" style="right:20px; bottom:30px; border-bottom-width:6px; border-right-width:6px; border-bottom-right-radius:16px"></div>
+</div>
+
+<!-- splash: wordmark for the native splash -->
+<div id="wordmark" style="display:inline-block"><div class="wordmark">berwarna<span>.</span></div></div>
+
+<!-- splash: soft pastel glow, sits at the bottom of the splash -->
+<div class="stage" id="glow" style="width:400px; height:300px; overflow:hidden">
+  <div class="blob" style="left:-40px; top:150px; width:200px; height:170px; background:#C8B7E6"></div>
+  <div class="blob" style="left:90px;  top:170px; width:220px; height:170px; background:#F6C344"></div>
+  <div class="blob" style="left:250px; top:140px; width:200px; height:180px; background:#A9CEE8"></div>
+  <div class="blob" style="left:170px; top:120px; width:130px; height:120px; background:#F1C4A5; opacity:.9"></div>
+</div>
+
+<script>
+  const id = location.hash.slice(1);
+  for (const el of document.body.children) if (el.id && el.id !== id) el.style.display = 'none';
+</script>
+</body>
+</html>

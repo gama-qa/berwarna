@@ -115,7 +115,7 @@ export default function ScannerScreen() {
   if (!permission) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator color={colors.text} />
+        <ActivityIndicator color={colors.ink} />
       </View>
     );
   }
@@ -134,7 +134,7 @@ export default function ScannerScreen() {
           </>
         }
       >
-        <Illustration name="cameraGuide" size={220} />
+        <Illustration name="onboardingScan" size={240} />
         <Text style={type.title} accessibilityRole="header">
           Berwarna membutuhkan akses kamera
         </Text>
@@ -155,7 +155,9 @@ export default function ScannerScreen() {
         <Pressable accessibilityRole="button" accessibilityLabel="Tutup kamera" onPress={close} style={styles.roundButton}>
           <Ionicons name="close" size={26} color="#FFFFFF" />
         </Pressable>
-        <Text style={styles.topTitle}>{photo ? 'Pilih area warna' : 'Pindai warna'}</Text>
+        <Text style={styles.topTitle} accessibilityRole="header">
+          {photo ? 'Pilih area warna' : 'Pindai warna'}
+        </Text>
         {!photo ? (
           <Pressable
             accessibilityRole="switch"
@@ -164,10 +166,10 @@ export default function ScannerScreen() {
             onPress={() => setTorch((value) => !value)}
             style={[styles.roundButton, torch && styles.roundButtonActive]}
           >
-            <Ionicons name={torch ? 'flashlight' : 'flashlight-outline'} size={22} color={torch ? colors.text : '#FFFFFF'} />
+            <Ionicons name={torch ? 'flashlight' : 'flashlight-outline'} size={22} color={torch ? colors.ink : '#FFFFFF'} />
           </Pressable>
         ) : (
-          <View style={styles.roundButton} />
+          <View style={styles.roundPlaceholder} />
         )}
       </View>
 
@@ -197,7 +199,20 @@ export default function ScannerScreen() {
             pointerEvents="none"
             style={[styles.guide, { left: box.x, top: box.y, width: box.size, height: box.size }]}
           >
-            <View style={styles.guideInner} />
+            {/* Exactly the ROI box: outline (white on a dark halo, visible on any background) + corners. */}
+            <View style={styles.guideOutline} />
+            <View style={[styles.corner, styles.cornerTL]} />
+            <View style={[styles.corner, styles.cornerTR]} />
+            <View style={[styles.corner, styles.cornerBL]} />
+            <View style={[styles.corner, styles.cornerBR]} />
+            <View style={styles.centerDot} />
+          </View>
+        ) : null}
+
+        {!photo && focused && !cameraReady && !error ? (
+          <View style={styles.busy} accessibilityLiveRegion="polite">
+            <ActivityIndicator color="#FFFFFF" />
+            <Text style={styles.busyText}>Menyiapkan kamera…</Text>
           </View>
         ) : null}
 
@@ -211,21 +226,23 @@ export default function ScannerScreen() {
 
       <View style={styles.bottom}>
         {error ? (
-          <Text style={styles.error} accessibilityLiveRegion="assertive">
-            {error}
-          </Text>
+          <View style={styles.error} accessibilityLiveRegion="assertive">
+            <Ionicons name="alert-circle" size={20} color="#FFFFFF" />
+            <Text style={styles.errorText}>{error}</Text>
+          </View>
+        ) : photo ? (
+          <Text style={styles.hint}>Ketuk foto untuk memindahkan kotak ke bagian warna yang ingin dikenali.</Text>
         ) : (
-          <Text style={styles.hint}>
-            {photo
-              ? 'Ketuk foto untuk memindahkan kotak ke bagian warna yang ingin dikenali.'
-              : 'Posisikan satu bagian warna benda di dalam kotak. Gunakan cahaya yang cukup.'}
-          </Text>
+          <View style={styles.hintBlock}>
+            <Text style={styles.hintStrong}>Arahkan kamera ke warna yang ingin kamu kenali.</Text>
+            <Text style={styles.hint}>Letakkan warnanya di dalam kotak. Gunakan cahaya yang cukup.</Text>
+          </View>
         )}
 
         {photo ? (
           <View style={styles.reviewActions}>
             <Button label="Ambil ulang" variant="inverse" icon="camera-reverse-outline" onPress={retake} style={styles.flex} />
-            <Button label="Analisis" variant="secondary" icon="color-palette-outline" onPress={analyze} style={styles.flex} />
+            <Button label="Kenali warna" icon="color-palette-outline" onPress={analyze} style={styles.flex} />
           </View>
         ) : (
           <Pressable
@@ -244,9 +261,11 @@ export default function ScannerScreen() {
   );
 }
 
+const CORNER = 22;
+
 const styles = StyleSheet.create({
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.background },
-  dark: { flex: 1, backgroundColor: '#0E0E0E' },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.canvas },
+  dark: { flex: 1, backgroundColor: colors.camera },
   topBar: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -254,23 +273,59 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
   },
-  topTitle: { color: '#FFFFFF', fontSize: 17, fontWeight: '600' },
+  topTitle: { ...type.button, color: '#FFFFFF' },
   roundButton: {
     width: MIN_TOUCH,
     height: MIN_TOUCH,
     borderRadius: MIN_TOUCH / 2,
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: 'rgba(255,255,255,0.14)',
   },
-  roundButtonActive: { backgroundColor: colors.accent },
-  viewport: { flex: 1, overflow: 'hidden', backgroundColor: '#000000' },
-  guide: { position: 'absolute', borderWidth: 3, borderColor: '#FFFFFF', borderRadius: radius.md },
-  guideInner: { flex: 1, margin: 2, borderWidth: 1, borderColor: '#000000', borderRadius: radius.md - 3, opacity: 0.6 },
-  busy: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: colors.overlay, alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
-  busyText: { color: '#FFFFFF', fontSize: 16 },
-  bottom: { padding: spacing.lg, gap: spacing.md, alignItems: 'center' },
-  hint: { color: '#FFFFFF', fontSize: 15, lineHeight: 22, textAlign: 'center' },
-  error: { color: '#FFFFFF', backgroundColor: colors.danger, padding: spacing.sm, borderRadius: radius.sm, fontSize: 15, textAlign: 'center' },
+  roundPlaceholder: { width: MIN_TOUCH, height: MIN_TOUCH },
+  roundButtonActive: { backgroundColor: colors.primary },
+  viewport: { flex: 1, overflow: 'hidden', backgroundColor: '#000000', marginHorizontal: spacing.sm, borderRadius: radius.lg },
+  guide: { position: 'absolute' },
+  guideOutline: {
+    ...StyleSheet.absoluteFill,
+    borderWidth: 1.5,
+    borderColor: '#FFFFFF',
+    borderRadius: radius.sm,
+    boxShadow: '0 0 0 1.5px rgba(0,0,0,0.55), inset 0 0 0 1.5px rgba(0,0,0,0.35)',
+  },
+  corner: { position: 'absolute', width: CORNER, height: CORNER, borderColor: '#FFFFFF' },
+  cornerTL: { left: -3, top: -3, borderLeftWidth: 5, borderTopWidth: 5, borderTopLeftRadius: radius.md },
+  cornerTR: { right: -3, top: -3, borderRightWidth: 5, borderTopWidth: 5, borderTopRightRadius: radius.md },
+  cornerBL: { left: -3, bottom: -3, borderLeftWidth: 5, borderBottomWidth: 5, borderBottomLeftRadius: radius.md },
+  cornerBR: { right: -3, bottom: -3, borderRightWidth: 5, borderBottomWidth: 5, borderBottomRightRadius: radius.md },
+  centerDot: {
+    position: 'absolute',
+    left: '50%',
+    top: '50%',
+    width: 8,
+    height: 8,
+    marginLeft: -4,
+    marginTop: -4,
+    borderRadius: 4,
+    backgroundColor: '#FFFFFF',
+    boxShadow: '0 0 0 1.5px rgba(0,0,0,0.6)',
+  },
+  busy: { ...StyleSheet.absoluteFill, backgroundColor: colors.scrim, alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
+  busyText: { ...type.body, color: '#FFFFFF' },
+  bottom: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.lg, gap: spacing.md, alignItems: 'center' },
+  hintBlock: { gap: spacing.xs, alignItems: 'center' },
+  hintStrong: { ...type.body, ...type.strong, color: '#FFFFFF', textAlign: 'center' },
+  hint: { ...type.caption, color: 'rgba(255,255,255,0.82)', textAlign: 'center' },
+  error: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    backgroundColor: colors.error,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
+    borderRadius: radius.md,
+  },
+  errorText: { ...type.body, color: '#FFFFFF', flexShrink: 1 },
   shutter: {
     width: 80,
     height: 80,

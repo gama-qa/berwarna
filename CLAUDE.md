@@ -48,6 +48,17 @@ and parity oracle for the Color Engine.
   `backend/tools/export_parity_fixtures.py` regenerates the parity fixtures.
 - `docs/` product scope, architecture, API spec (legacy backend), test report. `PROGRESS.md` tracks phases.
 
+## UI (v2 Phase 1, `docs/PHASE_1_UI_UX_REVAMP.md`)
+- All colors, spacing, radius and type come from `mobile/constants/theme.ts`. Don't hard-code new
+  colors. Text on yellow (`primary`) is always `ink`. State is never shown by color alone (icon + text).
+- Fonts: `fontFamily: 'Manrope' | 'Inter'` + `fontWeight`. They are native Android font families
+  from the `expo-font` plugin in `app.json` (TTFs in `assets/fonts`), so changing them needs a
+  native rebuild. Use `type.*` styles rather than raw `fontWeight`.
+- Tabs live in `app/(tabs)/` (home, history, settings = "Profil") with `components/TabBar.tsx`.
+  "Pindai" pushes `/scanner` on the root stack. Full-screen flows stay on the root stack.
+- The scanner guide is drawn on the same `box` that `boxToRoi` maps; never size it separately.
+- Illustrations are compositions rendered from `docs/design/illustrations.html` (headless Chrome → WebP).
+
 ## Commands (Windows, PowerShell)
 - Mobile tests: `cd mobile; npm test` · typecheck: `npm run typecheck`
 - APK (phones): `cd mobile; powershell -ExecutionPolicy Bypass -File .\build-apk.ps1` -> `..\Berwarna.apk`

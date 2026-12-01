@@ -1,81 +1,107 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
-import type { ComponentProps } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Animated, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { Button } from '@/components/Button';
-import { Illustration } from '@/components/Illustration';
+import { Illustration, type IllustrationName } from '@/components/Illustration';
+import { ProgressIndicator } from '@/components/ProgressIndicator';
 import { Screen } from '@/components/Screen';
-import { Wordmark } from '@/components/Wordmark';
-import { colors, spacing, type } from '@/constants/theme';
+import { useReducedMotion } from '@/components/useReducedMotion';
+import { colors, MIN_TOUCH, spacing, type } from '@/constants/theme';
 import { setOnboarded } from '@/services/storage';
 
-const POINTS: { icon: ComponentProps<typeof Ionicons>['name']; title: string; body: string }[] = [
+const SLIDES: { illustration: IllustrationName; title: string; body: string; cta: string }[] = [
   {
-    icon: 'scan-outline',
-    title: 'Mengenali warna benda dengan lebih mudah.',
-    body: 'Arahkan kamera ke pakaian, sepatu, perabot, kemasan makanan, atau barang apa pun.',
+    illustration: 'onboardingEveryday',
+    title: 'Kenali warna dengan caramu.',
+    body: 'Temukan warna benda di sekitarmu dengan lebih mudah, tanpa harus selalu bertanya kepada orang lain.',
+    cta: 'Lanjutkan',
   },
   {
-    icon: 'checkmark-done-outline',
-    title: 'Mengurangi keraguan saat memilih barang.',
-    body: 'Kamu mendapatkan nama warna yang jelas, tidak hanya contoh warnanya.',
+    illustration: 'onboardingScan',
+    title: 'Pindai. Kenali. Lebih yakin.',
+    body: 'Arahkan kamera ke sebuah benda dan dapatkan informasi warna yang mudah dipahami.',
+    cta: 'Lanjutkan',
   },
   {
-    icon: 'person-outline',
-    title: 'Mendapatkan informasi warna sesuai kebutuhan penglihatan.',
-    body: 'Penjelasan disesuaikan dengan profil penglihatan warna yang kamu pilih.',
+    illustration: 'onboardingPersonal',
+    title: 'Pengalaman yang lebih personal.',
+    body: 'Berwarna menyesuaikan penjelasan dengan profil penglihatan warnamu.',
+    cta: 'Mulai sekarang',
   },
 ];
 
 export default function OnboardingScreen() {
   const router = useRouter();
+  const { width, height } = useWindowDimensions();
+  const reducedMotion = useReducedMotion();
+  const [index, setIndex] = useState(0);
+  const appear = useRef(new Animated.Value(1)).current;
+  const slide = SLIDES[index]!;
+  const last = index === SLIDES.length - 1;
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    appear.setValue(0);
+    Animated.timing(appear, { toValue: 1, duration: 260, useNativeDriver: true }).start();
+  }, [index, appear, reducedMotion]);
 
   const start = async () => {
     await setOnboarded().catch(() => undefined);
     router.replace('/screening');
   };
 
+  const next = () => (last ? void start() : setIndex(index + 1));
+
+  // Large but never pushes the text and CTA off small screens.
+  const artSize = Math.max(200, Math.min(width - spacing.lg * 2, height * 0.42, 380));
+
   return (
-    <Screen footer={<Button label="Mulai" icon="arrow-forward" onPress={start} />}>
-      <Wordmark size={26} />
-      <Illustration name="opening" size={240} />
-      <Text style={styles.headline} accessibilityRole="header">
-        Kenali warna benda di sekitarmu dengan lebih yakin.
-      </Text>
-      <View style={styles.list}>
-        {POINTS.map((point, index) => (
-          <View key={point.title} style={styles.point} accessible accessibilityLabel={`${point.title} ${point.body}`}>
-            <Text style={styles.number}>{String(index + 1).padStart(2, '0')}</Text>
-            <View style={styles.pointText}>
-              <View style={styles.pointTitleRow}>
-                <Ionicons name={point.icon} size={20} color={colors.text} />
-                <Text style={styles.pointTitle}>{point.title}</Text>
-              </View>
-              <Text style={type.bodySecondary}>{point.body}</Text>
-            </View>
-          </View>
-        ))}
+    <Screen footer={<Button label={slide.cta} icon={last ? undefined : 'arrow-forward'} onPress={next} />}>
+      <View style={styles.topBar}>
+        {index > 0 ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Kembali"
+            onPress={() => setIndex(index - 1)}
+            style={styles.iconButton}
+          >
+            <Ionicons name="arrow-back" size={24} color={colors.ink} />
+          </Pressable>
+        ) : (
+          <View style={styles.iconButton} />
+        )}
+        {!last ? (
+          <Pressable accessibilityRole="button" accessibilityLabel="Lewati pengenalan" onPress={start} style={styles.skip}>
+            <Text style={[type.body, type.strong]}>Lewati</Text>
+          </Pressable>
+        ) : null}
       </View>
-      <Text style={type.caption}>
-        Berwarna membantu kehidupan sehari-hari yang lebih mandiri bagi orang dengan defisiensi penglihatan warna.
-      </Text>
+
+      <Animated.View
+        style={[
+          styles.slide,
+          { opacity: appear, transform: [{ translateY: appear.interpolate({ inputRange: [0, 1], outputRange: [12, 0] }) }] },
+        ]}
+      >
+        <Illustration name={slide.illustration} size={artSize} />
+        <View style={styles.text} accessibilityLiveRegion="polite">
+          <ProgressIndicator current={index} total={SLIDES.length} />
+          <Text style={type.hero} accessibilityRole="header">
+            {slide.title}
+          </Text>
+          <Text style={type.bodySecondary}>{slide.body}</Text>
+        </View>
+      </Animated.View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  headline: { ...type.display, marginTop: spacing.md },
-  list: { gap: spacing.lg, marginTop: spacing.sm },
-  point: {
-    flexDirection: 'row',
-    gap: spacing.md,
-    paddingTop: spacing.md,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-  },
-  number: { ...type.label, fontSize: 14, minWidth: 24 },
-  pointText: { flex: 1, gap: spacing.xs },
-  pointTitleRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' },
-  pointTitle: { ...type.heading, flex: 1 },
+  topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginHorizontal: -spacing.sm },
+  iconButton: { width: MIN_TOUCH, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
+  skip: { minHeight: MIN_TOUCH, paddingHorizontal: spacing.sm, justifyContent: 'center' },
+  slide: { gap: spacing.lg },
+  text: { gap: spacing.ms },
 });
