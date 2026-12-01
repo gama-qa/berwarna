@@ -1,5 +1,8 @@
 # API specification
 
+> **Legacy (v0.1).** The mobile app no longer calls this API; since v0.2 everything runs on the
+> phone (see ARCHITECTURE.md). The backend remains as the Color Engine reference implementation.
+
 Base URL: `http://<laptop-ip>:8000`. Every error response has the same shape:
 
 ```json

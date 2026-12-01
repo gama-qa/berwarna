@@ -18,3 +18,7 @@ Thumbs.db
 
 # Build output
 *.apk
+
+# On-device AI model files are downloaded by the app, never committed
+*.gguf
+*.gguf.part

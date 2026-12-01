@@ -4,40 +4,64 @@ Berwarna is an Android-first accessibility prototype that helps people with colo
 identify the color of everyday objects (SDG 10). The Product Owner has limited programming experience;
 Claude owns technical decisions, implementation, testing and docs.
 
+Since v0.2 the app is **standalone and fully offline**: Color Engine and AI both run on the phone.
+The FastAPI backend is no longer a runtime dependency; it remains as the reference implementation
+and parity oracle for the Color Engine.
+
 ## Non-negotiable constraints
-- All AI runs locally: Ollama + `qwen3-vl:2b` (configurable via `OLLAMA_MODEL`). No paid/cloud AI APIs.
+- All AI runs on the device: llama.rn (llama.cpp) + Qwen3-VL 2B Instruct GGUF (Q4_K_M) with its
+  Q8_0 vision projector, pinned to a Hugging Face revision with SHA-256 checks (`mobile/constants/model.ts`).
+  No paid/cloud AI APIs. The only network use is the user-approved model download.
+- Model files are never bundled in the APK and never committed (`*.gguf` is gitignored).
 - No auth, no cloud deployment, no Supabase/Firebase/remote DB. AsyncStorage + local JSON only.
 - No model training or fine-tuning. Free and open-source dependencies only.
 - All user-facing text in natural Indonesian.
-- Color identification must keep working when Ollama/the model is unavailable (deterministic fallback).
-- The Color Engine (`backend/color_engine.py`) is the source of truth for the measured color.
-  The AI only names the object and explains; it must never override the measured color.
-  `ai_engine.py` rejects model output whose explanation doesn't mention the measured color.
+- Color identification must keep working without the model and without internet (deterministic fallback).
+- The Color Engine is the source of truth for the measured color: `mobile/services/colorEngine.ts`
+  (port of `backend/color_engine.py`, parity-tested). The AI only names the object and explains; it
+  must never override the measured color. Output whose explanation doesn't mention the measured
+  color is rejected (`services/explainText.ts`).
 - Fallback text must be labelled as a template, never presented as AI output.
+- The model is "ready" only after load + vision projector init + a real multimodal self-test.
+  Never show fabricated download progress; progress is bytes on disk.
 - Screening is a labelled demonstration. Never classify users from it, never claim clinical accuracy.
   The disclaimer text in `mobile/constants/profiles.ts` is required verbatim.
 - No fabricated confidence percentages; use quality levels `good | uncertain | poor`.
-- Do not store captured images permanently (backend or phone). History stores metadata only.
-- Ollama stays bound to 127.0.0.1; only FastAPI talks to it. Don't hardcode the dev IP in source.
-- Never report mocked AI responses as real inference.
+- Do not store captured images permanently. History stores metadata only. Resized AI copies are deleted.
+- Deleting the model must not touch profile or history.
+- Never report mocked AI responses as real inference. Emulator results must be labelled as emulator.
 
 ## Layout
-- `backend/` FastAPI (`main.py`), Color Engine, AI engine, `colors.json` palette (62 colors), `tests/`.
-- `mobile/` Expo SDK 58 + Expo Router (routes in `mobile/app/`), TypeScript strict.
-- `docs/` product scope, architecture, API spec, test report. `PROGRESS.md` tracks phase status.
+- `mobile/` Expo SDK 58 + Expo Router (routes in `mobile/app/`), TypeScript strict, custom native build.
+  - `services/colorEngine.ts` Color Engine · `services/scan.ts` scan pipeline
+  - `services/localAi.ts` llama.rn inference · `services/modelManager.ts` install state machine
+  - `services/explainText.ts` prompt, validation, fallback templates
+  - `modules/berwarna-native/` local Expo module (Kotlin): resumable downloads, SHA-256, storage,
+    device info, memory pressure, image decoding to sRGB pixels
+  - `tests/` Node unit tests incl. Python parity fixtures (`tests/fixtures/parity`)
+- `backend/` FastAPI reference (Color Engine, Ollama AI engine), `colors.json` palette (62 colors; the
+  mobile copy `mobile/constants/colors.json` must stay identical — a test checks it).
+  `backend/tools/export_parity_fixtures.py` regenerates the parity fixtures.
+- `docs/` product scope, architecture, API spec (legacy backend), test report. `PROGRESS.md` tracks phases.
 
 ## Commands (Windows, PowerShell)
-- Backend tests: `cd backend; .\.venv\Scripts\python -m pytest`
-- Backend run: `cd backend; .\.venv\Scripts\python -m uvicorn main:app --host 0.0.0.0 --port 8000`
-- Mobile typecheck: `cd mobile; npx tsc --noEmit`  · lint: `npx expo lint`
-- Mobile run: `cd mobile; npx expo start` then scan the QR code with Expo Go.
+- Mobile tests: `cd mobile; npm test` · typecheck: `npm run typecheck`
+- APK (phones): `cd mobile; powershell -ExecutionPolicy Bypass -File .\build-apk.ps1` -> `..\Berwarna.apk`
+- APK (x86_64 emulator): add `-Archs x86_64` -> `..\Berwarna-x86_64.apk`
+- The app cannot run in Expo Go any more (native llama.rn + local module). Use the APK or `npx expo run:android`.
+- Backend reference tests: `cd backend; .\.venv\Scripts\python -m pytest`
 - Add Expo packages with `npx expo install <pkg>` (SDK-compatible versions), never plain npm install.
+
+## Build notes
+- Windows 260-char path limit: `build-apk.ps1` builds from a mirror in `%USERPROFILE%\bwb` and
+  `plugins/withCmakeObjectPathMax.js` sets `CMAKE_OBJECT_PATH_MAX=255`. Don't remove either.
+- npm blocks install scripts by default here; `llama.rn` is approved in package.json `allowScripts`
+  (its postinstall downloads SHA-verified prebuilt native libs from the official GitHub release).
+- `react-dom` is pinned to exactly the React version Expo SDK 58 uses (19.3.0).
 
 ## Expo SDK 58 notes (verified against docs, Dec 2026)
 - Image manipulation: `ImageManipulator.manipulate(uri).resize(...).renderAsync()` then `saveAsync(...)`.
-  `manipulateAsync` is deprecated.
 - `useCameraPermissions()` returns a tuple; wait for `onCameraReady` before `takePictureAsync`.
 - `Stack` no longer accepts `initialRouteName`; route files use `useRouter()`.
-- `EXPO_PUBLIC_*` vars must be read with dot notation (`process.env.EXPO_PUBLIC_API_BASE_URL`).
 
 Keep `PROGRESS.md` and `docs/` in sync with the code after each phase.

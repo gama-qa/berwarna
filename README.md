@@ -1,168 +1,107 @@
 # Berwarna
 
-Berwarna is an Android-first prototype that helps people with color vision deficiency identify
-the colors of everyday objects. Everything runs locally:
+Berwarna is an Android prototype that helps people with color vision deficiency identify the
+colors of everyday objects (SDG 10). Since v0.2 it is a **standalone, fully offline app**:
 
-- an **Expo Go** app on the phone,
-- a **FastAPI** backend on the laptop,
-- a deterministic **Color Engine**,
-- the **Qwen3-VL 2B** vision model through **Ollama**.
+- a deterministic **Color Engine** runs on the phone (TypeScript, parity-tested against the
+  original Python engine);
+- the **Qwen3-VL 2B Instruct** vision model runs on the phone through **llama.rn** (llama.cpp);
+- the model (~1.55 GB) is downloaded once by the app itself, after the user agrees. It is not
+  inside the APK.
 
-No cloud services or paid APIs are used.
+After setup the app needs no laptop, no server, no Expo Go and no internet. No cloud AI, paid
+APIs, accounts or analytics are used. The app's user interface is in Indonesian; these docs are
+in English.
 
-The app's user interface is in Indonesian. These docs are in English.
+## Install on a phone
 
-## What you need (Windows)
+1. Copy **`Berwarna.apk`** (project folder, 117.2 MB) to the phone: USB cable, Google Drive, or
+   WhatsApp to yourself.
+2. Open it on the phone and allow "install unknown apps" when asked. With USB debugging on,
+   `adb install -r Berwarna.apk` also works.
+3. Open Berwarna and follow onboarding → profile → **Siapkan AI di perangkatmu**.
+   Tap **Instal AI sekarang** (preferably on Wi-Fi), or **Lewati untuk sekarang** to use the basic
+   Color Engine only. The AI can be installed later from **Pengaturan → AI di Perangkat**.
 
-| Tool | Version used | Check |
-|---|---|---|
-| Node.js | 24.x (SDK 58 needs ≥ 22.13) | `node --version` |
-| Python | 3.12 | `python --version` |
-| Ollama | 0.40.x | `ollama --version` |
-| Expo Go | latest from the Play Store (must support SDK 58) | on the phone |
+Phone requirements:
 
-The phone and the laptop must be on the **same Wi-Fi network**.
+- Android, 64-bit ARM (arm64-v8a): practically every phone from about 2017 on.
+- About **2 GB free storage** (1.55 GB model + 300 MB headroom) for the AI.
+- **4 GB RAM or more is recommended** for the AI. With less, the app warns before installing; the
+  basic color scan works on any phone.
 
-## First-time setup
+## Build the APK yourself (Windows)
 
-Open PowerShell in the project folder (`berwarna`).
+Needs Node.js 24, Android Studio (SDK + its bundled JDK). No Expo account or cloud build.
 
 ```powershell
-# 1. Local AI model (about 1.9 GB, needed once)
-ollama pull qwen3-vl:2b
-
-# 2. Backend
-cd backend
-python -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements.txt
-cd ..
-
-# 3. Mobile app
 cd mobile
 npm install
-cd ..
+powershell -ExecutionPolicy Bypass -File .\build-apk.ps1               # phones  -> ..\Berwarna.apk
+powershell -ExecutionPolicy Bypass -File .\build-apk.ps1 -Archs x86_64  # emulator -> ..\Berwarna-x86_64.apk
 ```
-
-### Set the laptop's IP address for the phone
-
-1. In PowerShell, run `ipconfig`.
-2. Find the **IPv4 Address** of your Wi-Fi or Ethernet adapter, for example `192.168.1.68`.
-3. Create `mobile\.env.local` (start by copying `mobile\.env.example`) with this line:
-
-   ```
-   EXPO_PUBLIC_API_BASE_URL=http://192.168.1.68:8000
-   ```
-
-If the IP address changes later, for example on another Wi-Fi network, you have two options:
-
-- Edit `.env.local` and reload the app.
-- In the app, go to **Beranda → Status server → Ubah alamat** and enter the new address.
-
-## Run the demo
-
-Use three PowerShell windows.
-
-**Window 1: Ollama.** Ollama usually runs already in the system tray. Check it with:
-
-```powershell
-ollama list        # qwen3-vl:2b should appear
-```
-
-**Window 2: Backend**
-
-```powershell
-cd backend
-.\.venv\Scripts\python -m uvicorn main:app --host 0.0.0.0 --port 8000
-```
-
-The first time this runs, Windows Firewall may ask whether to allow Python. Allow it on
-**Private networks** only. To check the backend, open `http://<laptop-ip>:8000/health` in the
-phone's browser. You should see `"status":"ok"`.
-
-**Window 3: Mobile app**
-
-```powershell
-cd mobile
-npx expo start
-```
-
-Open **Expo Go** on the Android phone and scan the QR code.
-
-### First AI request
-
-The first scan after starting loads the model into memory, which takes extra time. This laptop
-has no usable GPU, so the model runs on the CPU. Expect roughly 20–90 seconds per explanation.
-The color name itself appears within about a second, because it doesn't wait for the AI.
-
-## Build an installable APK (no Expo Go needed)
-
-This uses the local Android Studio SDK and JDK. No Expo account or cloud build is needed.
-
-```powershell
-cd mobile
-powershell -ExecutionPolicy Bypass -File .\build-apk.ps1
-```
-
-The script writes **`Berwarna.apk`** to the project folder. Copy it to the phone (USB, Google
-Drive, or WhatsApp to yourself), open it, and allow "install unknown apps". With USB debugging
-on, `adb install -r Berwarna.apk` also works.
 
 Notes:
 
-- **Why a script:** this project lives in a long folder path. The C++ parts of the build go over
-  Windows' 260-character path limit (`ninja: error: mkdir(...): No such file or directory`). The
-  script temporarily maps a short drive letter (for example `B:`) to the project with `subst`,
-  builds from there, and removes the mapping afterwards.
-- The first build downloads Gradle and the Android libraries, which took about 30 minutes here.
-  Later builds are much faster.
-- The server address is read from `mobile\.env.local` **at build time**. If the laptop's IP
-  changes, either rebuild, or change it in the app under **Beranda → Status server → Ubah alamat**.
-- The backend must still be running on the laptop, and the phone must be on the same Wi-Fi.
-- `app.json` enables `usesCleartextTraffic` through `expo-build-properties`. Without it, Android
-  blocks `http://192.168.x.x` in installed apps; Expo Go allows it.
-- The build is arm64 only (`buildArchs`), which covers virtually all phones from about 2017 on.
-- The APK is signed with the debug key from the Expo template. That's fine for demos, but not
-  for the Play Store.
-- The app is Android-only. `npx expo start` → `w` (web) is not supported and shows a blank page.
+- **Why a script:** the project folder path is long and the C++ parts of the build exceed
+  Windows' 260-character path limit. The script mirrors `mobile\` to `%USERPROFILE%\bwb`,
+  regenerates the native project there (`expo prebuild --clean`), builds, and copies the APK back.
+  The plugin `plugins/withCmakeObjectPathMax.js` handles one library whose paths are too long even
+  from there.
+- First build ≈ 30 min (Gradle and Android libraries download), later builds ≈ 4–7 min.
+- `npm install` runs llama.rn's install script (approved in `package.json` → `allowScripts`),
+  which downloads its prebuilt native libraries from the official llama.rn GitHub release and
+  checks their SHA-256.
+- The APK is signed with the debug key from the Expo template: fine for demos and sideloading,
+  not for the Play Store.
+- The app no longer runs in **Expo Go** (it contains native code: llama.rn and a local module).
+  `npx expo start` → web is not supported either.
 
 ## Tests
 
 ```powershell
-cd backend
-.\.venv\Scripts\python -m pytest          # unit and API tests (Ollama is mocked)
-.\.venv\Scripts\python -m pytest -m live  # real-model test, needs Ollama and qwen3-vl:2b
+cd mobile
+npm test              # Color Engine parity with Python (18 fixtures) + prompt/validation/fallback
+npm run typecheck     # TypeScript strict (app + tests)
 
-cd ..\mobile
-npx tsc --noEmit                          # TypeScript strict check
+cd ..\backend         # reference implementation (no longer used by the app)
+.\.venv\Scripts\python -m pytest
+.\.venv\Scripts\python -m tools.export_parity_fixtures   # regenerate parity fixtures
 ```
 
-Actual results are recorded in [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+Actual results, including the emulator run of the full install and on-device inference, are in
+[docs/TEST_REPORT.md](docs/TEST_REPORT.md).
 
-## Configuration
+## How the AI model is installed
 
-| Variable | Where | Default |
-|---|---|---|
-| `EXPO_PUBLIC_API_BASE_URL` | `mobile/.env.local` | none (required) |
-| `OLLAMA_BASE_URL` | `backend/.env` | `http://127.0.0.1:11434` |
-| `OLLAMA_MODEL` | `backend/.env` | `qwen3-vl:2b` |
-| `OLLAMA_TIMEOUT_SECONDS` | `backend/.env` | `120` |
-| `OLLAMA_KEEP_ALIVE`, `OLLAMA_MAX_TOKENS`, `MAX_UPLOAD_MB`, `AI_IMAGE_MAX_SIDE` | `backend/.env` | see `backend/.env.example` |
+| | |
+|---|---|
+| Source | `huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF`, pinned revision `52d6c8ff…` |
+| Files | `Qwen3VL-2B-Instruct-Q4_K_M.gguf` (1,107,409,952 B) + `mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf` (445,053,216 B) |
+| Integrity | SHA-256 of each file checked before use |
+| Location | app-private storage (`files/models`), removed with the app |
+| Progress | real bytes on disk; pause, resume, cancel; resumes after network loss or app restart |
+| Ready when | model + vision projector loaded **and** a real image self-test answered |
+
+Removing the AI (**Pengaturan → AI di Perangkat → Hapus AI**) deletes only the model files;
+profile and scan history stay.
 
 ## Troubleshooting
 
 | Problem | What to do |
 |---|---|
-| The app says "Tidak dapat terhubung ke server" | Check that the backend is running with `--host 0.0.0.0`, that both devices are on the same Wi-Fi, and that the IP is correct. Also check Windows Firewall, and that the network is set to *Private*. |
-| "AI lokal belum tersedia" | Run `ollama list`. If the model is missing, run `ollama pull qwen3-vl:2b`. Color identification still works in the meantime. |
-| The explanation is labelled "Templat otomatis" | The AI timed out or failed. The measured color is still valid. You can raise `OLLAMA_TIMEOUT_SECONDS`. |
-| "Kualitas gambar buruk" | Improve the lighting, avoid reflections, and keep a single color inside the box. |
+| "Ruang penyimpanan tidak cukup" | Free about 2 GB, then tap **Periksa lagi**. |
+| Download paused with "Koneksi internet terputus" | It resumes by itself when internet returns, from the last position. |
+| "AI berhasil diunduh, tetapi belum bisa dijalankan" | The phone probably lacks memory. Close other apps and tap **Coba lagi** (no re-download). The color scan still works. |
+| Explanation labelled "Templat otomatis" | The AI isn't installed, timed out, or gave an unusable answer. The measured color is still valid. |
+| "Kualitas gambar buruk" | Improve the lighting, avoid reflections, keep a single color inside the box. |
 
 ## Project docs
 
 - [docs/PRODUCT_SCOPE.md](docs/PRODUCT_SCOPE.md)
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- [docs/API_SPEC.md](docs/API_SPEC.md)
 - [docs/TEST_REPORT.md](docs/TEST_REPORT.md)
+- [docs/API_SPEC.md](docs/API_SPEC.md) (legacy laptop backend)
 - [PROGRESS.md](PROGRESS.md)
 
 Berwarna's screening is a demonstration and is **not** a medical diagnosis. Color names are

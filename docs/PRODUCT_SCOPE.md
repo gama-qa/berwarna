@@ -5,8 +5,9 @@ everyday objects: clothes, shoes, furniture, packaging, accessories, electronics
 independent choices harder. Berwarna supports **SDG 10 — Reduced Inequalities** by making color
 information accessible.
 
-**Prototype goal.** Deliver a working, demonstrable Android prototype that runs entirely on a
-local laptop plus a phone running Expo Go. No cloud and no paid APIs.
+**Prototype goal.** Deliver a working, demonstrable standalone Android app (APK) that runs
+entirely on the phone and works offline after a one-time, in-app AI model download. No cloud
+inference and no paid APIs. (v0.1 used a laptop server with Ollama; that is no longer required.)
 
 ## In scope (P0)
 
@@ -14,11 +15,16 @@ local laptop plus a phone running Expo Go. No cloud and no paid APIs.
 - A **labelled demonstration** screening with manual profile selection: protan, deutan, tritan,
   no known CVD, or unknown. The user can skip it.
 - Profile result, persisted in AsyncStorage and changeable later.
+- **AI Model Setup** after the profile step: model name, real download size, free storage,
+  offline and privacy information, Wi-Fi advice, explicit consent, "Lewati untuk sekarang".
+- An install manager with real byte progress, pause/resume/cancel, checksum verification,
+  runtime initialization and a multimodal self-test before "AI siap digunakan."
 - A dashboard with the scan CTA "Pindai Warna", the profile, how-it-works steps, recent scans,
-  and the server/AI status.
+  and the on-device AI status; Settings with the "AI di Perangkat" section.
 - A camera scanner with a target box, torch, capture, retake, and tap-to-move region selection.
-- A deterministic Color Engine that returns the color name, HEX, family and quality warnings.
-- A local Qwen3-VL explanation personalized to the user's profile, with a deterministic,
+- A deterministic on-device Color Engine that returns the color name, HEX, family and quality
+  warnings, with or without the AI and without internet.
+- An on-device Qwen3-VL 2B Instruct explanation personalized to the user's profile, with a deterministic,
   labelled fallback.
 - A result screen where the color name is the most prominent element, with text-to-speech in
   Indonesian.
