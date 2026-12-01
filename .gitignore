@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Environment files (local IPs, machine-specific settings)
+.env
+.env.local
+.env.*.local
+
+# Node / Expo (mobile/.gitignore covers the rest)
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Build output
+*.apk

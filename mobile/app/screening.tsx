@@ -1,0 +1,152 @@
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+
+import { Button } from '@/components/Button';
+import { Disclaimer } from '@/components/Disclaimer';
+import { useProfile } from '@/components/ProfileProvider';
+import { Screen } from '@/components/Screen';
+import { SCREENING_DISCLAIMER } from '@/constants/profiles';
+import demo from '@/constants/screeningDemo.json';
+import { colors, radius, spacing, type } from '@/constants/theme';
+
+type Stage = 'intro' | 'demo' | 'summary';
+type Answer = 'different' | 'similar';
+
+export default function ScreeningScreen() {
+  const router = useRouter();
+  const { updateProfile } = useProfile();
+  const [stage, setStage] = useState<Stage>('intro');
+  const [index, setIndex] = useState(0);
+  const [answers, setAnswers] = useState<Answer[]>([]);
+  const [revealed, setRevealed] = useState(false);
+
+  const pairs = demo.pairs;
+  const pair = pairs[index];
+
+  const skip = async () => {
+    await updateProfile('unknown').catch(() => undefined);
+    router.replace({ pathname: '/profile', params: { stage: 'result' } });
+  };
+
+  const answer = (value: Answer) => {
+    setAnswers((prev) => [...prev, value]);
+    setRevealed(true);
+  };
+
+  const next = () => {
+    setRevealed(false);
+    if (index + 1 < pairs.length) setIndex(index + 1);
+    else setStage('summary');
+  };
+
+  if (stage === 'intro') {
+    return (
+      <Screen
+        footer={
+          <>
+            <Button label="Coba simulasi" icon="play-outline" onPress={() => setStage('demo')} />
+            <Button
+              label="Pilih profil secara manual"
+              variant="secondary"
+              onPress={() => router.push({ pathname: '/profile', params: { stage: 'select' } })}
+            />
+            <Button label="Lewati untuk sekarang" variant="ghost" onPress={skip} />
+          </>
+        }
+      >
+        <Text style={type.label}>PROFIL PENGLIHATAN WARNA</Text>
+        <Text style={type.title} accessibilityRole="header">
+          Sesuaikan Berwarna dengan penglihatanmu
+        </Text>
+        <Text style={type.bodySecondary}>
+          Kamu bisa mencoba simulasi singkat, memilih profil yang sudah kamu ketahui, atau melewati langkah ini.
+          Profil bisa diubah kapan saja.
+        </Text>
+        <Disclaimer text={SCREENING_DISCLAIMER} />
+      </Screen>
+    );
+  }
+
+  if (stage === 'demo' && pair) {
+    return (
+      <Screen
+        footer={
+          revealed ? (
+            <Button label={index + 1 < pairs.length ? 'Lanjut' : 'Lihat ringkasan'} icon="arrow-forward" onPress={next} />
+          ) : (
+            <>
+              <Button label="Tampak berbeda" onPress={() => answer('different')} />
+              <Button label="Tampak mirip" variant="secondary" onPress={() => answer('similar')} />
+            </>
+          )
+        }
+      >
+        <Text style={type.label}>
+          SIMULASI DEMONSTRASI · {index + 1} DARI {pairs.length}
+        </Text>
+        <Text style={type.title} accessibilityRole="header">
+          Apakah kedua kotak ini tampak berbeda warnanya?
+        </Text>
+        <View style={styles.pairRow}>
+          {[pair.left, pair.right].map((swatch, i) => (
+            <View key={i} style={styles.pairItem}>
+              <View
+                style={[styles.swatch, { backgroundColor: swatch.hex }]}
+                accessible
+                accessibilityLabel={revealed ? `Kotak ${i === 0 ? 'A' : 'B'}: ${swatch.name}` : `Kotak ${i === 0 ? 'A' : 'B'}`}
+              />
+              <Text style={type.heading}>Kotak {i === 0 ? 'A' : 'B'}</Text>
+              {revealed ? <Text style={type.bodySecondary}>{swatch.name}</Text> : null}
+            </View>
+          ))}
+        </View>
+        {revealed ? (
+          <Text style={type.bodySecondary} accessibilityLiveRegion="polite">
+            Pasangan seperti ini sering terlihat mirip bagi sebagian orang dengan defisiensi penglihatan warna.
+          </Text>
+        ) : null}
+        <Text style={type.caption}>{demo.label}. Jawabanmu tidak digunakan untuk menentukan profil.</Text>
+      </Screen>
+    );
+  }
+
+  const similarCount = answers.filter((a) => a === 'similar').length;
+  return (
+    <Screen
+      footer={
+        <>
+          <Button
+            label="Pilih profil"
+            onPress={() => router.replace({ pathname: '/profile', params: { stage: 'select' } })}
+          />
+          <Button label="Lanjut tanpa profil" variant="secondary" onPress={skip} />
+        </>
+      }
+    >
+      <Text style={type.label}>SIMULASI SELESAI</Text>
+      <Text style={type.title} accessibilityRole="header">
+        Kamu menandai {similarCount} dari {pairs.length} pasangan sebagai tampak mirip.
+      </Text>
+      <Text style={type.bodySecondary}>
+        Simulasi ini hanya contoh dan tidak menentukan profil penglihatan warnamu. Jika kamu sering kesulitan
+        membedakan warna, pertimbangkan pemeriksaan oleh tenaga kesehatan profesional.
+      </Text>
+      <Text style={type.bodySecondary}>
+        Jika kamu sudah mengetahui profilmu, pilih secara manual. Jika belum, kamu tetap bisa memakai Berwarna.
+      </Text>
+      <Disclaimer text={SCREENING_DISCLAIMER} />
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  pairRow: { flexDirection: 'row', gap: spacing.md },
+  pairItem: { flex: 1, gap: spacing.sm },
+  swatch: {
+    aspectRatio: 1,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+});

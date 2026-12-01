@@ -1,0 +1,10 @@
+{
+  "label": "Simulasi demonstrasi — bukan materi tes yang tervalidasi",
+  "pairs": [
+    { "id": "red_green", "left": { "name": "Merah", "hex": "#B5452E" }, "right": { "name": "Hijau olive", "hex": "#808000" } },
+    { "id": "green_brown", "left": { "name": "Hijau tua", "hex": "#4B5320" }, "right": { "name": "Cokelat", "hex": "#7B4A2A" } },
+    { "id": "blue_purple", "left": { "name": "Biru", "hex": "#1E63D0" }, "right": { "name": "Ungu", "hex": "#7B3FA0" } },
+    { "id": "blue_green", "left": { "name": "Biru turkis", "hex": "#1AA7C9" }, "right": { "name": "Hijau toska", "hex": "#30B5A6" } },
+    { "id": "pink_grey", "left": { "name": "Merah muda dusty", "hex": "#C9939A" }, "right": { "name": "Abu-abu", "hex": "#A0A0A0" } }
+  ]
+}
