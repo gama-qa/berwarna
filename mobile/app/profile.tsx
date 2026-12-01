@@ -8,6 +8,8 @@ import { useProfile } from '@/components/ProfileProvider';
 import { Screen } from '@/components/Screen';
 import { PERSONAL_VARIATION_NOTE, PROFILE_ORDER, PROFILES } from '@/constants/profiles';
 import { colors, MIN_TOUCH, radius, spacing, type } from '@/constants/theme';
+import { getModelState } from '@/services/modelManager';
+import { isModelSetupSeen } from '@/services/storage';
 import type { ProfileType } from '@/types';
 
 export default function ProfileScreen() {
@@ -30,13 +32,19 @@ export default function ProfileScreen() {
     setStage('result');
   };
 
+  const next = async () => {
+    // During onboarding the AI setup comes next; afterwards, profile changes return home.
+    const seen = await isModelSetupSeen().catch(() => true);
+    router.replace(!seen && getModelState().status !== 'ready' ? '/model-setup' : '/home');
+  };
+
   if (stage === 'result') {
     const info = PROFILES[profile];
     return (
       <Screen
         footer={
           <>
-            <Button label="Lanjut ke beranda" icon="arrow-forward" onPress={() => router.replace('/home')} />
+            <Button label="Lanjut" icon="arrow-forward" onPress={next} />
             <Button label="Ubah profil" variant="secondary" onPress={() => setStage('select')} />
           </>
         }
@@ -49,7 +57,7 @@ export default function ProfileScreen() {
         <View style={styles.note}>
           <Text style={type.bodySecondary}>{PERSONAL_VARIATION_NOTE}</Text>
           <Text style={type.bodySecondary}>
-            Profil ini kamu pilih sendiri dan bukan hasil diagnosis. Kamu bisa mengubahnya kapan saja dari beranda.
+            Profil ini kamu pilih sendiri dan bukan hasil diagnosis. Kamu bisa mengubahnya kapan saja dari beranda atau Pengaturan.
           </Text>
         </View>
       </Screen>

@@ -1,0 +1,7 @@
+{
+  "name": "berwarna-native",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Berwarna local Expo module: model downloads, checksums, storage info and pixel decoding (Android).",
+  "main": "index.ts"
+}

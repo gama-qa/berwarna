@@ -1,0 +1,750 @@
+{
+  "version": 1,
+  "note": "Approximate everyday color labels. Names are approximate, not exact physical matches.",
+  "colors": [
+    {
+      "id": "merah",
+      "name_id": "Merah",
+      "name_en": "Red",
+      "hex": "#D32F2F",
+      "rgb": [
+        211,
+        47,
+        47
+      ],
+      "family": "merah"
+    },
+    {
+      "id": "merah_terang",
+      "name_id": "Merah terang",
+      "name_en": "Bright red",
+      "hex": "#FF2A2A",
+      "rgb": [
+        255,
+        42,
+        42
+      ],
+      "family": "merah"
+    },
+    {
+      "id": "merah_tua",
+      "name_id": "Merah tua",
+      "name_en": "Dark red",
+      "hex": "#8B1A1A",
+      "rgb": [
+        139,
+        26,
+        26
+      ],
+      "family": "merah"
+    },
+    {
+      "id": "merah_marun",
+      "name_id": "Merah marun",
+      "name_en": "Maroon",
+      "hex": "#800000",
+      "rgb": [
+        128,
+        0,
+        0
+      ],
+      "family": "merah"
+    },
+    {
+      "id": "merah_bata",
+      "name_id": "Merah bata",
+      "name_en": "Brick red",
+      "hex": "#B5452E",
+      "rgb": [
+        181,
+        69,
+        46
+      ],
+      "family": "merah"
+    },
+    {
+      "id": "merah_crimson",
+      "name_id": "Merah crimson",
+      "name_en": "Crimson",
+      "hex": "#DC143C",
+      "rgb": [
+        220,
+        20,
+        60
+      ],
+      "family": "merah"
+    },
+    {
+      "id": "merah_burgundi",
+      "name_id": "Merah burgundi",
+      "name_en": "Burgundy",
+      "hex": "#6D1A36",
+      "rgb": [
+        109,
+        26,
+        54
+      ],
+      "family": "merah"
+    },
+    {
+      "id": "oranye",
+      "name_id": "Oranye",
+      "name_en": "Orange",
+      "hex": "#F57C00",
+      "rgb": [
+        245,
+        124,
+        0
+      ],
+      "family": "oranye"
+    },
+    {
+      "id": "oranye_muda",
+      "name_id": "Oranye muda",
+      "name_en": "Light orange",
+      "hex": "#FFB067",
+      "rgb": [
+        255,
+        176,
+        103
+      ],
+      "family": "oranye"
+    },
+    {
+      "id": "oranye_tua",
+      "name_id": "Oranye tua",
+      "name_en": "Dark orange",
+      "hex": "#C75B12",
+      "rgb": [
+        199,
+        91,
+        18
+      ],
+      "family": "oranye"
+    },
+    {
+      "id": "terakota",
+      "name_id": "Terakota",
+      "name_en": "Terracotta",
+      "hex": "#C4643B",
+      "rgb": [
+        196,
+        100,
+        59
+      ],
+      "family": "oranye"
+    },
+    {
+      "id": "koral",
+      "name_id": "Koral",
+      "name_en": "Coral",
+      "hex": "#FF7F50",
+      "rgb": [
+        255,
+        127,
+        80
+      ],
+      "family": "oranye"
+    },
+    {
+      "id": "peach",
+      "name_id": "Peach",
+      "name_en": "Peach",
+      "hex": "#FFCBA4",
+      "rgb": [
+        255,
+        203,
+        164
+      ],
+      "family": "oranye"
+    },
+    {
+      "id": "kuning",
+      "name_id": "Kuning",
+      "name_en": "Yellow",
+      "hex": "#FFD600",
+      "rgb": [
+        255,
+        214,
+        0
+      ],
+      "family": "kuning"
+    },
+    {
+      "id": "kuning_muda",
+      "name_id": "Kuning muda",
+      "name_en": "Light yellow",
+      "hex": "#FFF59D",
+      "rgb": [
+        255,
+        245,
+        157
+      ],
+      "family": "kuning"
+    },
+    {
+      "id": "kuning_mustard",
+      "name_id": "Kuning mustard",
+      "name_en": "Mustard yellow",
+      "hex": "#D4A21B",
+      "rgb": [
+        212,
+        162,
+        27
+      ],
+      "family": "kuning"
+    },
+    {
+      "id": "kuning_emas",
+      "name_id": "Kuning emas",
+      "name_en": "Golden yellow",
+      "hex": "#DAA520",
+      "rgb": [
+        218,
+        165,
+        32
+      ],
+      "family": "kuning"
+    },
+    {
+      "id": "kuning_lemon",
+      "name_id": "Kuning lemon",
+      "name_en": "Lemon yellow",
+      "hex": "#F3EC3A",
+      "rgb": [
+        243,
+        236,
+        58
+      ],
+      "family": "kuning"
+    },
+    {
+      "id": "hijau",
+      "name_id": "Hijau",
+      "name_en": "Green",
+      "hex": "#2E9E44",
+      "rgb": [
+        46,
+        158,
+        68
+      ],
+      "family": "hijau"
+    },
+    {
+      "id": "hijau_tua",
+      "name_id": "Hijau tua",
+      "name_en": "Dark green",
+      "hex": "#1B5E20",
+      "rgb": [
+        27,
+        94,
+        32
+      ],
+      "family": "hijau"
+    },
+    {
+      "id": "hijau_muda",
+      "name_id": "Hijau muda",
+      "name_en": "Light green",
+      "hex": "#8BC34A",
+      "rgb": [
+        139,
+        195,
+        74
+      ],
+      "family": "hijau"
+    },
+    {
+      "id": "hijau_olive",
+      "name_id": "Hijau olive",
+      "name_en": "Olive green",
+      "hex": "#808000",
+      "rgb": [
+        128,
+        128,
+        0
+      ],
+      "family": "hijau"
+    },
+    {
+      "id": "hijau_sage",
+      "name_id": "Hijau sage",
+      "name_en": "Sage green",
+      "hex": "#9CAF88",
+      "rgb": [
+        156,
+        175,
+        136
+      ],
+      "family": "hijau"
+    },
+    {
+      "id": "hijau_army",
+      "name_id": "Hijau army",
+      "name_en": "Army green",
+      "hex": "#4B5320",
+      "rgb": [
+        75,
+        83,
+        32
+      ],
+      "family": "hijau"
+    },
+    {
+      "id": "hijau_mint",
+      "name_id": "Hijau mint",
+      "name_en": "Mint green",
+      "hex": "#98E2C6",
+      "rgb": [
+        152,
+        226,
+        198
+      ],
+      "family": "hijau"
+    },
+    {
+      "id": "hijau_toska",
+      "name_id": "Hijau toska",
+      "name_en": "Teal green",
+      "hex": "#30B5A6",
+      "rgb": [
+        48,
+        181,
+        166
+      ],
+      "family": "hijau"
+    },
+    {
+      "id": "hijau_botol",
+      "name_id": "Hijau botol",
+      "name_en": "Bottle green",
+      "hex": "#006A4E",
+      "rgb": [
+        0,
+        106,
+        78
+      ],
+      "family": "hijau"
+    },
+    {
+      "id": "hijau_limau",
+      "name_id": "Hijau limau",
+      "name_en": "Lime green",
+      "hex": "#B7D334",
+      "rgb": [
+        183,
+        211,
+        52
+      ],
+      "family": "hijau"
+    },
+    {
+      "id": "biru",
+      "name_id": "Biru",
+      "name_en": "Blue",
+      "hex": "#1E63D0",
+      "rgb": [
+        30,
+        99,
+        208
+      ],
+      "family": "biru"
+    },
+    {
+      "id": "biru_tua",
+      "name_id": "Biru tua",
+      "name_en": "Dark blue",
+      "hex": "#0D2F7A",
+      "rgb": [
+        13,
+        47,
+        122
+      ],
+      "family": "biru"
+    },
+    {
+      "id": "biru_navy",
+      "name_id": "Biru navy",
+      "name_en": "Navy blue",
+      "hex": "#1F2A50",
+      "rgb": [
+        31,
+        42,
+        80
+      ],
+      "family": "biru"
+    },
+    {
+      "id": "biru_denim",
+      "name_id": "Biru denim",
+      "name_en": "Denim blue",
+      "hex": "#3E5F8A",
+      "rgb": [
+        62,
+        95,
+        138
+      ],
+      "family": "biru"
+    },
+    {
+      "id": "biru_muda",
+      "name_id": "Biru muda",
+      "name_en": "Light blue",
+      "hex": "#8EC9F0",
+      "rgb": [
+        142,
+        201,
+        240
+      ],
+      "family": "biru"
+    },
+    {
+      "id": "biru_langit",
+      "name_id": "Biru langit",
+      "name_en": "Sky blue",
+      "hex": "#4FA9E8",
+      "rgb": [
+        79,
+        169,
+        232
+      ],
+      "family": "biru"
+    },
+    {
+      "id": "biru_turkis",
+      "name_id": "Biru turkis",
+      "name_en": "Turquoise blue",
+      "hex": "#1AA7C9",
+      "rgb": [
+        26,
+        167,
+        201
+      ],
+      "family": "biru"
+    },
+    {
+      "id": "biru_keabuan",
+      "name_id": "Biru keabuan",
+      "name_en": "Slate blue-grey",
+      "hex": "#6A8CA8",
+      "rgb": [
+        106,
+        140,
+        168
+      ],
+      "family": "biru"
+    },
+    {
+      "id": "biru_elektrik",
+      "name_id": "Biru elektrik",
+      "name_en": "Electric blue",
+      "hex": "#2440E8",
+      "rgb": [
+        36,
+        64,
+        232
+      ],
+      "family": "biru"
+    },
+    {
+      "id": "ungu",
+      "name_id": "Ungu",
+      "name_en": "Purple",
+      "hex": "#7B3FA0",
+      "rgb": [
+        123,
+        63,
+        160
+      ],
+      "family": "ungu"
+    },
+    {
+      "id": "ungu_tua",
+      "name_id": "Ungu tua",
+      "name_en": "Dark purple",
+      "hex": "#4A1E6B",
+      "rgb": [
+        74,
+        30,
+        107
+      ],
+      "family": "ungu"
+    },
+    {
+      "id": "ungu_lavender",
+      "name_id": "Ungu lavender",
+      "name_en": "Lavender",
+      "hex": "#B9A3E3",
+      "rgb": [
+        185,
+        163,
+        227
+      ],
+      "family": "ungu"
+    },
+    {
+      "id": "ungu_lilac",
+      "name_id": "Ungu lilac",
+      "name_en": "Lilac",
+      "hex": "#C8A2C8",
+      "rgb": [
+        200,
+        162,
+        200
+      ],
+      "family": "ungu"
+    },
+    {
+      "id": "ungu_terong",
+      "name_id": "Ungu terong",
+      "name_en": "Eggplant purple",
+      "hex": "#5E2750",
+      "rgb": [
+        94,
+        39,
+        80
+      ],
+      "family": "ungu"
+    },
+    {
+      "id": "merah_muda",
+      "name_id": "Merah muda",
+      "name_en": "Pink",
+      "hex": "#F48FB1",
+      "rgb": [
+        244,
+        143,
+        177
+      ],
+      "family": "merah muda"
+    },
+    {
+      "id": "merah_muda_pastel",
+      "name_id": "Merah muda pastel",
+      "name_en": "Pastel pink",
+      "hex": "#F8C8D8",
+      "rgb": [
+        248,
+        200,
+        216
+      ],
+      "family": "merah muda"
+    },
+    {
+      "id": "merah_muda_fuchsia",
+      "name_id": "Merah muda fuchsia",
+      "name_en": "Fuchsia",
+      "hex": "#D6268B",
+      "rgb": [
+        214,
+        38,
+        139
+      ],
+      "family": "merah muda"
+    },
+    {
+      "id": "merah_muda_dusty",
+      "name_id": "Merah muda dusty",
+      "name_en": "Dusty pink",
+      "hex": "#C9939A",
+      "rgb": [
+        201,
+        147,
+        154
+      ],
+      "family": "merah muda"
+    },
+    {
+      "id": "salem",
+      "name_id": "Salem",
+      "name_en": "Salmon",
+      "hex": "#F4A18C",
+      "rgb": [
+        244,
+        161,
+        140
+      ],
+      "family": "merah muda"
+    },
+    {
+      "id": "cokelat",
+      "name_id": "Cokelat",
+      "name_en": "Brown",
+      "hex": "#7B4A2A",
+      "rgb": [
+        123,
+        74,
+        42
+      ],
+      "family": "cokelat"
+    },
+    {
+      "id": "cokelat_tua",
+      "name_id": "Cokelat tua",
+      "name_en": "Dark brown",
+      "hex": "#4A2C1A",
+      "rgb": [
+        74,
+        44,
+        26
+      ],
+      "family": "cokelat"
+    },
+    {
+      "id": "cokelat_muda",
+      "name_id": "Cokelat muda",
+      "name_en": "Light brown",
+      "hex": "#B08060",
+      "rgb": [
+        176,
+        128,
+        96
+      ],
+      "family": "cokelat"
+    },
+    {
+      "id": "cokelat_karamel",
+      "name_id": "Cokelat karamel",
+      "name_en": "Caramel",
+      "hex": "#AF6E3D",
+      "rgb": [
+        175,
+        110,
+        61
+      ],
+      "family": "cokelat"
+    },
+    {
+      "id": "cokelat_camel",
+      "name_id": "Cokelat camel",
+      "name_en": "Camel",
+      "hex": "#C19A6B",
+      "rgb": [
+        193,
+        154,
+        107
+      ],
+      "family": "cokelat"
+    },
+    {
+      "id": "krem",
+      "name_id": "Krem",
+      "name_en": "Cream",
+      "hex": "#EEDFC0",
+      "rgb": [
+        238,
+        223,
+        192
+      ],
+      "family": "krem"
+    },
+    {
+      "id": "beige",
+      "name_id": "Beige",
+      "name_en": "Beige",
+      "hex": "#D8C3A5",
+      "rgb": [
+        216,
+        195,
+        165
+      ],
+      "family": "krem"
+    },
+    {
+      "id": "khaki",
+      "name_id": "Khaki",
+      "name_en": "Khaki",
+      "hex": "#C3B091",
+      "rgb": [
+        195,
+        176,
+        145
+      ],
+      "family": "krem"
+    },
+    {
+      "id": "putih",
+      "name_id": "Putih",
+      "name_en": "White",
+      "hex": "#FAFAFA",
+      "rgb": [
+        250,
+        250,
+        250
+      ],
+      "family": "putih"
+    },
+    {
+      "id": "putih_tulang",
+      "name_id": "Putih tulang",
+      "name_en": "Off-white",
+      "hex": "#F2EEE3",
+      "rgb": [
+        242,
+        238,
+        227
+      ],
+      "family": "putih"
+    },
+    {
+      "id": "hitam",
+      "name_id": "Hitam",
+      "name_en": "Black",
+      "hex": "#141414",
+      "rgb": [
+        20,
+        20,
+        20
+      ],
+      "family": "hitam"
+    },
+    {
+      "id": "abu_abu",
+      "name_id": "Abu-abu",
+      "name_en": "Grey",
+      "hex": "#8A8A8A",
+      "rgb": [
+        138,
+        138,
+        138
+      ],
+      "family": "abu-abu"
+    },
+    {
+      "id": "abu_abu_tua",
+      "name_id": "Abu-abu tua",
+      "name_en": "Dark grey",
+      "hex": "#4A4A4A",
+      "rgb": [
+        74,
+        74,
+        74
+      ],
+      "family": "abu-abu"
+    },
+    {
+      "id": "abu_abu_muda",
+      "name_id": "Abu-abu muda",
+      "name_en": "Light grey",
+      "hex": "#C8C8C8",
+      "rgb": [
+        200,
+        200,
+        200
+      ],
+      "family": "abu-abu"
+    },
+    {
+      "id": "abu_abu_arang",
+      "name_id": "Abu-abu arang",
+      "name_en": "Charcoal grey",
+      "hex": "#2F3237",
+      "rgb": [
+        47,
+        50,
+        55
+      ],
+      "family": "abu-abu"
+    }
+  ]
+}

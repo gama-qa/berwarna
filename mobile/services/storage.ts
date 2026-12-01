@@ -6,8 +6,10 @@ const KEYS = {
   profile: 'berwarna.profile.v1',
   onboarded: 'berwarna.onboarded.v1',
   history: 'berwarna.history.v1',
-  serverUrl: 'berwarna.serverUrl.v1',
+  modelSetupSeen: 'berwarna.modelSetupSeen.v1',
 } as const;
+// The AI model's install state lives in services/modelManager.ts ('berwarna.model.v1').
+// Removing the model never touches the keys above.
 
 const MAX_HISTORY = 50;
 const VALID_PROFILES: ProfileType[] = ['protan', 'deutan', 'tritan', 'normal', 'unknown'];
@@ -50,12 +52,11 @@ export async function clearHistory(): Promise<void> {
   await AsyncStorage.removeItem(KEYS.history);
 }
 
-/** Optional override for the backend URL, so a changed Wi-Fi IP doesn't need a rebuild. */
-export async function getServerUrlOverride(): Promise<string | null> {
-  return AsyncStorage.getItem(KEYS.serverUrl);
+/** True once the user has seen the AI model setup screen (installed or skipped). */
+export async function isModelSetupSeen(): Promise<boolean> {
+  return (await AsyncStorage.getItem(KEYS.modelSetupSeen)) === 'true';
 }
 
-export async function setServerUrlOverride(url: string | null): Promise<void> {
-  if (url) await AsyncStorage.setItem(KEYS.serverUrl, url);
-  else await AsyncStorage.removeItem(KEYS.serverUrl);
+export async function setModelSetupSeen(): Promise<void> {
+  await AsyncStorage.setItem(KEYS.modelSetupSeen, 'true');
 }

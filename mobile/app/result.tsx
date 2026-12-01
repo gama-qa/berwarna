@@ -9,8 +9,8 @@ import { QualityBadge } from '@/components/QualityBadge';
 import { Screen } from '@/components/Screen';
 import { PERSONAL_VARIATION_NOTE, PROFILES } from '@/constants/profiles';
 import { colors, MIN_TOUCH, radius, spacing, type } from '@/constants/theme';
-import { ApiError, explainColor, scanColor } from '@/services/api';
 import { roiToContainBox, type Size } from '@/services/roi';
+import { explainColor, measureColor, ScanError } from '@/services/scan';
 import { getCurrentPhoto } from '@/services/session';
 import { findIndonesianVoice, speakIndonesian, stopSpeaking } from '@/services/speech';
 import { addHistoryItem } from '@/services/storage';
@@ -25,7 +25,7 @@ type ExplainState =
   | { kind: 'idle' }
   | { kind: 'loading' }
   | { kind: 'done'; result: ExplainResponse }
-  /** The request itself failed; we show a local template, clearly labelled. */
+  /** Unexpected failure; we show a local template, clearly labelled. */
   | { kind: 'local'; reason: string };
 
 function localExplanation(color: ColorResult): string {
@@ -58,22 +58,27 @@ export default function ResultScreen() {
     (async () => {
       let scan: ScanResponse;
       try {
-        scan = await scanColor(photo, profile, controller.signal);
+        // Let the loading state render before the (synchronous) color math runs.
+        await new Promise((resolve) => setTimeout(resolve, 16));
+        scan = await measureColor(photo, profile);
       } catch (error) {
         if (controller.signal.aborted) return;
-        setScanState({ kind: 'error', message: error instanceof Error ? error.message : 'Analisis warna gagal.' });
+        setScanState({
+          kind: 'error',
+          message: error instanceof ScanError ? error.message : 'Analisis warna gagal. Coba pindai ulang.',
+        });
         return;
       }
       if (controller.signal.aborted) return;
+      // The measured color is shown immediately; the AI explanation follows independently.
       setScanState({ kind: 'done', scan });
       setExplainState({ kind: 'loading' });
       try {
-        const result = await explainColor(photo, profile, controller.signal);
+        const result = await explainColor(photo, scan.color, profile);
         if (!controller.signal.aborted) setExplainState({ kind: 'done', result });
-      } catch (error) {
+      } catch {
         if (controller.signal.aborted) return;
-        const reason = error instanceof ApiError ? error.message : 'Analisis AI gagal.';
-        setExplainState({ kind: 'local', reason });
+        setExplainState({ kind: 'local', reason: 'analisis AI gagal' });
       }
     })();
 
@@ -267,8 +272,8 @@ export default function ResultScreen() {
               <View style={styles.loading} accessibilityLiveRegion="polite">
                 <ActivityIndicator color={colors.text} />
                 <Text style={[type.bodySecondary, styles.flex]}>
-                  AI lokal sedang mengenali objek. Ini bisa memakan waktu hingga 1–2 menit. Nama warna di atas sudah bisa
-                  digunakan.
+                  AI di ponselmu sedang mengenali objek. Ini bisa memakan waktu beberapa puluh detik. Nama warna di atas
+                  sudah bisa digunakan.
                 </Text>
               </View>
             ) : (
@@ -288,15 +293,20 @@ export default function ResultScreen() {
                   </View>
                 ) : null}
                 {explainState.kind === 'done' && explainState.result.source === 'fallback' ? (
-                  <Text style={type.caption}>
-                    Analisis AI lokal sedang tidak tersedia ({explainState.result.fallback_reason}). Penjelasan di atas
-                    dibuat dari templat otomatis.
-                  </Text>
+                  <View style={styles.fallbackNote}>
+                    <Text style={type.caption}>
+                      Penjelasan di atas dibuat dari templat otomatis, bukan oleh AI ({explainState.result.fallback_reason}).
+                    </Text>
+                    {explainState.result.fallback_reason === 'AI di perangkat belum dipasang' ? (
+                      <Pressable accessibilityRole="button" onPress={() => router.push('/settings')} style={styles.linkButton}>
+                        <Text style={styles.link}>Pasang AI di perangkat</Text>
+                      </Pressable>
+                    ) : null}
+                  </View>
                 ) : null}
                 {explainState.kind === 'local' ? (
                   <Text style={type.caption}>
-                    Analisis AI lokal sedang tidak tersedia ({explainState.reason}). Penjelasan di atas dibuat dari templat
-                    otomatis.
+                    Penjelasan di atas dibuat dari templat otomatis, bukan oleh AI ({explainState.reason}).
                   </Text>
                 ) : null}
               </View>
@@ -326,7 +336,7 @@ function SourceTag({ state }: { state: ExplainState }) {
     return (
       <View style={styles.tag}>
         <Ionicons name="sparkles-outline" size={14} color={colors.text} />
-        <Text style={styles.tagText}>AI lokal · {state.result.model}</Text>
+        <Text style={styles.tagText}>AI di perangkat · {state.result.model}</Text>
       </View>
     );
   }
@@ -384,4 +394,7 @@ const styles = StyleSheet.create({
   tagText: { fontSize: 12, fontWeight: '600', color: colors.text },
   row: { flexDirection: 'row', gap: spacing.sm },
   flex: { flex: 1 },
+  fallbackNote: { gap: spacing.xs },
+  linkButton: { minHeight: MIN_TOUCH, justifyContent: 'center', alignSelf: 'flex-start' },
+  link: { fontSize: 15, fontWeight: '600', textDecorationLine: 'underline', color: colors.text },
 });

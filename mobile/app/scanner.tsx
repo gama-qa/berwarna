@@ -23,7 +23,7 @@ import { boxToRoi, centerBoxAt, type Box, type Size } from '@/services/roi';
 import { setCurrentPhoto } from '@/services/session';
 
 const GUIDE_FRACTION = 0.3; // guide side as a fraction of the shorter container side
-const MAX_UPLOAD_SIDE = 1280;
+const MAX_ANALYSIS_SIDE = 1280;
 
 interface Photo {
   uri: string;
@@ -70,11 +70,11 @@ export default function ScannerScreen() {
     try {
       const shot = await cameraRef.current.takePictureAsync({ quality: 0.9, exif: false });
       if (!shot?.uri) throw new Error('no photo');
-      // Downscale before upload. Rendering also bakes in orientation.
+      // Downscale before on-device analysis. Rendering also bakes in orientation.
       const longest = Math.max(shot.width, shot.height);
       const context = ImageManipulator.manipulate(shot.uri);
-      if (longest > MAX_UPLOAD_SIDE) {
-        context.resize(shot.width >= shot.height ? { width: MAX_UPLOAD_SIDE, height: null } : { width: null, height: MAX_UPLOAD_SIDE });
+      if (longest > MAX_ANALYSIS_SIDE) {
+        context.resize(shot.width >= shot.height ? { width: MAX_ANALYSIS_SIDE, height: null } : { width: null, height: MAX_ANALYSIS_SIDE });
       }
       const rendered = await context.renderAsync();
       const saved = await rendered.saveAsync({ compress: 0.88, format: SaveFormat.JPEG });
@@ -137,8 +137,8 @@ export default function ScannerScreen() {
           Berwarna membutuhkan akses kamera
         </Text>
         <Text style={type.bodySecondary}>
-          Kamera dipakai untuk memotret benda yang ingin kamu ketahui warnanya. Foto hanya dikirim ke server Berwarna
-          di laptopmu untuk dianalisis dan tidak disimpan permanen.
+          Kamera dipakai untuk memotret benda yang ingin kamu ketahui warnanya. Foto dianalisis langsung di ponselmu,
+          tidak dikirim ke mana pun, dan tidak disimpan permanen.
         </Text>
         {!permission.canAskAgain ? (
           <Text style={type.bodySecondary}>Izin kamera ditolak. Aktifkan izin kamera untuk Expo Go di pengaturan ponsel.</Text>

@@ -1,0 +1,1310 @@
+[
+ {
+  "name": "solid_red",
+  "file": "solid_red.png",
+  "roi": null,
+  "expected": {
+   "color_name": "Merah",
+   "color_name_en": "Red",
+   "color_id": "merah",
+   "family": "merah",
+   "measured_hex": "#C81E28",
+   "measured_rgb": [
+    200,
+    30,
+    40
+   ],
+   "measured_lab": [
+    43.31,
+    63.3,
+    39.98
+   ],
+   "reference_hex": "#D32F2F",
+   "delta_e": 3.65,
+   "alternatives": [
+    {
+     "id": "merah_crimson",
+     "name_id": "Merah crimson",
+     "name_en": "Crimson",
+     "hex": "#DC143C",
+     "family": "merah",
+     "delta_e": 5.98
+    },
+    {
+     "id": "merah_bata",
+     "name_id": "Merah bata",
+     "name_en": "Brick red",
+     "hex": "#B5452E",
+     "family": "merah",
+     "delta_e": 6.78
+    },
+    {
+     "id": "merah_tua",
+     "name_id": "Merah tua",
+     "name_en": "Dark red",
+     "hex": "#8B1A1A",
+     "family": "merah",
+     "delta_e": 12.14
+    }
+   ],
+   "quality": {
+    "level": "uncertain",
+    "mean_lightness": 43.31,
+    "dark_fraction": 0.0,
+    "overexposed_fraction": 0.0,
+    "color_spread": 0.0,
+    "warnings": [
+     {
+      "code": "small_region",
+      "message": "Area target terlalu kecil. Dekatkan kamera ke objek."
+     }
+    ]
+   },
+   "region_of_interest": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "image_size": [
+    64,
+    48
+   ]
+  }
+ },
+ {
+  "name": "solid_olive",
+  "file": "solid_olive.png",
+  "roi": null,
+  "expected": {
+   "color_name": "Hijau olive",
+   "color_name_en": "Olive green",
+   "color_id": "hijau_olive",
+   "family": "hijau",
+   "measured_hex": "#7F8000",
+   "measured_rgb": [
+    127,
+    128,
+    0
+   ],
+   "measured_lab": [
+    51.78,
+    -13.4,
+    56.57
+   ],
+   "reference_hex": "#808000",
+   "delta_e": 0.3,
+   "alternatives": [
+    {
+     "id": "hijau_army",
+     "name_id": "Hijau army",
+     "name_en": "Army green",
+     "hex": "#4B5320",
+     "family": "hijau",
+     "delta_e": 19.52
+    },
+    {
+     "id": "kuning_mustard",
+     "name_id": "Kuning mustard",
+     "name_en": "Mustard yellow",
+     "hex": "#D4A21B",
+     "family": "kuning",
+     "delta_e": 20.5
+    },
+    {
+     "id": "hijau",
+     "name_id": "Hijau",
+     "name_en": "Green",
+     "hex": "#2E9E44",
+     "family": "hijau",
+     "delta_e": 20.91
+    }
+   ],
+   "quality": {
+    "level": "uncertain",
+    "mean_lightness": 51.78,
+    "dark_fraction": 0.0,
+    "overexposed_fraction": 0.0,
+    "color_spread": 0.0,
+    "warnings": [
+     {
+      "code": "small_region",
+      "message": "Area target terlalu kecil. Dekatkan kamera ke objek."
+     }
+    ]
+   },
+   "region_of_interest": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "image_size": [
+    64,
+    48
+   ]
+  }
+ },
+ {
+  "name": "solid_navy",
+  "file": "solid_navy.png",
+  "roi": null,
+  "expected": {
+   "color_name": "Biru navy",
+   "color_name_en": "Navy blue",
+   "color_id": "biru_navy",
+   "family": "biru",
+   "measured_hex": "#141E5A",
+   "measured_rgb": [
+    20,
+    30,
+    90
+   ],
+   "measured_lab": [
+    14.49,
+    19.2,
+    -37.32
+   ],
+   "reference_hex": "#1F2A50",
+   "delta_e": 5.84,
+   "alternatives": [
+    {
+     "id": "biru_tua",
+     "name_id": "Biru tua",
+     "name_en": "Dark blue",
+     "hex": "#0D2F7A",
+     "family": "biru",
+     "delta_e": 6.84
+    },
+    {
+     "id": "ungu_tua",
+     "name_id": "Ungu tua",
+     "name_en": "Dark purple",
+     "hex": "#4A1E6B",
+     "family": "ungu",
+     "delta_e": 10.82
+    },
+    {
+     "id": "abu_abu_arang",
+     "name_id": "Abu-abu arang",
+     "name_en": "Charcoal grey",
+     "hex": "#2F3237",
+     "family": "abu-abu",
+     "delta_e": 17.77
+    }
+   ],
+   "quality": {
+    "level": "poor",
+    "mean_lightness": 14.49,
+    "dark_fraction": 1.0,
+    "overexposed_fraction": 0.0,
+    "color_spread": 0.0,
+    "warnings": [
+     {
+      "code": "too_dark",
+      "message": "Pencahayaan terlalu gelap. Coba pindai ulang di tempat yang lebih terang."
+     },
+     {
+      "code": "small_region",
+      "message": "Area target terlalu kecil. Dekatkan kamera ke objek."
+     }
+    ]
+   },
+   "region_of_interest": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "image_size": [
+    64,
+    48
+   ]
+  }
+ },
+ {
+  "name": "solid_pink",
+  "file": "solid_pink.png",
+  "roi": null,
+  "expected": {
+   "color_name": "Merah muda",
+   "color_name_en": "Pink",
+   "color_id": "merah_muda",
+   "family": "merah muda",
+   "measured_hex": "#F0A0BE",
+   "measured_rgb": [
+    240,
+    160,
+    190
+   ],
+   "measured_lab": [
+    74.44,
+    33.8,
+    -3.17
+   ],
+   "reference_hex": "#F48FB1",
+   "delta_e": 4.3,
+   "alternatives": [
+    {
+     "id": "merah_muda_dusty",
+     "name_id": "Merah muda dusty",
+     "name_en": "Dusty pink",
+     "hex": "#C9939A",
+     "family": "merah muda",
+     "delta_e": 9.86
+    },
+    {
+     "id": "merah_muda_pastel",
+     "name_id": "Merah muda pastel",
+     "name_en": "Pastel pink",
+     "hex": "#F8C8D8",
+     "family": "merah muda",
+     "delta_e": 10.09
+    },
+    {
+     "id": "ungu_lilac",
+     "name_id": "Ungu lilac",
+     "name_en": "Lilac",
+     "hex": "#C8A2C8",
+     "family": "ungu",
+     "delta_e": 10.11
+    }
+   ],
+   "quality": {
+    "level": "uncertain",
+    "mean_lightness": 74.44,
+    "dark_fraction": 0.0,
+    "overexposed_fraction": 0.0,
+    "color_spread": 0.0,
+    "warnings": [
+     {
+      "code": "small_region",
+      "message": "Area target terlalu kecil. Dekatkan kamera ke objek."
+     }
+    ]
+   },
+   "region_of_interest": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "image_size": [
+    64,
+    48
+   ]
+  }
+ },
+ {
+  "name": "solid_beige",
+  "file": "solid_beige.png",
+  "roi": null,
+  "expected": {
+   "color_name": "Krem",
+   "color_name_en": "Cream",
+   "color_id": "krem",
+   "family": "krem",
+   "measured_hex": "#E1D2B4",
+   "measured_rgb": [
+    225,
+    210,
+    180
+   ],
+   "measured_lab": [
+    84.69,
+    0.41,
+    16.76
+   ],
+   "reference_hex": "#EEDFC0",
+   "delta_e": 2.98,
+   "alternatives": [
+    {
+     "id": "beige",
+     "name_id": "Beige",
+     "name_en": "Beige",
+     "hex": "#D8C3A5",
+     "family": "krem",
+     "delta_e": 4.28
+    },
+    {
+     "id": "khaki",
+     "name_id": "Khaki",
+     "name_en": "Khaki",
+     "hex": "#C3B091",
+     "family": "krem",
+     "delta_e": 8.64
+    },
+    {
+     "id": "putih_tulang",
+     "name_id": "Putih tulang",
+     "name_en": "Off-white",
+     "hex": "#F2EEE3",
+     "family": "putih",
+     "delta_e": 9.5
+    }
+   ],
+   "quality": {
+    "level": "uncertain",
+    "mean_lightness": 84.69,
+    "dark_fraction": 0.0,
+    "overexposed_fraction": 0.0,
+    "color_spread": 0.0,
+    "warnings": [
+     {
+      "code": "small_region",
+      "message": "Area target terlalu kecil. Dekatkan kamera ke objek."
+     }
+    ]
+   },
+   "region_of_interest": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "image_size": [
+    64,
+    48
+   ]
+  }
+ },
+ {
+  "name": "solid_grey",
+  "file": "solid_grey.png",
+  "roi": null,
+  "expected": {
+   "color_name": "Abu-abu",
+   "color_name_en": "Grey",
+   "color_id": "abu_abu",
+   "family": "abu-abu",
+   "measured_hex": "#808080",
+   "measured_rgb": [
+    128,
+    128,
+    128
+   ],
+   "measured_lab": [
+    53.59,
+    -0.0,
+    0.0
+   ],
+   "reference_hex": "#8A8A8A",
+   "delta_e": 3.66,
+   "alternatives": [
+    {
+     "id": "biru_keabuan",
+     "name_id": "Biru keabuan",
+     "name_en": "Slate blue-grey",
+     "hex": "#6A8CA8",
+     "family": "biru",
+     "delta_e": 14.04
+    },
+    {
+     "id": "cokelat_muda",
+     "name_id": "Cokelat muda",
+     "name_en": "Light brown",
+     "hex": "#B08060",
+     "family": "cokelat",
+     "delta_e": 19.05
+    },
+    {
+     "id": "abu_abu_tua",
+     "name_id": "Abu-abu tua",
+     "name_en": "Dark grey",
+     "hex": "#4A4A4A",
+     "family": "abu-abu",
+     "delta_e": 20.18
+    }
+   ],
+   "quality": {
+    "level": "uncertain",
+    "mean_lightness": 53.59,
+    "dark_fraction": 0.0,
+    "overexposed_fraction": 0.0,
+    "color_spread": 0.0,
+    "warnings": [
+     {
+      "code": "small_region",
+      "message": "Area target terlalu kecil. Dekatkan kamera ke objek."
+     }
+    ]
+   },
+   "region_of_interest": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "image_size": [
+    64,
+    48
+   ]
+  }
+ },
+ {
+  "name": "solid_teal",
+  "file": "solid_teal.png",
+  "roi": null,
+  "expected": {
+   "color_name": "Hijau botol",
+   "color_name_en": "Bottle green",
+   "color_id": "hijau_botol",
+   "family": "hijau",
+   "measured_hex": "#008080",
+   "measured_rgb": [
+    0,
+    128,
+    128
+   ],
+   "measured_lab": [
+    48.25,
+    -28.85,
+    -8.47
+   ],
+   "reference_hex": "#006A4E",
+   "delta_e": 14.23,
+   "alternatives": [
+    {
+     "id": "hijau_toska",
+     "name_id": "Hijau toska",
+     "name_en": "Teal green",
+     "hex": "#30B5A6",
+     "family": "hijau",
+     "delta_e": 17.98
+    },
+    {
+     "id": "biru_turkis",
+     "name_id": "Biru turkis",
+     "name_en": "Turquoise blue",
+     "hex": "#1AA7C9",
+     "family": "biru",
+     "delta_e": 18.45
+    },
+    {
+     "id": "biru_keabuan",
+     "name_id": "Biru keabuan",
+     "name_en": "Slate blue-grey",
+     "hex": "#6A8CA8",
+     "family": "biru",
+     "delta_e": 19.34
+    }
+   ],
+   "quality": {
+    "level": "uncertain",
+    "mean_lightness": 48.25,
+    "dark_fraction": 0.0,
+    "overexposed_fraction": 0.0,
+    "color_spread": 0.0,
+    "warnings": [
+     {
+      "code": "small_region",
+      "message": "Area target terlalu kecil. Dekatkan kamera ke objek."
+     }
+    ]
+   },
+   "region_of_interest": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "image_size": [
+    64,
+    48
+   ]
+  }
+ },
+ {
+  "name": "solid_brown",
+  "file": "solid_brown.png",
+  "roi": null,
+  "expected": {
+   "color_name": "Cokelat",
+   "color_name_en": "Brown",
+   "color_id": "cokelat",
+   "family": "cokelat",
+   "measured_hex": "#78461E",
+   "measured_rgb": [
+    120,
+    70,
+    30
+   ],
+   "measured_lab": [
+    34.94,
+    17.81,
+    32.33
+   ],
+   "reference_hex": "#7B4A2A",
+   "delta_e": 2.7,
+   "alternatives": [
+    {
+     "id": "cokelat_tua",
+     "name_id": "Cokelat tua",
+     "name_en": "Dark brown",
+     "hex": "#4A2C1A",
+     "family": "cokelat",
+     "delta_e": 12.59
+    },
+    {
+     "id": "merah_bata",
+     "name_id": "Merah bata",
+     "name_en": "Brick red",
+     "hex": "#B5452E",
+     "family": "merah",
+     "delta_e": 15.86
+    },
+    {
+     "id": "merah_tua",
+     "name_id": "Merah tua",
+     "name_en": "Dark red",
+     "hex": "#8B1A1A",
+     "family": "merah",
+     "delta_e": 16.43
+    }
+   ],
+   "quality": {
+    "level": "uncertain",
+    "mean_lightness": 34.94,
+    "dark_fraction": 0.0,
+    "overexposed_fraction": 0.0,
+    "color_spread": 0.0,
+    "warnings": [
+     {
+      "code": "small_region",
+      "message": "Area target terlalu kecil. Dekatkan kamera ke objek."
+     }
+    ]
+   },
+   "region_of_interest": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "image_size": [
+    64,
+    48
+   ]
+  }
+ },
+ {
+  "name": "split_left",
+  "file": "split_left.png",
+  "roi": {
+   "x": 0.05,
+   "y": 0.2,
+   "width": 0.4,
+   "height": 0.6
+  },
+  "expected": {
+   "color_name": "Merah",
+   "color_name_en": "Red",
+   "color_id": "merah",
+   "family": "merah",
+   "measured_hex": "#DC141E",
+   "measured_rgb": [
+    220,
+    20,
+    30
+   ],
+   "measured_lab": [
+    46.73,
+    70.06,
+    49.83
+   ],
+   "reference_hex": "#D32F2F",
+   "delta_e": 3.03,
+   "alternatives": [
+    {
+     "id": "merah_crimson",
+     "name_id": "Merah crimson",
+     "name_en": "Crimson",
+     "hex": "#DC143C",
+     "family": "merah",
+     "delta_e": 7.42
+    },
+    {
+     "id": "merah_bata",
+     "name_id": "Merah bata",
+     "name_en": "Brick red",
+     "hex": "#B5452E",
+     "family": "merah",
+     "delta_e": 7.66
+    },
+    {
+     "id": "merah_terang",
+     "name_id": "Merah terang",
+     "name_en": "Bright red",
+     "hex": "#FF2A2A",
+     "family": "merah",
+     "delta_e": 8.52
+    }
+   ],
+   "quality": {
+    "level": "good",
+    "mean_lightness": 37.86,
+    "dark_fraction": 0.0,
+    "overexposed_fraction": 0.0,
+    "color_spread": 0.0,
+    "warnings": []
+   },
+   "region_of_interest": {
+    "x": 0.05,
+    "y": 0.2,
+    "width": 0.4,
+    "height": 0.6
+   },
+   "image_size": [
+    200,
+    100
+   ]
+  }
+ },
+ {
+  "name": "split_right",
+  "file": "split_right.png",
+  "roi": {
+   "x": 0.55,
+   "y": 0.2,
+   "width": 0.4,
+   "height": 0.6
+  },
+  "expected": {
+   "color_name": "Biru elektrik",
+   "color_name_en": "Electric blue",
+   "color_id": "biru_elektrik",
+   "family": "biru",
+   "measured_hex": "#1428C8",
+   "measured_rgb": [
+    20,
+    40,
+    200
+   ],
+   "measured_lab": [
+    28.99,
+    53.14,
+    -81.85
+   ],
+   "reference_hex": "#2440E8",
+   "delta_e": 7.32,
+   "alternatives": [
+    {
+     "id": "biru_tua",
+     "name_id": "Biru tua",
+     "name_en": "Dark blue",
+     "hex": "#0D2F7A",
+     "family": "biru",
+     "delta_e": 11.72
+    },
+    {
+     "id": "ungu",
+     "name_id": "Ungu",
+     "name_en": "Purple",
+     "hex": "#7B3FA0",
+     "family": "ungu",
+     "delta_e": 15.35
+    },
+    {
+     "id": "ungu_tua",
+     "name_id": "Ungu tua",
+     "name_en": "Dark purple",
+     "hex": "#4A1E6B",
+     "family": "ungu",
+     "delta_e": 15.42
+    }
+   ],
+   "quality": {
+    "level": "good",
+    "mean_lightness": 37.86,
+    "dark_fraction": 0.0,
+    "overexposed_fraction": 0.0,
+    "color_spread": 0.0,
+    "warnings": []
+   },
+   "region_of_interest": {
+    "x": 0.55,
+    "y": 0.2,
+    "width": 0.4,
+    "height": 0.6
+   },
+   "image_size": [
+    200,
+    100
+   ]
+  }
+ },
+ {
+  "name": "olive_specks",
+  "file": "olive_specks.png",
+  "roi": null,
+  "expected": {
+   "color_name": "Hijau olive",
+   "color_name_en": "Olive green",
+   "color_id": "hijau_olive",
+   "family": "hijau",
+   "measured_hex": "#6E7828",
+   "measured_rgb": [
+    110,
+    120,
+    40
+   ],
+   "measured_lab": [
+    48.14,
+    -15.38,
+    41.14
+   ],
+   "reference_hex": "#808000",
+   "delta_e": 7.04,
+   "alternatives": [
+    {
+     "id": "hijau_army",
+     "name_id": "Hijau army",
+     "name_en": "Army green",
+     "hex": "#4B5320",
+     "family": "hijau",
+     "delta_e": 13.94
+    },
+    {
+     "id": "hijau_tua",
+     "name_id": "Hijau tua",
+     "name_en": "Dark green",
+     "hex": "#1B5E20",
+     "family": "hijau",
+     "delta_e": 17.57
+    },
+    {
+     "id": "hijau",
+     "name_id": "Hijau",
+     "name_en": "Green",
+     "hex": "#2E9E44",
+     "family": "hijau",
+     "delta_e": 18.42
+    }
+   ],
+   "quality": {
+    "level": "good",
+    "mean_lightness": 52.43,
+    "dark_fraction": 0.0,
+    "overexposed_fraction": 0.079,
+    "color_spread": 0.0,
+    "warnings": []
+   },
+   "region_of_interest": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "image_size": [
+    300,
+    300
+   ]
+  }
+ },
+ {
+  "name": "noisy_blue_large",
+  "file": "noisy_blue_large.png",
+  "roi": {
+   "x": 0.25,
+   "y": 0.2,
+   "width": 0.4,
+   "height": 0.45
+  },
+  "expected": {
+   "color_name": "Biru",
+   "color_name_en": "Blue",
+   "color_id": "biru",
+   "family": "biru",
+   "measured_hex": "#3C6EAA",
+   "measured_rgb": [
+    60,
+    110,
+    170
+   ],
+   "measured_lab": [
+    45.65,
+    2.6,
+    -37.11
+   ],
+   "reference_hex": "#1E63D0",
+   "delta_e": 5.35,
+   "alternatives": [
+    {
+     "id": "biru_denim",
+     "name_id": "Biru denim",
+     "name_en": "Denim blue",
+     "hex": "#3E5F8A",
+     "family": "biru",
+     "delta_e": 6.49
+    },
+    {
+     "id": "biru_keabuan",
+     "name_id": "Biru keabuan",
+     "name_en": "Slate blue-grey",
+     "hex": "#6A8CA8",
+     "family": "biru",
+     "delta_e": 12.67
+    },
+    {
+     "id": "biru_elektrik",
+     "name_id": "Biru elektrik",
+     "name_en": "Electric blue",
+     "hex": "#2440E8",
+     "family": "biru",
+     "delta_e": 15.8
+    }
+   ],
+   "quality": {
+    "level": "good",
+    "mean_lightness": 45.48,
+    "dark_fraction": 0.0,
+    "overexposed_fraction": 0.0,
+    "color_spread": 5.55,
+    "warnings": []
+   },
+   "region_of_interest": {
+    "x": 0.25,
+    "y": 0.2,
+    "width": 0.4,
+    "height": 0.45
+   },
+   "image_size": [
+    480,
+    360
+   ]
+  }
+ },
+ {
+  "name": "gradient_1280",
+  "file": "gradient_1280.png",
+  "roi": null,
+  "expected": {
+   "color_name": "Abu-abu",
+   "color_name_en": "Grey",
+   "color_id": "abu_abu",
+   "family": "abu-abu",
+   "measured_hex": "#82785A",
+   "measured_rgb": [
+    130,
+    120,
+    90
+   ],
+   "measured_lab": [
+    50.59,
+    -1.14,
+    17.91
+   ],
+   "reference_hex": "#8A8A8A",
+   "delta_e": 14.41,
+   "alternatives": [
+    {
+     "id": "hijau_olive",
+     "name_id": "Hijau olive",
+     "name_en": "Olive green",
+     "hex": "#808000",
+     "family": "hijau",
+     "delta_e": 15.35
+    },
+    {
+     "id": "cokelat_muda",
+     "name_id": "Cokelat muda",
+     "name_en": "Light brown",
+     "hex": "#B08060",
+     "family": "cokelat",
+     "delta_e": 15.73
+    },
+    {
+     "id": "cokelat_karamel",
+     "name_id": "Cokelat karamel",
+     "name_en": "Caramel",
+     "hex": "#AF6E3D",
+     "family": "cokelat",
+     "delta_e": 17.06
+    }
+   ],
+   "quality": {
+    "level": "good",
+    "mean_lightness": 51.79,
+    "dark_fraction": 0.0,
+    "overexposed_fraction": 0.0,
+    "color_spread": 10.07,
+    "warnings": []
+   },
+   "region_of_interest": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "image_size": [
+    1280,
+    960
+   ]
+  }
+ },
+ {
+  "name": "dark_scene",
+  "file": "dark_scene.png",
+  "roi": null,
+  "expected": {
+   "color_name": "Hitam",
+   "color_name_en": "Black",
+   "color_id": "hitam",
+   "family": "hitam",
+   "measured_hex": "#121218",
+   "measured_rgb": [
+    18,
+    18,
+    24
+   ],
+   "measured_lab": [
+    5.66,
+    1.41,
+    -3.85
+   ],
+   "reference_hex": "#141414",
+   "delta_e": 4.02,
+   "alternatives": [
+    {
+     "id": "abu_abu_arang",
+     "name_id": "Abu-abu arang",
+     "name_en": "Charcoal grey",
+     "hex": "#2F3237",
+     "family": "abu-abu",
+     "delta_e": 9.92
+    },
+    {
+     "id": "biru_navy",
+     "name_id": "Biru navy",
+     "name_en": "Navy blue",
+     "hex": "#1F2A50",
+     "family": "biru",
+     "delta_e": 15.68
+    },
+    {
+     "id": "abu_abu_tua",
+     "name_id": "Abu-abu tua",
+     "name_en": "Dark grey",
+     "hex": "#4A4A4A",
+     "family": "abu-abu",
+     "delta_e": 18.03
+    }
+   ],
+   "quality": {
+    "level": "poor",
+    "mean_lightness": 5.66,
+    "dark_fraction": 1.0,
+    "overexposed_fraction": 0.0,
+    "color_spread": 0.0,
+    "warnings": [
+     {
+      "code": "too_dark",
+      "message": "Pencahayaan terlalu gelap. Coba pindai ulang di tempat yang lebih terang."
+     }
+    ]
+   },
+   "region_of_interest": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "image_size": [
+    160,
+    120
+   ]
+  }
+ },
+ {
+  "name": "overexposed",
+  "file": "overexposed.png",
+  "roi": null,
+  "expected": {
+   "color_name": "Putih",
+   "color_name_en": "White",
+   "color_id": "putih",
+   "family": "putih",
+   "measured_hex": "#FEFEFE",
+   "measured_rgb": [
+    254,
+    254,
+    254
+   ],
+   "measured_lab": [
+    99.65,
+    -0.0,
+    0.0
+   ],
+   "reference_hex": "#FAFAFA",
+   "delta_e": 0.8,
+   "alternatives": [
+    {
+     "id": "putih_tulang",
+     "name_id": "Putih tulang",
+     "name_en": "Off-white",
+     "hex": "#F2EEE3",
+     "family": "putih",
+     "delta_e": 6.1
+    },
+    {
+     "id": "abu_abu_muda",
+     "name_id": "Abu-abu muda",
+     "name_en": "Light grey",
+     "hex": "#C8C8C8",
+     "family": "abu-abu",
+     "delta_e": 11.92
+    },
+    {
+     "id": "krem",
+     "name_id": "Krem",
+     "name_en": "Cream",
+     "hex": "#EEDFC0",
+     "family": "krem",
+     "delta_e": 13.81
+    }
+   ],
+   "quality": {
+    "level": "poor",
+    "mean_lightness": 85.37,
+    "dark_fraction": 0.0,
+    "overexposed_fraction": 1.0,
+    "color_spread": 0.0,
+    "warnings": [
+     {
+      "code": "overexposed_heavy",
+      "message": "Area target terlalu terang atau memantulkan cahaya. Hindari pantulan lampu, lalu pindai ulang."
+     }
+    ]
+   },
+   "region_of_interest": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "image_size": [
+    160,
+    120
+   ]
+  }
+ },
+ {
+  "name": "mixed_stripes",
+  "file": "mixed_stripes.png",
+  "roi": null,
+  "expected": {
+   "color_name": "Cokelat karamel",
+   "color_name_en": "Caramel",
+   "color_id": "cokelat_karamel",
+   "family": "cokelat",
+   "measured_hex": "#A35728",
+   "measured_rgb": [
+    163,
+    87,
+    40
+   ],
+   "measured_lab": [
+    45.3,
+    27.59,
+    39.99
+   ],
+   "reference_hex": "#AF6E3D",
+   "delta_e": 7.97,
+   "alternatives": [
+    {
+     "id": "oranye_tua",
+     "name_id": "Oranye tua",
+     "name_en": "Dark orange",
+     "hex": "#C75B12",
+     "family": "oranye",
+     "delta_e": 8.28
+    },
+    {
+     "id": "terakota",
+     "name_id": "Terakota",
+     "name_en": "Terracotta",
+     "hex": "#C4643B",
+     "family": "oranye",
+     "delta_e": 8.88
+    },
+    {
+     "id": "cokelat",
+     "name_id": "Cokelat",
+     "name_en": "Brown",
+     "hex": "#7B4A2A",
+     "family": "cokelat",
+     "delta_e": 9.7
+    }
+   ],
+   "quality": {
+    "level": "poor",
+    "mean_lightness": 51.2,
+    "dark_fraction": 0.0,
+    "overexposed_fraction": 0.0,
+    "color_spread": 70.04,
+    "warnings": [
+     {
+      "code": "mixed_colors_heavy",
+      "message": "Area target berisi banyak warna berbeda. Arahkan kotak bidik ke satu bagian warna saja, lalu pindai ulang."
+     }
+    ]
+   },
+   "region_of_interest": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "image_size": [
+    200,
+    200
+   ]
+  }
+ },
+ {
+  "name": "tiny_roi",
+  "file": "tiny_roi.png",
+  "roi": {
+   "x": 0.5,
+   "y": 0.5,
+   "width": 0.02,
+   "height": 0.02
+  },
+  "expected": {
+   "color_name": "Kuning",
+   "color_name_en": "Yellow",
+   "color_id": "kuning",
+   "family": "kuning",
+   "measured_hex": "#FAC814",
+   "measured_rgb": [
+    250,
+    200,
+    20
+   ],
+   "measured_lab": [
+    82.75,
+    3.78,
+    81.87
+   ],
+   "reference_hex": "#FFD600",
+   "delta_e": 4.08,
+   "alternatives": [
+    {
+     "id": "kuning_emas",
+     "name_id": "Kuning emas",
+     "name_en": "Golden yellow",
+     "hex": "#DAA520",
+     "family": "kuning",
+     "delta_e": 9.66
+    },
+    {
+     "id": "kuning_mustard",
+     "name_id": "Kuning mustard",
+     "name_en": "Mustard yellow",
+     "hex": "#D4A21B",
+     "family": "kuning",
+     "delta_e": 10.43
+    },
+    {
+     "id": "kuning_lemon",
+     "name_id": "Kuning lemon",
+     "name_en": "Lemon yellow",
+     "hex": "#F3EC3A",
+     "family": "kuning",
+     "delta_e": 12.49
+    }
+   ],
+   "quality": {
+    "level": "uncertain",
+    "mean_lightness": 82.75,
+    "dark_fraction": 0.0,
+    "overexposed_fraction": 0.0,
+    "color_spread": 0.0,
+    "warnings": [
+     {
+      "code": "small_region",
+      "message": "Area target terlalu kecil. Dekatkan kamera ke objek."
+     }
+    ]
+   },
+   "region_of_interest": {
+    "x": 0.5,
+    "y": 0.5,
+    "width": 0.02,
+    "height": 0.02
+   },
+   "image_size": [
+    400,
+    300
+   ]
+  }
+ },
+ {
+  "name": "black_object_bright_scene",
+  "file": "black_object_bright_scene.png",
+  "roi": null,
+  "expected": {
+   "color_name": "Hitam",
+   "color_name_en": "Black",
+   "color_id": "hitam",
+   "family": "hitam",
+   "measured_hex": "#0F0F0F",
+   "measured_rgb": [
+    15,
+    15,
+    15
+   ],
+   "measured_lab": [
+    4.31,
+    -0.0,
+    0.0
+   ],
+   "reference_hex": "#141414",
+   "delta_e": 1.2,
+   "alternatives": [
+    {
+     "id": "abu_abu_arang",
+     "name_id": "Abu-abu arang",
+     "name_en": "Charcoal grey",
+     "hex": "#2F3237",
+     "family": "abu-abu",
+     "delta_e": 11.02
+    },
+    {
+     "id": "abu_abu_tua",
+     "name_id": "Abu-abu tua",
+     "name_en": "Dark grey",
+     "hex": "#4A4A4A",
+     "family": "abu-abu",
+     "delta_e": 18.38
+    },
+    {
+     "id": "biru_navy",
+     "name_id": "Biru navy",
+     "name_en": "Navy blue",
+     "hex": "#1F2A50",
+     "family": "biru",
+     "delta_e": 19.14
+    }
+   ],
+   "quality": {
+    "level": "good",
+    "mean_lightness": 78.76,
+    "dark_fraction": 1.0,
+    "overexposed_fraction": 0.0,
+    "color_spread": 0.0,
+    "warnings": []
+   },
+   "region_of_interest": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "image_size": [
+    300,
+    300
+   ]
+  }
+ }
+]

@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "**/*.ts",
+    "../services/colorEngine.ts",
+    "../services/explainText.ts",
+    "../types/index.ts"
+  ],
+  "exclude": []
+}

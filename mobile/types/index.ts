@@ -66,22 +66,6 @@ export interface ExplainResponse {
   latency_ms: number;
 }
 
-export interface AIStatus {
-  ollama_reachable: boolean;
-  model: string;
-  model_installed: boolean;
-  vision_supported: boolean | null;
-  ready: boolean;
-  detail: string | null;
-}
-
-export interface HealthResponse {
-  status: 'ok';
-  color_engine: 'ok';
-  reference_colors: number;
-  ai: AIStatus | null;
-}
-
 export interface HistoryItem {
   id: string;
   objectName: string | null;

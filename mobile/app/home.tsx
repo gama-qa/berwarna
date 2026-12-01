@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { HistoryRow } from '@/components/HistoryRow';
@@ -10,14 +10,9 @@ import { Screen } from '@/components/Screen';
 import { Wordmark } from '@/components/Wordmark';
 import { PROFILES } from '@/constants/profiles';
 import { colors, MIN_TOUCH, radius, spacing, type } from '@/constants/theme';
-import { getBaseUrl, getDefaultBaseUrl, getHealth, normalizeBaseUrl } from '@/services/api';
-import { getHistory, setServerUrlOverride } from '@/services/storage';
-import type { HealthResponse, HistoryItem } from '@/types';
-
-type ServerState =
-  | { kind: 'checking' }
-  | { kind: 'online'; health: HealthResponse }
-  | { kind: 'offline'; message: string };
+import { statusLabel, useModelState, type ModelState } from '@/services/modelManager';
+import { getHistory } from '@/services/storage';
+import type { HistoryItem } from '@/types';
 
 const STEPS = [
   'Arahkan kotak bidik ke bagian benda yang ingin dikenali.',
@@ -29,37 +24,13 @@ export default function HomeScreen() {
   const router = useRouter();
   const { profile } = useProfile();
   const [history, setHistory] = useState<HistoryItem[]>([]);
-  const [server, setServer] = useState<ServerState>({ kind: 'checking' });
-  const [editingUrl, setEditingUrl] = useState(false);
-  const [urlDraft, setUrlDraft] = useState('');
-
-  const checkServer = useCallback(async () => {
-    setServer({ kind: 'checking' });
-    try {
-      const health = await getHealth();
-      setServer({ kind: 'online', health });
-    } catch (error) {
-      setServer({ kind: 'offline', message: error instanceof Error ? error.message : 'Server tidak dapat dihubungi.' });
-    }
-  }, []);
+  const model = useModelState();
 
   useFocusEffect(
     useCallback(() => {
       getHistory().then(setHistory).catch(() => setHistory([]));
-      void checkServer();
-    }, [checkServer]),
+    }, []),
   );
-
-  const openUrlEditor = async () => {
-    setUrlDraft(await getBaseUrl());
-    setEditingUrl(true);
-  };
-
-  const saveUrl = async (value: string | null) => {
-    await setServerUrlOverride(value ? normalizeBaseUrl(value) : null);
-    setEditingUrl(false);
-    void checkServer();
-  };
 
   const profileInfo = PROFILES[profile];
 
@@ -67,15 +38,26 @@ export default function HomeScreen() {
     <Screen>
       <View style={styles.header}>
         <Wordmark size={28} />
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Riwayat pindai"
-          onPress={() => router.push('/history')}
-          style={styles.iconButton}
-          hitSlop={8}
-        >
-          <Ionicons name="time-outline" size={26} color={colors.text} />
-        </Pressable>
+        <View style={styles.headerActions}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Riwayat pindai"
+            onPress={() => router.push('/history')}
+            style={styles.iconButton}
+            hitSlop={8}
+          >
+            <Ionicons name="time-outline" size={26} color={colors.text} />
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Pengaturan"
+            onPress={() => router.push('/settings')}
+            style={styles.iconButton}
+            hitSlop={8}
+          >
+            <Ionicons name="settings-outline" size={26} color={colors.text} />
+          </Pressable>
+        </View>
       </View>
 
       <Pressable
@@ -132,71 +114,42 @@ export default function HomeScreen() {
       ) : null}
 
       <View style={styles.section}>
-        <Text style={type.label}>STATUS SERVER</Text>
-        <ServerStatus state={server} />
-        {editingUrl ? (
-          <View style={styles.urlEditor}>
-            <Text style={type.caption}>Alamat server (contoh: http://192.168.1.10:8000)</Text>
-            <TextInput
-              value={urlDraft}
-              onChangeText={setUrlDraft}
-              autoCapitalize="none"
-              autoCorrect={false}
-              keyboardType="url"
-              accessibilityLabel="Alamat server"
-              style={styles.input}
-              placeholder={getDefaultBaseUrl() || 'http://192.168.x.x:8000'}
-              placeholderTextColor={colors.textSecondary}
-            />
-            <View style={styles.row}>
-              <Button label="Simpan" onPress={() => saveUrl(urlDraft)} style={styles.flex} />
-              <Button label="Bawaan" variant="secondary" onPress={() => saveUrl(null)} style={styles.flex} />
-            </View>
-          </View>
-        ) : (
-          <View style={styles.row}>
-            <Button label="Periksa ulang" variant="secondary" icon="refresh" onPress={checkServer} style={styles.flex} />
-            <Button label="Ubah alamat" variant="secondary" onPress={openUrlEditor} style={styles.flex} />
-          </View>
+        <Text style={type.label}>AI DI PERANGKAT</Text>
+        <AiStatus state={model} />
+        {model.status === 'ready' ? null : (
+          <Button
+            label={model.status === 'not_installed' ? 'Instal AI' : 'Lihat status AI'}
+            variant="secondary"
+            icon={model.status === 'not_installed' ? 'download-outline' : 'information-circle-outline'}
+            onPress={() =>
+              model.status === 'not_installed' || model.status === 'downloading' || model.status === 'paused'
+                ? router.push({ pathname: '/model-setup', params: { from: 'settings' } })
+                : router.push('/settings')
+            }
+          />
         )}
       </View>
     </Screen>
   );
 }
 
-function ServerStatus({ state }: { state: ServerState }) {
-  if (state.kind === 'checking') {
-    return <Text style={type.bodySecondary}>Memeriksa koneksi…</Text>;
-  }
-  if (state.kind === 'offline') {
-    return (
-      <View style={styles.statusRow} accessible>
-        <Ionicons name="cloud-offline-outline" size={20} color={colors.danger} />
-        <Text style={[type.body, styles.flex]}>{state.message}</Text>
-      </View>
-    );
-  }
-  const ai = state.health.ai;
+function AiStatus({ state }: { state: ModelState }) {
+  const ready = state.status === 'ready';
   return (
-    <View style={styles.statusList}>
-      <View style={styles.statusRow} accessible>
-        <Ionicons name="checkmark-circle-outline" size={20} color={colors.text} />
-        <Text style={[type.body, styles.flex]}>Server terhubung. Pengenalan warna siap.</Text>
-      </View>
-      <View style={styles.statusRow} accessible>
-        <Ionicons name={ai?.ready ? 'sparkles-outline' : 'remove-circle-outline'} size={20} color={colors.text} />
-        <Text style={[type.body, styles.flex]}>
-          {ai?.ready
-            ? `AI lokal siap (${ai.model}).`
-            : `AI lokal belum tersedia${ai?.detail ? `: ${ai.detail}` : '.'} Warna tetap bisa dikenali.`}
-        </Text>
-      </View>
+    <View style={styles.statusRow} accessible>
+      <Ionicons name={ready ? 'sparkles-outline' : 'color-palette-outline'} size={20} color={colors.text} />
+      <Text style={[type.body, styles.flex]}>
+        {ready
+          ? 'AI siap dan berjalan di ponselmu, juga tanpa internet.'
+          : `${statusLabel(state)}. Warna tetap bisa dikenali tanpa AI dan tanpa internet.`}
+      </Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  headerActions: { flexDirection: 'row', gap: spacing.xs },
   iconButton: { width: MIN_TOUCH, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
   profileChip: {
     flexDirection: 'row',
@@ -233,18 +186,5 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   linkButton: { minHeight: MIN_TOUCH, justifyContent: 'center' },
   link: { fontSize: 15, fontWeight: '600', textDecorationLine: 'underline', color: colors.text },
-  row: { flexDirection: 'row', gap: spacing.sm },
-  statusList: { gap: spacing.sm },
   statusRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' },
-  urlEditor: { gap: spacing.sm },
-  input: {
-    minHeight: MIN_TOUCH,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.sm,
-    paddingHorizontal: spacing.md,
-    fontSize: 16,
-    color: colors.text,
-    backgroundColor: colors.surface,
-  },
 });
