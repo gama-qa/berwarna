@@ -19,6 +19,7 @@ import {
   useModelState,
   type ModelState,
 } from '@/services/modelManager';
+import { IMPORT_HELP, pickAndImportModel } from '@/services/modelPicker';
 import { setModelSetupSeen } from '@/services/storage';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
@@ -115,7 +116,8 @@ export default function ModelSetupScreen() {
         footer={
           <>
             <Button label={noSpace ? 'Periksa lagi' : 'Coba lagi'} icon="refresh" onPress={() => void startInstall()} />
-            <Button label="Lewati untuk sekarang" variant="secondary" onPress={leave} />
+            <Button label="Pasang dari file di ponsel" icon="folder-open-outline" variant="secondary" onPress={() => void pickAndImportModel()} />
+            <Button label="Lewati untuk sekarang" variant="ghost" onPress={leave} />
           </>
         }
       >
@@ -146,7 +148,16 @@ export default function ModelSetupScreen() {
       footer={
         <>
           <Button label="Instal AI sekarang" icon="download-outline" onPress={confirmInstall} />
-          <Button label="Lewati untuk sekarang" variant="secondary" onPress={leave} />
+          <Button
+            label="Pasang dari file di ponsel"
+            icon="folder-open-outline"
+            variant="secondary"
+            onPress={() => {
+              void setModelSetupSeen();
+              void pickAndImportModel();
+            }}
+          />
+          <Button label="Lewati untuk sekarang" variant="ghost" onPress={leave} />
         </>
       }
     >
@@ -183,6 +194,11 @@ export default function ModelSetupScreen() {
           icon="wifi-outline"
           title="Sebaiknya pakai Wi-Fi"
           body="Unduhan ini besar. Pakai Wi-Fi agar tidak menghabiskan kuota data seluler."
+        />
+        <InfoRow
+          icon="folder-open-outline"
+          title="Sudah punya file AI?"
+          body={`Tidak perlu mengunduh lagi. ${IMPORT_HELP}`}
         />
         {lowRam ? (
           <InfoRow
@@ -268,8 +284,9 @@ function InstallProgress({
   onCancel: () => void;
   onLeave: () => void;
 }) {
+  const importing = state.mode === 'import';
   const titles: Record<string, string> = {
-    downloading: 'Mengunduh AI…',
+    downloading: importing ? 'Menyalin file AI…' : 'Mengunduh AI…',
     paused: 'Unduhan dijeda',
     verifying: 'Memeriksa keaslian file…',
     initializing: 'Menyiapkan AI…',
@@ -287,14 +304,27 @@ function InstallProgress({
         state.status === 'downloading' ? (
           <>
             <View style={styles.row}>
-              <Button label="Jeda" icon="pause" variant="secondary" onPress={() => void onPause()} style={styles.flex} />
+              {importing ? null : (
+                <Button label="Jeda" icon="pause" variant="secondary" onPress={() => void onPause()} style={styles.flex} />
+              )}
               <Button label="Batalkan" variant="ghost" onPress={onCancel} style={styles.flex} />
             </View>
             <Button label="Pakai Berwarna sambil menunggu" variant="secondary" onPress={onLeave} />
           </>
         ) : state.status === 'paused' ? (
           <>
-            <Button label="Lanjutkan unduhan" icon="play" onPress={() => void onResume()} />
+            {state.pauseReason === 'import_incomplete' ? (
+              <Button label="Pilih file lainnya" icon="folder-open-outline" onPress={() => void pickAndImportModel()} />
+            ) : null}
+            <Button
+              label="Lanjutkan unduhan"
+              icon="play"
+              variant={state.pauseReason === 'import_incomplete' ? 'secondary' : 'primary'}
+              onPress={() => void onResume()}
+            />
+            {state.pauseReason === 'import_incomplete' ? null : (
+              <Button label="Pasang dari file di ponsel" icon="folder-open-outline" variant="secondary" onPress={() => void pickAndImportModel()} />
+            )}
             <View style={styles.row}>
               <Button label="Batalkan" variant="ghost" onPress={onCancel} style={styles.flex} />
               <Button label="Nanti saja" variant="secondary" onPress={onLeave} style={styles.flex} />
@@ -313,7 +343,7 @@ function InstallProgress({
           <ActivityIndicator color={colors.text} />
           <Text style={[type.body, styles.flex]}>
             {state.status === 'verifying'
-              ? 'Memastikan file AI utuh dan asli. Ini bisa memakan waktu sekitar satu menit.'
+              ? 'Memastikan file AI utuh dan asli. Ini bisa memakan waktu beberapa menit.'
               : state.detail ?? 'Memuat model AI…'}
           </Text>
         </View>
@@ -324,6 +354,9 @@ function InstallProgress({
       {speedLine ? <Text style={type.bodySecondary}>{speedLine}</Text> : null}
       {state.detail && !busy ? <Text style={type.bodySecondary}>{state.detail}</Text> : null}
       {state.status === 'paused' && state.error ? <Text style={type.body}>{state.error.message}</Text> : null}
+      {state.status === 'paused' && state.pauseReason === 'import_incomplete' ? (
+        <Text style={type.body}>Sebagian file AI sudah tersalin. Pilih file yang masih kurang, atau unduh dari internet.</Text>
+      ) : null}
       {state.status === 'paused' && state.pauseReason === 'interrupted' ? (
         <Text style={type.body}>Unduhan sebelumnya terhenti. Lanjutkan untuk meneruskan dari posisi terakhir.</Text>
       ) : null}
@@ -331,8 +364,9 @@ function InstallProgress({
       <View style={styles.hint}>
         <Ionicons name="information-circle-outline" size={20} color={colors.text} />
         <Text style={[type.caption, styles.flex]}>
-          Biarkan aplikasi tetap terbuka. Jika aplikasi tertutup atau koneksi terputus, unduhan bisa dilanjutkan dari
-          posisi terakhir tanpa mengulang dari awal.
+          {importing
+            ? 'Biarkan aplikasi tetap terbuka. File disalin dari penyimpanan ponselmu, tanpa internet, lalu diperiksa keasliannya.'
+            : 'Biarkan aplikasi tetap terbuka. Jika aplikasi tertutup atau koneksi terputus, unduhan bisa dilanjutkan dari posisi terakhir tanpa mengulang dari awal.'}
         </Text>
       </View>
     </Screen>

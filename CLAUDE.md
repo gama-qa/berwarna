@@ -29,6 +29,10 @@ and parity oracle for the Color Engine.
 - No fabricated confidence percentages; use quality levels `good | uncertain | poor`.
 - Do not store captured images permanently. History stores metadata only. Resized AI copies are deleted.
 - Deleting the model must not touch profile or history.
+- Reuse model files instead of re-downloading (auto-detect, "Pasang dari file di ponsel", keep data on
+  uninstall); imported files pass the same pinned SHA-256 check as downloads.
+- Speed: keep static prompt text in `SYSTEM_PROMPT` (KV-cached prefix); per-scan text stays short.
+  Gemma 4 E2B was benchmarked and rejected (~2x slower than Qwen3-VL 2B); measure before switching models.
 - Never report mocked AI responses as real inference. Emulator results must be labelled as emulator.
 
 ## Layout
@@ -51,6 +55,14 @@ and parity oracle for the Color Engine.
 - The app cannot run in Expo Go any more (native llama.rn + local module). Use the APK or `npx expo run:android`.
 - Backend reference tests: `cd backend; .\.venv\Scripts\python -m pytest`
 - Add Expo packages with `npx expo install <pkg>` (SDK-compatible versions), never plain npm install.
+
+## Commands (macOS dev machine, zsh)
+- `export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home" ANDROID_HOME=~/Library/Android/sdk`
+- Run on emulator/phone: `cd mobile && npx expo run:android` (arm64 AVD `Berwarna_API36`; Metro on 8081).
+- Model files for dev live in `~/BerwarnaModels` (outside the repo); `mobile/push-model.sh` copies them to
+  the device's Download folder for "Pasang dari file di ponsel". Install updates with `adb install -r`
+  (never uninstall without "Keep app data") so the model stays.
+- Emulator camera captures are black: judge AI recognition quality on a phone only.
 
 ## Build notes
 - Windows 260-char path limit: `build-apk.ps1` builds from a mirror in `%USERPROFILE%\bwb` and

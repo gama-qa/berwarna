@@ -39,6 +39,8 @@ private class DownloadBusyException : CodedException("ERR_DOWNLOAD_BUSY", "A dow
 /**
  * Native helpers for Berwarna's on-device AI:
  *  - resumable, streamed model downloads into app-private storage (HTTP Range, temp ".part" files)
+ *  - importing model files the user already has on the phone (a content:// URI from the system file
+ *    picker), hashed with SHA-256 while copying so a multi-GB file is read only once
  *  - SHA-256 of large files without loading them into memory
  *  - storage, RAM and CPU information
  *  - memory-pressure events
@@ -63,9 +65,15 @@ class BerwarnaNativeModule : Module() {
     OnCreate {
       val callbacks = object : ComponentCallbacks2 {
         override fun onTrimMemory(level: Int) {
-          // Only forward levels that mean the system is actually short on memory.
+          // Only forward levels that mean the system is actually short on memory. UI_HIDDEN (app
+          // briefly hidden, e.g. while the system file picker is open) and BACKGROUND are not
+          // pressure: the model weights are mmap'ed from file, so the kernel can reclaim those pages
+          // on its own, and releasing the model here would cost a 5-20 s reload on the next scan.
           @Suppress("DEPRECATION")
-          if (level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW) {
+          val pressure = level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW ||
+            level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL ||
+            level >= ComponentCallbacks2.TRIM_MEMORY_MODERATE
+          if (pressure) {
             sendEvent("onMemoryPressure", mapOf("level" to level))
           }
         }
@@ -178,6 +186,29 @@ class BerwarnaNativeModule : Module() {
 
     Function("isDownloading") { id: String -> cancelFlags.containsKey(id) }
 
+    /** Names of the regular files directly inside [path] (empty when it does not exist). */
+    Function("listFiles") { path: String ->
+      File(path).listFiles()?.filter { it.isFile }?.map { it.name } ?: emptyList()
+    }
+
+    /**
+     * Copies a file the user picked (content:// or file:// URI) into [partPath], replacing any
+     * partial data. Uses the same progress/finish/failure events as downloads; the finish event also
+     * carries the SHA-256 computed while copying. Cancel with cancelDownload(id).
+     */
+    Function("startImport") { id: String, sourceUri: String, partPath: String, expectedBytes: Double ->
+      val flag = AtomicBoolean(false)
+      if (cancelFlags.putIfAbsent(id, flag) != null) throw DownloadBusyException()
+      downloadExecutor.execute {
+        try {
+          runImport(id, sourceUri, File(partPath), expectedBytes.toLong(), flag)
+        } finally {
+          cancelFlags.remove(id, flag)
+        }
+      }
+      true
+    }
+
     /**
      * Decodes an image into packed 8-bit sRGB (base64), applying EXIF orientation and compositing
      * transparency onto white. Large images are subsampled to stay under [maxPixels].
@@ -279,6 +310,55 @@ class BerwarnaNativeModule : Module() {
       fail(id, "unknown", error.message ?: error.javaClass.simpleName, if (part.isFile) part.length() else 0L)
     } finally {
       connection?.disconnect()
+    }
+  }
+
+  private fun runImport(id: String, sourceUri: String, part: File, expectedBytes: Long, cancelled: AtomicBoolean) {
+    part.parentFile?.mkdirs()
+    var copied = 0L
+    try {
+      val digest = MessageDigest.getInstance("SHA-256")
+      openStream(sourceUri).use { input ->
+        FileOutputStream(part, false).use { output ->
+          val buffer = ByteArray(1 shl 20)
+          var lastEmit = 0L
+          while (true) {
+            if (cancelled.get()) {
+              output.fd.sync()
+              fail(id, "cancelled", "Import paused", copied)
+              return
+            }
+            val read = input.read(buffer)
+            if (read < 0) break
+            output.write(buffer, 0, read)
+            digest.update(buffer, 0, read)
+            copied += read
+            if (expectedBytes > 0 && copied > expectedBytes) {
+              fail(id, "incomplete", "File is larger than expected", copied)
+              return
+            }
+            val now = System.currentTimeMillis()
+            if (now - lastEmit >= 250) {
+              lastEmit = now
+              sendEvent("onDownloadProgress", mapOf("id" to id, "bytes" to copied.toDouble()))
+            }
+          }
+          output.fd.sync()
+        }
+      }
+      if (expectedBytes > 0 && copied != expectedBytes) {
+        fail(id, "incomplete", "File size differs ($copied of $expectedBytes bytes)", copied)
+        return
+      }
+      val hash = digest.digest().joinToString("") { "%02x".format(it) }
+      sendEvent("onDownloadProgress", mapOf("id" to id, "bytes" to copied.toDouble()))
+      sendEvent("onDownloadFinished", mapOf("id" to id, "bytes" to copied.toDouble(), "sha256" to hash))
+    } catch (error: IOException) {
+      val message = error.message ?: error.javaClass.simpleName
+      val code = if (message.contains("ENOSPC") || message.contains("No space left", ignoreCase = true)) "no_space" else "unknown"
+      fail(id, code, message, copied)
+    } catch (error: Exception) {
+      fail(id, "unknown", error.message ?: error.javaClass.simpleName, copied)
     }
   }
 

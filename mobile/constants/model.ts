@@ -6,6 +6,8 @@
 export const MODEL_REPO = 'Qwen/Qwen3-VL-2B-Instruct-GGUF';
 export const MODEL_REVISION = '52d6c8ffea26cc873ac5ad116f8631268d7eb503';
 export const MODEL_DISPLAY_NAME = 'Qwen3-VL 2B';
+export const MODEL_FULL_NAME = 'Qwen3-VL 2B Instruct (GGUF Q4_K_M + modul penglihatan Q8_0)';
+export const MODEL_PUBLISHER = 'Qwen (Alibaba Cloud)';
 export const MODEL_LICENSE = 'Apache-2.0';
 
 export type ModelFileKey = 'model' | 'mmproj';
@@ -46,13 +48,20 @@ export const STORAGE_HEADROOM_BYTES = 300 * 1024 * 1024;
 /** Below this much RAM the model is very likely to fail to load; we warn before installing. */
 export const MIN_RECOMMENDED_RAM_BYTES = 4 * 1024 ** 3;
 
-/** Conservative runtime settings (prompt ~650 tokens + image <=256 tokens + answer <=400). */
+/**
+ * Runtime settings, tuned for speed on phone CPUs (measured on the emulator, see docs/TEST_REPORT.md):
+ * - photo resized to 384 px on the long side and at most 128 image tokens (Qwen3-VL: one token per
+ *   32x32 px, so ~108 tokens). Enough to name an everyday object; the color itself is measured by
+ *   the Color Engine at full resolution, not by the AI.
+ * - prompt: ~470 static system tokens (cached between scans) + ~110 image + ~110 fact tokens.
+ * - answer: typically 60-150 tokens; 300 is only a safety cap.
+ */
 export const RUNTIME = {
   contextTokens: 2048,
   batchTokens: 512,
-  imageMaxTokens: 256,
-  imageMaxSide: 512,
-  maxAnswerTokens: 400,
+  imageMaxTokens: 128,
+  imageMaxSide: 384,
+  maxAnswerTokens: 300,
   temperature: 0.2,
   inferenceTimeoutMs: 150_000,
 } as const;

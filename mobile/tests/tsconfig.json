@@ -9,6 +9,8 @@
     "**/*.ts",
     "../services/colorEngine.ts",
     "../services/explainText.ts",
+    "../services/modelFiles.ts",
+    "../constants/model.ts",
     "../types/index.ts"
   ],
   "exclude": []

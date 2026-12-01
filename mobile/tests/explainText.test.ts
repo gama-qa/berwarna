@@ -7,8 +7,11 @@ import {
   confusionsFor,
   fallbackTexts,
   mentionsMeasuredColor,
+  colorMentionPattern,
   OUTPUT_JSON_SCHEMA,
+  outputSchemaFor,
   parseModelOutput,
+  SYSTEM_PROMPT,
 } from '../services/explainText.ts';
 import type { ColorResult, QualityLevel } from '../types/index.ts';
 
@@ -98,5 +101,33 @@ test('prompt carries the authoritative color and Indonesian profile text', () =>
   assert.match(prompt, /"measured_color_name":"Hijau olive"/);
   assert.match(prompt, /kepekaan terhadap cahaya hijau berkurang/);
   assert.match(prompt, /estimated to be "hijau olive"/);
+  // Static instructions live in the (cached) system prompt, not in the per-scan message.
+  assert.doesNotMatch(prompt, /Return JSON/);
+  assert.match(SYSTEM_PROMPT, /Return JSON with these fields/);
   assert.deepEqual([...OUTPUT_JSON_SCHEMA.required].sort(), ['explanation', 'object_name', 'personalized_note', 'recommendation']);
+});
+
+test('per-request schema forces null for fields that are already known', () => {
+  const normalGood = outputSchemaFor(color(), 'normal');
+  assert.deepEqual(normalGood.properties.personalized_note, { type: 'null' });
+  assert.deepEqual(normalGood.properties.recommendation, { type: 'null' });
+  assert.deepEqual(normalGood.required, OUTPUT_JSON_SCHEMA.required);
+
+  const deutanPoor = outputSchemaFor(color({}, 'poor'), 'deutan');
+  assert.deepEqual(deutanPoor.properties.personalized_note, { type: ['string', 'null'] });
+  assert.deepEqual(deutanPoor.properties.recommendation, { type: ['string', 'null'] });
+});
+
+test('explanation pattern requires the measured color name and keeps JSON strings valid', () => {
+  const pattern = colorMentionPattern('Hijau olive');
+  assert.equal(pattern, '^[^"\\\\]*[Hh]ijau olive[^"\\\\]*$');
+  const re = new RegExp(pattern);
+  assert.ok(re.test('Tas ini diperkirakan berwarna hijau olive.'));
+  assert.ok(re.test('Hijau olive adalah warna tas ini.'));
+  assert.ok(!re.test('Tidak ada objek yang terlihat.'));
+  assert.ok(!re.test('Warna "hijau olive".'), 'quotes would break the JSON string');
+  const schema = outputSchemaFor(color(), 'deutan');
+  assert.equal(schema.properties.explanation.pattern, pattern);
+  // Every allowed explanation also passes the existing color check.
+  assert.ok(mentionsMeasuredColor({ object_name: null, explanation: 'Hijau olive pada tas.', personalized_note: null, recommendation: null }, color()));
 });

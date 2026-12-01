@@ -12,6 +12,8 @@ export type DownloadFailureCode =
 export interface DownloadProgressEvent {
   id: string;
   bytes: number;
+  /** Only on onDownloadFinished after startImport: SHA-256 computed while copying. */
+  sha256?: string;
 }
 
 export interface DownloadFailedEvent {
@@ -64,6 +66,8 @@ interface BerwarnaNativeModule {
   startDownload(id: string, url: string, partPath: string, expectedBytes: number): boolean;
   cancelDownload(id: string): boolean;
   isDownloading(id: string): boolean;
+  listFiles(path: string): string[];
+  startImport(id: string, sourceUri: string, partPath: string, expectedBytes: number): boolean;
   decodeImageRgb(uri: string, maxPixels: number): Promise<DecodedImage>;
   writeTestImage(path: string, hexColor: string, size: number): Promise<string>;
   addListener<K extends keyof Events>(event: K, listener: Events[K]): EventSubscription;

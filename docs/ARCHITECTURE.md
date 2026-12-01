@@ -66,18 +66,31 @@ differ by ±1 level on some pixels).
   feature variants, chosen at runtime) and x86_64. Requires the New Architecture, which RN 0.88
   always uses.
 - **Model:** Qwen3-VL 2B *Instruct* (non-thinking), so no `{` pre-fill workaround is needed.
-- **Conservative settings** (`constants/model.ts → RUNTIME`): CPU only (`n_gpu_layers: 0`), context
-  2048 tokens, batch 512, image ≤512 px and ≤256 image tokens, ≤400 answer tokens, temperature 0.2,
-  `ctx_shift: false` (required for images), mmap on, 4 threads on 8-core phones.
-- **One context, reused:** loaded lazily on the first scan (or during install), kept between
-  scans, released on Android memory-pressure events (`onTrimMemory` ≥ RUNNING_LOW) when idle.
+- **Settings** (`constants/model.ts → RUNTIME`): CPU only (`n_gpu_layers: 0`), context
+  2048 tokens, batch 512, image ≤384 px and ≤128 image tokens (~108 for Qwen3-VL), ≤300 answer
+  tokens (cap; typical ~50), temperature 0.2, `ctx_shift: false` (required for images), mmap on,
+  4 threads on 8-core phones.
+- **One context, reused:** preloaded in the background ~1.5 s after app start when the AI is ready
+  and the phone has ≥4 GB RAM (otherwise loaded on the first scan), kept between scans, released
+  when idle only on real memory pressure (`onTrimMemory` RUNNING_LOW / RUNNING_CRITICAL /
+  ≥ MODERATE, `onLowMemory`). Not on UI_HIDDEN/BACKGROUND: the weights are mmap'ed, so the kernel
+  can reclaim them itself, and a release would cost a 5–20 s reload.
 - **Serialized:** a promise queue guarantees one inference at a time. Inference runs on llama.rn's
   native threads, never on the JS thread.
 - **Timeout:** 150 s, then `stopCompletion()` and a template fallback.
-- **Output:** grammar-constrained with `response_format: json_schema` (four fields), then
-  validated by `parseModelOutput()` (same rules as the old Pydantic model) and rejected unless the
-  explanation mentions the measured color name or family.
-- **Prompt:** the system prompt and user prompt are unchanged from the backend (`explainText.ts`).
+- **Output:** grammar-constrained with `response_format: json_schema`, built per request by
+  `outputSchemaFor()`: four fields; `explanation` must match a pattern containing the measured
+  color name; `personalized_note` is forced to `null` for the "normal" profile and
+  `recommendation` to `null` for good photos. Then validated by `parseModelOutput()` (same rules as
+  the old Pydantic model) and still rejected unless the explanation mentions the measured color.
+- **Prompt:** all static instructions (rules + field descriptions) are in `SYSTEM_PROMPT`, the
+  identical prefix of every request, so llama.cpp reuses its KV cache after the first scan. The
+  per-scan user message is the photo plus the Color Engine facts as JSON and one line naming the
+  color (`buildUserPrompt`). This differs from the legacy backend prompt (which put the field
+  instructions in the user message); the content is the same.
+- **Model choice:** Gemma 4 E2B (`ggml-org/gemma-4-E2B-it-GGUF`, Q4_0 + Q8_0 projector, 3.4 GB) was
+  benchmarked in the app on 2026-12-01 and was ~2× slower than Qwen3-VL 2B on the same emulator
+  test, so Qwen stays.
 - The resized image copy for the model is deleted after each inference.
 
 ## Model installation (`mobile/services/modelManager.ts`)
@@ -102,6 +115,19 @@ States: `not_installed → downloading ⇄ paused → verifying → initializing
   "Coba lagi" doesn't download again.
 - **Removal:** deletes model and part files only. Profile, history and the onboarding flags use
   different AsyncStorage keys and are untouched.
+- **Reusing files instead of downloading again:**
+  - *Auto-detect:* at startup, if every model file is on disk with its exact size but there is no
+    saved "ready" state, the install flow runs by itself: SHA-256 verify → init → self-test, no
+    network.
+  - *Import* ("Pasang dari file di ponsel", `services/modelPicker.ts`): `expo-document-picker`
+    (multiple, `copyToCacheDirectory: false`) returns content URIs; picked files are matched by
+    name, then size (`services/modelFiles.ts`); the Kotlin `startImport` copies each into the
+    `.part` file while computing SHA-256 in the same pass; then the same check/rename/init as a
+    download.
+  - *Keep data on uninstall:* `plugins/withKeepDataOnUninstall.js` sets
+    `android:hasFragileUserData="true"`, so Android 10+ offers "Keep app data" when uninstalling.
+  - *Cleanup:* a revision change deletes everything in `files/models`; at startup any file that
+    isn't one of the current model files (or its `.part`) is deleted.
 
 ## Navigation
 

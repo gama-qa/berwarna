@@ -15,7 +15,7 @@ import {
   buildUserPrompt,
   fallbackTexts,
   mentionsMeasuredColor,
-  OUTPUT_JSON_SCHEMA,
+  outputSchemaFor,
   parseModelOutput,
   SYSTEM_PROMPT,
 } from '@/services/explainText';
@@ -200,6 +200,7 @@ export function runSelfTest(imageUri: string): Promise<SelfTestReport> {
       temperature: 0,
       jinja: true,
     });
+    logTimings('self-test', result.timings);
     const answer = (result.content || result.text || '').trim();
     return {
       ok: answer.length > 0 && result.tokens_predicted > 0,
@@ -225,6 +226,16 @@ async function prepareImage(uri: string): Promise<string> {
     return (await again.saveAsync({ compress: 0.85, format: SaveFormat.JPEG })).uri;
   }
   return saved.uri;
+}
+
+/** Development builds only: llama.cpp timing breakdown in the Metro log, to compare models honestly. */
+function logTimings(label: string, timings: unknown): void {
+  if (!__DEV__ || !timings) return;
+  const t = timings as { prompt_n?: number; prompt_ms?: number; predicted_n?: number; predicted_ms?: number };
+  console.log(
+    `[localAi] ${label}: prompt ${t.prompt_n} tok in ${Math.round(t.prompt_ms ?? 0)} ms, ` +
+      `answer ${t.predicted_n} tok in ${Math.round(t.predicted_ms ?? 0)} ms`,
+  );
 }
 
 function uriToPath(uri: string): string {
@@ -283,9 +294,12 @@ export async function explainWithModel(
         n_predict: RUNTIME.maxAnswerTokens,
         temperature: RUNTIME.temperature,
         jinja: true,
-        response_format: { type: 'json_schema', json_schema: { strict: true, schema: OUTPUT_JSON_SCHEMA } },
+        response_format: { type: 'json_schema', json_schema: { strict: true, schema: outputSchemaFor(color, profile) } },
       });
     });
+
+    logTimings('explain', result.timings);
+    if (__DEV__) console.log(`[localAi] raw answer: ${result.content || result.text}`);
 
     let output;
     try {

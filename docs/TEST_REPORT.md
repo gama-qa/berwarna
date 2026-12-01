@@ -24,7 +24,7 @@ Environment:
 
 | Suite | Result |
 |---|---|
-| `mobile: npm test` (Node 24 test runner) | ✅ **32 passed**, 0 failed |
+| `mobile: npm test` (Node 24 test runner) | ✅ **39 passed**, 0 failed (2026-12-02: +5 picked-file matching, +2 per-request schema / color pattern) |
 | `mobile: npm run typecheck` (app + tests, strict) | ✅ 0 errors |
 | `mobile: npx expo-doctor` | ✅ 20/20 |
 | `backend: pytest` (reference implementation, unchanged) | ✅ 57 passed, 1 deselected (live) |
@@ -112,6 +112,36 @@ frame with a timestamp, with both the `virtualscene` and `emulated` cameras. So 
 scan measured **Hitam #000000**, correctly flagged "Kualitas gambar buruk / terlalu gelap". The
 model did read the real captured frame: it named the object "Teks" (the yellow timestamp). But
 **color/object recognition on real photos has not been tested on a device.**
+
+## 3b. macOS arm64 emulator: model reuse and speed (2026-12-01/02) — ✅ (emulator, not a phone)
+
+Host: MacBook (Apple M4, 16 GB), AVD Pixel 7, Android 36 Google APIs **arm64-v8a**, 6 GB RAM;
+debug build via `npx expo run:android`. The app got 2 inference threads (4-core AVD). Host load
+varied (load average 2–8), so times vary between runs; token counts don't.
+
+| Check | Result |
+|---|---|
+| Files of the previous model deleted when the pinned model changes | ✅ Gemma → Qwen: 3.4 GB removed at startup, `files/models` empty |
+| "Pasang dari file di ponsel" (2 files from Download via the system picker) | ✅ Qwen: copied + SHA-256 + init + self-test in **44 s**; Gemma: 55 s |
+| Update install (`adb install -r`) | ✅ model kept, status "Siap digunakan" |
+| Uninstall with **"Keep 1.56 GB of app data"** ticked, then fresh install | ✅ app removed (0 packages), files kept, opened directly to "Siap digunakan" |
+| Model files present but no saved state | ✅ automatically verified, loaded and self-tested at startup; "Siap digunakan" after 22 s, no taps, no network |
+| Background preload | ✅ model loaded ~20 s after app start without a scan |
+
+**Speed** (same black emulator photo, Qwen3-VL 2B, llama.cpp timings from the dev log):
+
+| | Prompt tokens | Answer tokens | Wall time |
+|---|---|---|---|
+| Before (512 px, prompt in user message) | 626 (176 image) / 463 with cached system prompt | 144–154 | 32–43 s (one outlier 86 s under host load) |
+| After, first scan after start | 590 (96 image) | 50–79 | 30–35 s |
+| After, next scans (system prompt cached) | **219** | **45–54** | **21 s** |
+| Gemma 4 E2B (tried, not adopted) | 543 (77 image) | 94 | 73 s (+20 s reload) |
+
+AI answers accepted by the color check: before 2/3 on black photos ("Tidak ada objek…" rejected);
+after adding the color-name pattern to the grammar 3/3.
+
+Not verified here: recognition quality on real photos (the emulator camera returns black frames on
+this Mac too) and phone latency.
 
 ## 4. Requirements for a physical phone (🟡)
 

@@ -10,6 +10,11 @@
  * - "ready" is only set after the model and the vision projector load AND a real multimodal
  *   self-test inference returns an answer.
  * - Removing the model deletes model files only; profile and history are untouched.
+ * - Files already on the phone are reused instead of downloaded again:
+ *     · complete files left in app storage (e.g. after reinstalling with "keep app data") are
+ *       detected at startup and checked automatically;
+ *     · files the user keeps elsewhere on the phone (e.g. Download/) can be imported with the system
+ *       file picker. Imported files pass the same SHA-256 check as downloaded ones.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Network from 'expo-network';
@@ -18,17 +23,24 @@ import { useSyncExternalStore } from 'react';
 import {
   MODEL_FILES,
   MODEL_REVISION,
+  MIN_RECOMMENDED_RAM_BYTES,
   MODEL_TOTAL_BYTES,
   type ModelFileKey,
   type ModelFileSpec,
   STORAGE_HEADROOM_BYTES,
 } from '@/constants/model';
 import { BerwarnaNative, type DownloadFailedEvent } from '@/modules/berwarna-native';
+import { matchPickedFiles, type PickedFile } from '@/services/modelFiles';
 import { loadModel, releaseIfIdle, releaseModel, runSelfTest, type ModelPaths } from '@/services/localAi';
 
 export type ModelStatus = 'not_installed' | 'downloading' | 'paused' | 'verifying' | 'initializing' | 'ready' | 'error';
 
-export type PauseReason = 'user' | 'network' | 'interrupted';
+export type PauseReason = 'user' | 'network' | 'interrupted' | 'import_incomplete';
+
+/** Where the files of the running install come from. */
+export type InstallMode = 'download' | 'import';
+
+export type { PickedFile } from '@/services/modelFiles';
 
 export interface ModelError {
   code: 'no_space' | 'network' | 'checksum' | 'download' | 'init_failed' | 'files_missing' | 'unknown';
@@ -45,6 +57,7 @@ export interface ModelState {
   bytesPerSecond: number | null;
   detail: string | null;
   pauseReason: PauseReason | null;
+  mode: InstallMode | null;
   error: ModelError | null;
   installedAt: number | null;
   selfTest: { latencyMs: number; answer: string; loadMs: number } | null;
@@ -71,6 +84,7 @@ const initialState: ModelState = {
   bytesPerSecond: null,
   detail: null,
   pauseReason: null,
+  mode: null,
   error: null,
   installedAt: null,
   selfTest: null,
@@ -158,11 +172,22 @@ export function getRemainingDownloadBytes(): number {
   return Math.max(0, MODEL_TOTAL_BYTES - bytesOnDisk());
 }
 
+/** Deletes everything in the model folder, including files of earlier model versions. */
 function deleteAllModelFiles(): void {
-  for (const spec of MODEL_FILES) {
-    BerwarnaNative.deleteFile(partPath(spec));
-    BerwarnaNative.deleteFile(finalPath(spec));
+  for (const name of BerwarnaNative.listFiles(modelDir())) BerwarnaNative.deleteFile(`${modelDir()}/${name}`);
+}
+
+/** Removes files of other (older) models, e.g. files of an earlier model or revision. */
+function deleteForeignFiles(): void {
+  const known = new Set(MODEL_FILES.flatMap((spec) => [spec.fileName, `${spec.fileName}.part`]));
+  for (const name of BerwarnaNative.listFiles(modelDir())) {
+    if (!known.has(name)) BerwarnaNative.deleteFile(`${modelDir()}/${name}`);
   }
+}
+
+/** True when every model file is on disk with its exact expected size. */
+function allFilesPresent(): boolean {
+  return MODEL_FILES.every((spec) => BerwarnaNative.getFileSize(finalPath(spec)) === spec.sizeBytes);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -171,8 +196,34 @@ function deleteAllModelFiles(): void {
 
 /** Restores persisted state and wires native events. Safe to call more than once. */
 export function initModelManager(): Promise<void> {
-  if (!initialized) initialized = restore();
+  if (!initialized) {
+    initialized = restore().then(() => {
+      // Complete files are already on the phone (e.g. reinstalled with "keep app data", or the
+      // app was closed during the check): verify and prepare them without downloading anything.
+      if ((state.status === 'paused' || state.status === 'not_installed') && allFilesPresent()) {
+        void startInstall();
+      } else if (state.status === 'ready') {
+        preloadModel();
+      }
+    });
+  }
   return initialized;
+}
+
+/**
+ * Loads the ready model in the background shortly after startup, so the first scan doesn't wait
+ * for it (~5 s). Skipped on phones below the recommended RAM, where loading early could push other
+ * apps out of memory; there the model still loads on the first scan as before.
+ */
+function preloadModel(): void {
+  try {
+    if (BerwarnaNative.getDeviceInfo().totalMemoryBytes < MIN_RECOMMENDED_RAM_BYTES) return;
+  } catch {
+    return;
+  }
+  setTimeout(() => {
+    if (state.status === 'ready') void loadModel(getModelPaths()).catch(() => undefined);
+  }, 1500);
 }
 
 async function restore(): Promise<void> {
@@ -195,10 +246,11 @@ async function restore(): Promise<void> {
   }
 
   if (saved && saved.revision !== MODEL_REVISION) {
-    // Files from another model revision: their checksums no longer apply.
+    // Files from another model or revision: their checksums no longer apply.
     deleteAllModelFiles();
     saved = null;
   }
+  deleteForeignFiles();
 
   const onDisk = bytesOnDisk();
   if (!saved) {
@@ -273,14 +325,19 @@ class DownloadFailure extends Error {
   }
 }
 
-async function downloadOnce(spec: ModelFileSpec): Promise<void> {
+function downloadOnce(spec: ModelFileSpec): Promise<string | undefined> {
+  return runTransfer(spec, () => BerwarnaNative.startDownload(spec.key, spec.url, partPath(spec), spec.sizeBytes));
+}
+
+/** Starts a native transfer (download or import) and waits for its finish/failure event. */
+async function runTransfer(spec: ModelFileSpec, start: () => boolean): Promise<string | undefined> {
   // After a quick pause/resume the previous native writer may still be closing its file.
   for (let i = 0; i < 30 && BerwarnaNative.isDownloading(spec.key); i++) await sleep(100);
   return new Promise((resolve, reject) => {
-    const finished = BerwarnaNative.addListener('onDownloadFinished', ({ id }) => {
+    const finished = BerwarnaNative.addListener('onDownloadFinished', ({ id, sha256 }) => {
       if (id !== spec.key) return;
       cleanup();
-      resolve();
+      resolve(sha256);
     });
     const failed = BerwarnaNative.addListener('onDownloadFailed', (event) => {
       if (event.id !== spec.key) return;
@@ -292,7 +349,7 @@ async function downloadOnce(spec: ModelFileSpec): Promise<void> {
       failed.remove();
     };
     try {
-      BerwarnaNative.startDownload(spec.key, spec.url, partPath(spec), spec.sizeBytes);
+      start();
     } catch (error) {
       cleanup();
       reject(error);
@@ -382,7 +439,7 @@ export async function startInstall(): Promise<void> {
       }
 
       speedSample = null;
-      setState({ status: 'downloading', currentFile: spec.key, pauseReason: null, error: null, detail: null, bytesPerSecond: null, downloadedBytes: bytesOnDisk() });
+      setState({ status: 'downloading', mode: 'download', currentFile: spec.key, pauseReason: null, error: null, detail: null, bytesPerSecond: null, downloadedBytes: bytesOnDisk() });
       await persist();
       await downloadWithRetry(spec, myRun);
       if (myRun !== runId) return;
@@ -419,6 +476,94 @@ export async function startInstall(): Promise<void> {
       return;
     }
     fail({ code: 'unknown', message: `Terjadi kesalahan: ${error instanceof Error ? error.message : String(error)}` });
+  } finally {
+    if (myRun === runId) flowRunning = false;
+  }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Import from files already on the phone
+// ---------------------------------------------------------------------------------------------
+
+export interface ImportOutcome {
+  /** Model files that were neither picked nor already installed. */
+  missing: ModelFileKey[];
+  /** True when nothing usable was picked. */
+  nothingMatched: boolean;
+}
+
+/**
+ * Installs the model from files the user picked (e.g. copied to Download/ from a computer, or
+ * kept from an earlier install). No internet needed. Every file must pass the pinned SHA-256.
+ */
+export async function importFromFiles(files: readonly PickedFile[]): Promise<ImportOutcome> {
+  await initModelManager();
+  const matched = matchPickedFiles(files, MODEL_FILES);
+  const missing = MODEL_FILES.filter((spec) => !state.verified[spec.key] && !matched[spec.key]).map((spec) => spec.key);
+  const nothingMatched = MODEL_FILES.every((spec) => !matched[spec.key]);
+  if (nothingMatched || flowRunning || state.status === 'ready') return { missing, nothingMatched };
+
+  flowRunning = true;
+  const myRun = ++runId;
+  try {
+    const needed = MODEL_FILES.filter((spec) => matched[spec.key] && !state.verified[spec.key]).reduce((sum, spec) => sum + spec.sizeBytes, 0);
+    const free = getFreeStorageBytes();
+    if (free < needed + STORAGE_HEADROOM_BYTES) {
+      fail({
+        code: 'no_space',
+        message: `Ruang penyimpanan tidak cukup untuk menyalin file AI. Dibutuhkan sekitar ${formatGb(needed + STORAGE_HEADROOM_BYTES)}, tersedia ${formatGb(free)}.`,
+      });
+      return { missing, nothingMatched };
+    }
+
+    for (const spec of MODEL_FILES) {
+      const picked = matched[spec.key];
+      if (!picked || state.verified[spec.key]) continue;
+      if (myRun !== runId) return { missing, nothingMatched };
+      BerwarnaNative.deleteFile(finalPath(spec));
+      BerwarnaNative.deleteFile(partPath(spec));
+      speedSample = null;
+      setState({ status: 'downloading', mode: 'import', currentFile: spec.key, pauseReason: null, error: null, detail: null, bytesPerSecond: null, downloadedBytes: bytesOnDisk() });
+      await persist();
+      let hash: string | undefined;
+      try {
+        hash = await runTransfer(spec, () => BerwarnaNative.startImport(spec.key, picked.uri, partPath(spec), spec.sizeBytes));
+      } catch (error) {
+        if (myRun !== runId) return { missing, nothingMatched };
+        BerwarnaNative.deleteFile(partPath(spec));
+        setState({ downloadedBytes: bytesOnDisk() });
+        if (error instanceof DownloadFailure && error.event.code === 'cancelled') return { missing, nothingMatched };
+        const reason =
+          error instanceof DownloadFailure && error.event.code === 'incomplete'
+            ? `Ukuran file "${picked.name}" tidak sesuai dengan file AI yang dibutuhkan.`
+            : error instanceof DownloadFailure && error.event.code === 'no_space'
+              ? 'Penyimpanan penuh saat menyalin file AI.'
+              : `File "${picked.name}" tidak bisa dibaca.`;
+        fail({ code: 'checksum', message: `${reason} Pilih file yang benar, atau unduh AI dari internet.` });
+        return { missing, nothingMatched };
+      }
+      if (myRun !== runId) return { missing, nothingMatched };
+      if (hash?.toLowerCase() !== spec.sha256) {
+        BerwarnaNative.deleteFile(partPath(spec));
+        setState({ downloadedBytes: bytesOnDisk() });
+        fail({
+          code: 'checksum',
+          message: `File "${picked.name}" bukan file AI yang asli atau versinya berbeda, jadi tidak dipakai. Pilih file yang benar, atau unduh AI dari internet.`,
+        });
+        return { missing, nothingMatched };
+      }
+      BerwarnaNative.moveFile(partPath(spec), finalPath(spec));
+      setState({ verified: { ...state.verified, [spec.key]: true }, downloadedBytes: bytesOnDisk() });
+      await persist();
+    }
+
+    if (MODEL_FILES.every((spec) => state.verified[spec.key])) {
+      await initializeModel(myRun);
+    } else {
+      setState({ status: 'paused', pauseReason: 'import_incomplete', mode: null, currentFile: null, bytesPerSecond: null, downloadedBytes: bytesOnDisk() });
+      await persist();
+    }
+    return { missing, nothingMatched };
   } finally {
     if (myRun === runId) flowRunning = false;
   }

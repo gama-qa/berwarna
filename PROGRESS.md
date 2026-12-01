@@ -22,6 +22,8 @@ Legend:
 | 8f. On-device inference | ✅ (emulator) / 🟡 | Real multimodal inference in airplane mode on the emulator. Phone latency and real-photo quality not yet measured. |
 | 8g. Settings "AI di Perangkat" | ✅ (emulator) | Status, size, storage, offline readiness; install/pause/resume/retry/reinstall/remove with confirmation. Removal keeps profile and history. |
 | 8h. Standalone arm64 APK | ✅ / 🟡 | `Berwarna.apk`, 117.2 MB (with illustrations), no model inside. Not yet installed on a phone. |
+| 8j. Reuse model files | ✅ (emulator) | Auto-detect complete files without saved state (verify + init, no download); "Pasang dari file di ponsel" (system picker, copy + SHA-256 in one pass, 44 s for 1.55 GB on the emulator); `hasFragileUserData` → "Keep app data" on uninstall, verified: uninstall with keep → reinstall → "Siap digunakan" at once; files of previous models are deleted; `push-model.sh` for Mac/Linux. |
+| 8k. Inference speed | ✅ (emulator) / 🟡 | Gemma 4 E2B tested and rejected (~2× slower than Qwen3-VL 2B, 3.4 GB). Qwen: 384 px / ≤128 image tokens, static prompt in cached system prompt (590 → 219 prompt tokens per scan), grammar-enforced nulls + measured color in explanation (~145 → ~50 answer tokens, 0/3 rejected vs 1/3), background preload, no release on UI_HIDDEN. Emulator: 32–43 s → 21 s per scan after the first. |
 | 8i. Illustrations | ✅ | `opening page` → onboarding; `panduan kamera` → home "Cara kerja" + camera-permission screen; `contoh hasil deteksi` → home "Contoh hasil" (until the first saved scan) + empty history. Bundled as 768 px WebP copies in `mobile/assets/illustrations/` (~100 KB each); the original PNGs stay in `mobile/assets/`. |
 
 ## Known gaps / next steps

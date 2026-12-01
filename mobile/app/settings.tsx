@@ -6,7 +6,14 @@ import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Button } from '@/components/Button';
 import { useProfile } from '@/components/ProfileProvider';
 import { Screen } from '@/components/Screen';
-import { MODEL_DISPLAY_NAME, MODEL_LICENSE, MODEL_REVISION, MODEL_TOTAL_BYTES } from '@/constants/model';
+import {
+  MODEL_DISPLAY_NAME,
+  MODEL_FULL_NAME,
+  MODEL_LICENSE,
+  MODEL_PUBLISHER,
+  MODEL_REVISION,
+  MODEL_TOTAL_BYTES,
+} from '@/constants/model';
 import { PROFILES } from '@/constants/profiles';
 import { colors, MIN_TOUCH, spacing, type } from '@/constants/theme';
 import { formatBytes } from '@/services/format';
@@ -21,6 +28,7 @@ import {
   statusLabel,
   useModelState,
 } from '@/services/modelManager';
+import { pickAndImportModel } from '@/services/modelPicker';
 
 export default function SettingsScreen() {
   const router = useRouter();
@@ -39,6 +47,11 @@ export default function SettingsScreen() {
   );
 
   const openSetup = () => router.push({ pathname: '/model-setup', params: { from: 'settings' } });
+
+  const importFromPhone = () => {
+    void pickAndImportModel();
+    openSetup();
+  };
 
   const confirmRemove = () => {
     Alert.alert(
@@ -110,7 +123,12 @@ export default function SettingsScreen() {
         {state.status === 'error' && state.error ? <Text style={styles.error}>{state.error.message}</Text> : null}
 
         <View style={styles.actions}>
-          {state.status === 'not_installed' ? <Button label="Instal AI" icon="download-outline" onPress={openSetup} /> : null}
+          {state.status === 'not_installed' ? (
+            <>
+              <Button label="Instal AI" icon="download-outline" onPress={openSetup} />
+              <Button label="Pasang dari file di ponsel" variant="secondary" icon="folder-open-outline" onPress={importFromPhone} />
+            </>
+          ) : null}
           {state.status === 'downloading' ? (
             <>
               <Button label="Lihat proses unduhan" onPress={openSetup} />
@@ -127,6 +145,7 @@ export default function SettingsScreen() {
                   openSetup();
                 }}
               />
+              <Button label="Pasang dari file di ponsel" variant="secondary" icon="folder-open-outline" onPress={importFromPhone} />
               <Button label="Batalkan dan hapus unduhan" variant="secondary" onPress={confirmCancel} />
             </>
           ) : null}
@@ -143,6 +162,7 @@ export default function SettingsScreen() {
                   openSetup();
                 }}
               />
+              <Button label="Pasang dari file di ponsel" variant="secondary" icon="folder-open-outline" onPress={importFromPhone} />
               <Button label="Hapus file AI" variant="secondary" onPress={confirmRemove} />
             </>
           ) : null}
@@ -173,8 +193,7 @@ export default function SettingsScreen() {
           dikirim ke mana pun dan tidak disimpan. Nama warna adalah perkiraan terdekat dan bukan untuk keperluan medis.
         </Text>
         <Text style={type.caption}>
-          Model: Qwen3-VL 2B Instruct (GGUF Q4_K_M + modul penglihatan Q8_0), lisensi {MODEL_LICENSE}, revisi{' '}
-          {MODEL_REVISION.slice(0, 7)}.
+          Model: {MODEL_FULL_NAME}, {MODEL_PUBLISHER}, lisensi {MODEL_LICENSE}, revisi {MODEL_REVISION.slice(0, 7)}.
         </Text>
       </View>
     </Screen>
