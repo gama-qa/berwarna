@@ -17,6 +17,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
+import { Illustration } from '@/components/Illustration';
 import { Screen } from '@/components/Screen';
 import { colors, MIN_TOUCH, radius, spacing, type } from '@/constants/theme';
 import { boxToRoi, centerBoxAt, type Box, type Size } from '@/services/roi';
@@ -133,6 +134,7 @@ export default function ScannerScreen() {
           </>
         }
       >
+        <Illustration name="cameraGuide" size={220} />
         <Text style={type.title} accessibilityRole="header">
           Berwarna membutuhkan akses kamera
         </Text>
@@ -141,7 +143,7 @@ export default function ScannerScreen() {
           tidak dikirim ke mana pun, dan tidak disimpan permanen.
         </Text>
         {!permission.canAskAgain ? (
-          <Text style={type.bodySecondary}>Izin kamera ditolak. Aktifkan izin kamera untuk Expo Go di pengaturan ponsel.</Text>
+          <Text style={type.bodySecondary}>Izin kamera ditolak. Aktifkan izin kamera untuk Berwarna di pengaturan ponsel.</Text>
         ) : null}
       </Screen>
     );

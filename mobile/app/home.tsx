@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { HistoryRow } from '@/components/HistoryRow';
+import { Illustration } from '@/components/Illustration';
 import { useProfile } from '@/components/ProfileProvider';
 import { Screen } from '@/components/Screen';
 import { Wordmark } from '@/components/Wordmark';
@@ -91,6 +92,7 @@ export default function HomeScreen() {
 
       <View style={styles.section}>
         <Text style={type.label}>CARA KERJA</Text>
+        <Illustration name="cameraGuide" size={200} />
         {STEPS.map((step, index) => (
           <View key={step} style={styles.step}>
             <Text style={styles.stepNumber}>{index + 1}</Text>
@@ -111,7 +113,16 @@ export default function HomeScreen() {
             <HistoryRow key={item.id} item={item} compact />
           ))}
         </View>
-      ) : null}
+      ) : (
+        <View style={styles.section}>
+          <Text style={type.label}>CONTOH HASIL</Text>
+          <Illustration name="exampleResult" size={180} />
+          <Text style={type.bodySecondary}>
+            Setelah memindai, kamu akan melihat nama warna benda, contoh warnanya, kualitas gambar, dan penjelasan
+            singkat. Hasil pindaianmu bisa disimpan dan muncul di sini.
+          </Text>
+        </View>
+      )}
 
       <View style={styles.section}>
         <Text style={type.label}>AI DI PERANGKAT</Text>

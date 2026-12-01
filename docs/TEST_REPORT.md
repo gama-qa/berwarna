@@ -1,11 +1,4 @@
-# Test report — 2026-12-01
-
-Environment:
-
-- Windows 11 Pro, Intel i7-14700, 15.8 GB RAM, **no usable GPU**. The CPU's built-in Intel UHD 770
-  graphics is skipped by Ollama, so inference runs on the CPU.
-- Python 3.12.10, Node 24.21, Expo SDK 58.1, Ollama 0.40.19, `qwen3-vl:2b` (2.1B parameters,
-  Q4_K_M, `vision` capability confirmed through `/api/show`).
+# Test report — v0.2 on-device AI (2026-12-01)
 
 Legend:
 
@@ -13,116 +6,134 @@ Legend:
 - 🟡 implemented, not verified: needs a physical phone.
 - ❌ not done.
 
-## 1. Backend automated tests — ✅ 57 passed
+**Important:** no physical phone was connected (`adb devices` was empty). Device tests ran on an
+**Android emulator** on the development PC. Emulator timings are *not* phone timings.
 
-`.\.venv\Scripts\python -m pytest`: **57 passed, 1 deselected** (the live test, see section 2), in 0.9 s.
+Environment:
 
-| Area | Tests | Notes |
-|---|---|---|
-| RGB/HEX conversion | 1 | |
-| Palette integrity | 2 | All 62 colors are unique and their HEX matches their RGB. Every reference color, rendered as a solid image, maps back to itself with ΔE00 = 0. |
-| Family matching | 11 | 10 off-palette colors map to the expected family. Olive and navy variations are also checked. |
-| Region of interest | 2 | Split red/blue image: the left and right ROIs return the correct color, and the default ROI is the center. |
-| Orientation | 1 | A JPEG with EXIF orientation 6 is rotated before the ROI is applied. |
-| Robust statistics | 1 | 8% white specks don't change the olive result. |
-| Quality warnings | 6 | Too dark becomes `poor`; a black object in a bright scene is *not* flagged as dark; overexposed becomes `poor`; mixed colors are flagged; a clean image is `good`; a tiny ROI gets a warning. |
-| Invalid input | 7 | Garbage bytes, empty file, GIF, pixel-bomb limit, truncated JPEG, RGBA PNG, and WEBP. |
-| API: scan | 9 | Happy path, default profile, invalid image, profile, and ROI (3 cases), missing image, and an upload over 10 MB. |
-| API: AI explain | 14 | **These use a mocked Ollama** (`httpx.MockTransport`), not real inference. Cases: unreachable server, model missing, non-vision model, valid output, pre-fill continuation, malformed output (4 cases), output that contradicts the measured color, timeout, HTTP 500, poor quality, and the `normal` profile. |
+- Windows 11 Pro, Intel i7-14700, 15.8 GB RAM. Node 24.21, Expo SDK 58.1, RN 0.88.1, llama.rn 0.12.9.
+- Emulator `Berwarna_Test` (created for this test; the user's own AVDs were not touched):
+  Android 37.2 Google Play image, x86_64, **16 KB memory pages**, 6 GB RAM, 8 vCPU, WHPX.
+- Model: `Qwen/Qwen3-VL-2B-Instruct-GGUF` @ `52d6c8ffea26cc873ac5ad116f8631268d7eb503`
+  - `Qwen3VL-2B-Instruct-Q4_K_M.gguf`: 1,107,409,952 B, sha256 `089d75c5…c6c2ae`
+  - `mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf`: 445,053,216 B, sha256 `f9a68fab…f82c9c82`
+  - Sizes and hashes from the Hugging Face API. HF honours HTTP Range through its CDN redirect
+    (checked with curl: `206 Partial Content`).
 
-## 2. Real local model — ✅ verified (actual inference, not mocked)
+## 1. Automated tests — ✅
 
-`python -m pytest -m live -s`. Input: a synthetic olive-green rounded rectangle on a grey
-background, with the deutan profile.
-
-| Run | Result | Latency |
-|---|---|---|
-| 1st attempt, original code | ❌ fell back with "Respons AI tidak valid". Diagnosed in section 5. | 40 s |
-| After the fix | ✅ `source: ai`, object "Bola", explanation "…berwarna hijau olive…" | 12.0 s |
-| After the prompt fix, run A | ✅ object "Bingkai", "Bingkai ini terlihat seperti hijau olive.", Indonesian deutan note | 9.1 s |
-| After the prompt fix, run B | ✅ object "Bola", "Bola ini terlihat seperti hijau olive." | 7.5 s |
-
-The measured color ("Hijau olive") was never changed by the model.
-
-The object naming for this synthetic shape is weak ("Bola" means ball, "Bingkai" means frame). It
-still needs to be judged on real photos.
-
-## 3. End-to-end over HTTP on the LAN — ✅ verified from the laptop
-
-Uvicorn ran on `0.0.0.0:8000`, and requests were sent to `http://192.168.1.68:8000` using the
-same multipart form the app sends.
-
-| Request | Result |
+| Suite | Result |
 |---|---|
-| `GET /health` | `status ok`, 62 colors, AI `ready: true` |
-| `POST /v1/colors/scan` (JPEG, deutan, ROI) | 200 in **0.02 s**: Hijau olive `#7F8000`, ΔE 0.3, quality `good` |
-| `POST /v1/ai/explain` (protan) | 200 in **18.1 s**: `source: ai`, personalized protan note in Indonesian |
-| `POST /v1/colors/scan` with a non-image file | 400 `invalid_image`, Indonesian message |
-| `/v1/ai/explain` with `OLLAMA_MODEL` set to a model that isn't installed (2nd server, port 8001) | `source: fallback`, color preserved, template tritan note, reason "Model … belum terpasang", 15 ms |
+| `mobile: npm test` (Node 24 test runner) | ✅ **32 passed**, 0 failed |
+| `mobile: npm run typecheck` (app + tests, strict) | ✅ 0 errors |
+| `mobile: npx expo-doctor` | ✅ 20/20 |
+| `backend: pytest` (reference implementation, unchanged) | ✅ 57 passed, 1 deselected (live) |
 
-Ollama is confirmed listening on `127.0.0.1:11434` only.
+### Color Engine parity (TypeScript vs Python) — ✅ exact
 
-## 4. Mobile app checks
+`backend/tools/export_parity_fixtures.py` renders 18 lossless PNG fixtures (8 solid colors,
+split image with left/right ROI, olive with 8% specks, a 480×360 noisy image for non-integer area
+downsampling, a 1280×960 gradient for the 5× integer path, dark, overexposed, mixed stripes, tiny
+ROI, black object in a bright scene) and stores the Python results.
 
-| Check | Status |
+| Measure (18 fixtures) | Max difference |
 |---|---|
-| `npx tsc --noEmit` (strict, `noUncheckedIndexedAccess`) | ✅ 0 errors |
-| `npx expo export --platform android` (full production bundle) | ✅ built a 2.6 MB Hermes bundle |
-| `npx expo-doctor` | ✅ 20/20 checks, after adding the missing `expo-font` peer dependency |
-| Metro dev server on the LAN: manifest and Android dev bundle | ✅ the manifest reports "Berwarna", SDK 58.0.0. The 6 MB dev bundle compiled with the `.env.local` server URL inlined. |
-| Firewall | ✅ existing inbound Allow rules cover `node.exe` and `python.exe`. The network profile is *Public*, and no rules were changed. |
-| `npx expo lint` | ❌ not run. Installing ESLint failed on an npm peer-dependency conflict inside expo-router's dependencies. I didn't force it, and package.json was restored. |
+| Measured RGB | **0** (identical in all 18) |
+| Measured Lab | 0 |
+| ΔE00 to nearest | 0 |
+| Scene mean L* | 0 |
+| Color spread | 0.01 |
+| Nearest color, 3 alternatives, quality level, warnings | identical |
 
-## 4b. Standalone APK build — ✅ built and inspected; 🟡 not yet installed on a phone
+Also tested: all 62 palette colors map back to themselves with ΔE 0; CIEDE2000 against 4 pairs
+of the Sharma et al. (2005) reference table; sRGB→Lab against skimage; the mobile palette file is
+identical to `backend/colors.json`.
 
-`mobile\build-apk.ps1` → `Berwarna.apk`. The final run took 3 min 55 s; the first run took about
-30 minutes because Gradle and the Android libraries had to be downloaded.
+Not covered: JPEG *decoding* (Android `BitmapFactory` vs Pillow), which can differ by ±1 level.
 
-Inspected with `aapt2` and `apksigner`:
+### AI text logic — ✅
 
-- package `com.berwarna.app`, versionCode 1, targetSdk 36, `arm64-v8a`
-- `usesCleartextTraffic=true`
-- CAMERA permission, and no RECORD_AUDIO
-- signed with the debug certificate
-- the JS bundle contains `http://192.168.1.68:8000`
+Ported from `ai_engine.py` and checked against the Python output: fallback templates (identical
+strings for deutan / normal / off-family / unknown / uncertain cases), output parsing (code
+fences, trailing text, 8 malformed cases, length limits), the "must mention the measured color"
+guard, and the prompt contents.
 
-Problems hit during the APK build, and how each was fixed:
+## 2. Builds — ✅
 
-1. **npm ERESOLVE.** npm picked `react-dom` 19.3.1, which requires react 19.3.1, while Expo SDK
-   58 pins react 19.3.0. Fixed by pinning `react-dom` to exactly 19.3.0. This also unblocks
-   installing new packages.
-2. **Windows 260-character path limit** in the C++ (Ninja) build.
-   - Tried mapping a short drive letter with `subst`: failed, because Node resolves it back to the
-     long `C:\…` path.
-   - Fix part 1: `build-apk.ps1` mirrors `mobile\` to `%USERPROFILE%\bwb` and builds there.
-   - Fix part 2: for the gesture-handler codegen, whose object path is about 320 characters even
-     from `C:\`, the config plugin `plugins/withCmakeObjectPathMax.js` sets
-     `CMAKE_OBJECT_PATH_MAX=255` so CMake uses hashed object names.
-   - A first try with 240 failed: the hashed path needs about 246 characters.
+| APK | Size | Notes |
+|---|---|---|
+| `Berwarna.apk` (arm64-v8a, for phones) | **117,221,616 B (111.8 MiB)** | rebuilt with illustrations (+314 KB), 4 min 18 s |
+| `Berwarna-x86_64.apk` (emulator only, not kept) | 63 MB | used for the tests below |
 
-## 5. Issues found and fixed
+Inspected with `aapt2` / `apksigner` / `unzip`: package `com.berwarna.app` 0.2.0 (versionCode 2),
+targetSdk 36, `native-code: arm64-v8a`, **no `.gguf` inside**, no LAN IP in the JS bundle,
+cleartext HTTP not enabled, CAMERA + INTERNET + network-state permissions, debug signature.
+Largest part: llama.rn's 7 arm64 CPU-variant libraries (≈71 MB uncompressed; the loader picks
+the best one for the phone's CPU at runtime).
 
-1. **`qwen3-vl:2b` returned empty content.**
-   - Cause: the default tag is the thinking variant (`renderer: qwen3-vl-thinking`). Ollama ignored
-     `think: false` and `/no_think`, and the model spent all 400 tokens on reasoning.
-   - Fix: pre-fill the assistant turn with `{`, which makes the model answer directly. Covered by
-     2 new unit tests and the live test.
-2. **The model copied English and jargon into its answer**, such as "Color Engine" and "reduced
-   sensitivity to green light".
-   - Fix: the profile description is now given to the model in Indonesian, and the prompt tells it
-     not to mention technical terms. Re-verified live.
-3. **The camera review button had poor contrast:** white text on the pale accent color. It was
-   replaced with an outlined button.
+Build issue fixed: the local module needed `import expo.modules.kotlin.functions.Coroutine`.
 
-## 6. Requires manual verification on a physical phone (🟡)
+## 3. Emulator run of the standalone APK — ✅ (emulator, not a phone)
 
-- Expo Go on Android: launch, onboarding, screening and profile flow, and that the profile
-  persists after restarting the app.
-- Camera permission prompt, preview, torch, capture, retake, and tap-to-move target box.
-- That the ROI mapping matches what is under the box. This uses the `cover` math in
-  `services/roi.ts`, and depends on the device's orientation behavior.
-- Upload from the phone to the laptop over Wi-Fi.
-- Real-object color accuracy under different lighting.
-- The Indonesian TTS voice being available on the device.
-- TalkBack announcements and large font scaling.
-- History: save, list and clear.
+The APK was installed with `adb install` and run with **no Metro, no Expo Go, no backend, no
+Ollama**. UI was driven with `adb` taps; screenshots were checked.
+
+| Step | Result |
+|---|---|
+| Fresh launch | ✅ splash → onboarding; JS bundle loads from the APK |
+| Onboarding → manual profile (Deutan) → "Lanjut" | ✅ goes to **AI Model Setup** |
+| Setup screen | ✅ title/description as specified; model Qwen3-VL 2B; download **1,55 GB**; free storage **11,01 GB** (real `StatFs`); offline, privacy and Wi-Fi notes; both CTAs |
+| Consent | ✅ dialog "Unduh AI sekarang?" with size and source; nothing downloads before "Ya, unduh" |
+| Progress | ✅ real bytes, e.g. "25 MB dari 1,55 GB (1%) · 1 MB/detik · sisa sekitar 21 menit"; per-file list |
+| Pause / resume | ✅ paused at 159 MB, stayed at 159 MB, resumed at 163 MB (HTTP Range, no restart) |
+| Network loss (Wi-Fi + data off) | ✅ paused within ~12 s at 170 MB: "Koneksi internet terputus…"; **auto-resumed** when network returned, continuing from 170 MB |
+| App force-stopped mid-download | ✅ relaunch → home shows "Unduhan dijeda (12%)"; resume continued from ~190 MB |
+| Basic color scan while AI not installed | ✅ measured color + quality shown, explanation labelled "Templat otomatis" |
+| Download complete (≈20 min at ~1 MB/s) → verify | ✅ both SHA-256 matched (otherwise the flow stops with an error) |
+| Initialization | ✅ model loaded in **4.5 s** (4 threads), vision projector initialised in **7.8 s** (`image_max_tokens=256`) |
+| Multimodal self-test | ✅ test image encoded as an IMAGE chunk; answer returned in **5 s** → "**AI siap digunakan.**" |
+| Settings → AI di Perangkat | ✅ "Siap digunakan", 1,55 GB installed, free space, "Bisa dipakai tanpa internet: Ya, sepenuhnya" |
+| **Airplane mode** scan with AI | ✅ airplane mode on (`airplane_mode_on=1`, no active network): color shown at once, then explanation tagged **"AI di perangkat · Qwen3-VL 2B"** with an Indonesian deutan note |
+| Emulator full reboot (power off/on) | ✅ model still installed and "ready"; no re-download, setup not shown again |
+| Remove AI (with confirmation) | ✅ status "Belum dipasang", free space 8,91 → 10,47 GB; profile (Deutan) and history entry kept |
+
+Inference timing on the **emulator** (x86_64 generic llama.cpp build under virtualisation):
+467 prompt tokens (163 text + 176 image + 288 text) took 62 s, answer generation ≈ 39 s, total
+≈ 101 s. Phones use ARM dotprod/i8mm-optimised variants; real latency must be measured on a phone.
+
+### Illustrations (rebuild, emulator x86_64 build) — ✅
+
+Checked by screenshot after a fresh install: `opening page` on onboarding, `panduan kamera` in home "Cara kerja" and on the camera-permission screen, `contoh hasil deteksi` in home "Contoh hasil" (shown until the first saved scan) and on the empty history screen. All render with transparent backgrounds and are hidden from screen readers (decorative). The arm64 APK cannot start on the emulator (ARM translation can't load React Native's libraries), so the same source was built for x86_64 just for this check.
+
+### Limitation found: emulator camera still-capture is black
+
+The emulator's camera *preview* shows the virtual 3D room, but `takePictureAsync` returns a black
+frame with a timestamp, with both the `virtualscene` and `emulated` cameras. So every emulator
+scan measured **Hitam #000000**, correctly flagged "Kualitas gambar buruk / terlalu gelap". The
+model did read the real captured frame: it named the object "Teks" (the yellow timestamp). But
+**color/object recognition on real photos has not been tested on a device.**
+
+## 4. Requirements for a physical phone (🟡)
+
+- Install `Berwarna.apk` on an arm64 phone; repeat the install flow on real Wi-Fi.
+- Real inference latency and memory use (record phone model, RAM, seconds per scan).
+- Object recognition and color accuracy on real objects in different light.
+- Tap-to-move ROI under real photos; EXIF orientation from a real camera.
+- Backgrounding during download (Android may stop the process; resume should still work).
+- Low-RAM phones (< 4 GB): warning shown, failure handled with "Coba lagi"/basic scan.
+- Indonesian TTS voice, TalkBack, large fonts (unchanged from v0.1, still unverified).
+
+## 5. Not tested
+
+- Checksum mismatch on device (logic is implemented and simple; not triggered for real).
+- "No space" path on device (needs a nearly full phone).
+- Reinstall (= remove + install, both parts tested separately).
+
+---
+
+## Appendix: v0.1 laptop-server results (still valid for `backend/`)
+
+- Backend pytest 57 passed; live Ollama `qwen3-vl:2b` inference 7.5–18 s on this CPU (needed an
+  assistant `{` pre-fill because that tag is the thinking variant).
+- LAN end-to-end scan 0.02 s, explain 18 s; fallback verified with a missing model.
+- v0.1 APK (37.6 MB) talked to the laptop over HTTP; superseded by v0.2.

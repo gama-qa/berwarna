@@ -4,6 +4,7 @@ import type { ComponentProps } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
+import { Illustration } from '@/components/Illustration';
 import { Screen } from '@/components/Screen';
 import { Wordmark } from '@/components/Wordmark';
 import { colors, spacing, type } from '@/constants/theme';
@@ -38,6 +39,7 @@ export default function OnboardingScreen() {
   return (
     <Screen footer={<Button label="Mulai" icon="arrow-forward" onPress={start} />}>
       <Wordmark size={26} />
+      <Illustration name="opening" size={240} />
       <Text style={styles.headline} accessibilityRole="header">
         Kenali warna benda di sekitarmu dengan lebih yakin.
       </Text>

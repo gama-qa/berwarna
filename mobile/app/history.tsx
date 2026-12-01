@@ -5,6 +5,7 @@ import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { HistoryRow } from '@/components/HistoryRow';
+import { Illustration } from '@/components/Illustration';
 import { Screen } from '@/components/Screen';
 import { colors, MIN_TOUCH, spacing, type } from '@/constants/theme';
 import { clearHistory, getHistory } from '@/services/storage';
@@ -61,6 +62,7 @@ export default function HistoryScreen() {
         <Text style={type.bodySecondary}>Memuat…</Text>
       ) : items.length === 0 ? (
         <View style={styles.empty}>
+          <Illustration name="exampleResult" size={180} />
           <Text style={type.heading}>Belum ada riwayat</Text>
           <Text style={type.bodySecondary}>Hasil pindai yang kamu simpan akan muncul di sini.</Text>
           <Button label="Pindai Warna" icon="scan-outline" onPress={() => router.replace('/scanner')} />
