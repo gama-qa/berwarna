@@ -99,6 +99,20 @@ export function frameRectFromPoints(
   return right - left >= 4 && bottom - top >= 4 ? { left, top, right, bottom } : null;
 }
 
+/** RGB of one buffer pixel (4:2:0 chroma) written to out[o..o+2]. Reads past a truncated last row fall back to neutral. */
+function samplePixel(f: YuvFrame, x: number, y: number, out: number[], o: number): void {
+  'worklet';
+  const px = x < 0 ? 0 : x > f.width - 1 ? f.width - 1 : x;
+  const py = y < 0 ? 0 : y > f.height - 1 ? f.height - 1 : y;
+  const cx = px >> 1;
+  const cy = py >> 1;
+  // `?? 128` / `?? 0` only matter for a truncated last row; they keep a bad read from becoming NaN.
+  const yy = f.y[py * f.yRow + px * f.yPx] ?? 0;
+  const uu = f.u[cy * f.uRow + cx * f.uPx] ?? 128;
+  const vv = f.v[cy * f.vRow + cx * f.vPx] ?? 128;
+  yuvToRgb(yy, uu, vv, f.limitedRange, out, o);
+}
+
 /** `size`x`size` RGB samples (flat, row-major) evenly spread over `rect`. Chroma is 4:2:0 subsampled. */
 export function sampleYuvPatch(f: YuvFrame, rect: FrameRect, size: number): number[] {
   'worklet';
@@ -107,18 +121,54 @@ export function sampleYuvPatch(f: YuvFrame, rect: FrameRect, size: number): numb
   const stepY = (rect.bottom - rect.top) / size;
   let o = 0;
   for (let j = 0; j < size; j++) {
-    let py = Math.floor(rect.top + (j + 0.5) * stepY);
-    py = py < 0 ? 0 : py > f.height - 1 ? f.height - 1 : py;
+    const py = Math.floor(rect.top + (j + 0.5) * stepY);
     for (let i = 0; i < size; i++) {
-      let px = Math.floor(rect.left + (i + 0.5) * stepX);
-      px = px < 0 ? 0 : px > f.width - 1 ? f.width - 1 : px;
-      const cx = px >> 1;
-      const cy = py >> 1;
-      // `?? 128` / `?? 0` only matter for a truncated last row; they keep a bad read from becoming NaN.
-      const yy = f.y[py * f.yRow + px * f.yPx] ?? 0;
-      const uu = f.u[cy * f.uRow + cx * f.uPx] ?? 128;
-      const vv = f.v[cy * f.vRow + cx * f.vPx] ?? 128;
-      yuvToRgb(yy, uu, vv, f.limitedRange, out, o);
+      samplePixel(f, Math.floor(rect.left + (i + 0.5) * stepX), py, out, o);
+      o += 3;
+    }
+  }
+  return out;
+}
+
+/**
+ * `cols` x `rows` grid over the whole preview view, in VIEW orientation (row-major, top-left first), for Live Scan's
+ * color regions. The view is mapped to the buffer by an affine transform through three buffer points:
+ * p0 = view top-left, p1 = view top-right, p2 = view bottom-left (from CameraX's sensor-to-buffer matrix, so rotation,
+ * crop and mirroring are included): buffer = p0 + u (p1 - p0) + v (p2 - p0), u and v in 0..1 across the view.
+ * Each cell averages 2x2 samples, which keeps single-pixel noise out of the segmentation.
+ */
+export function sampleYuvGrid(
+  f: YuvFrame,
+  p0: { x: number; y: number },
+  p1: { x: number; y: number },
+  p2: { x: number; y: number },
+  cols: number,
+  rows: number,
+): number[] {
+  'worklet';
+  const out = new Array<number>(cols * rows * 3);
+  const px = [0, 0, 0];
+  const ex = p1.x - p0.x;
+  const ey = p1.y - p0.y;
+  const fx = p2.x - p0.x;
+  const fy = p2.y - p0.y;
+  let o = 0;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      let sr = 0;
+      let sg = 0;
+      let sb = 0;
+      for (let k = 0; k < 4; k++) {
+        const u = (c + 0.25 + 0.5 * (k & 1)) / cols;
+        const v = (r + 0.25 + 0.5 * (k >> 1)) / rows;
+        samplePixel(f, Math.floor(p0.x + u * ex + v * fx), Math.floor(p0.y + u * ey + v * fy), px, 0);
+        sr += px[0]!;
+        sg += px[1]!;
+        sb += px[2]!;
+      }
+      out[o] = Math.round(sr / 4);
+      out[o + 1] = Math.round(sg / 4);
+      out[o + 2] = Math.round(sb / 4);
       o += 3;
     }
   }

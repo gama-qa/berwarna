@@ -105,6 +105,34 @@ export function nextIntervalMs(processingMs: number): number {
   return Math.min(500, Math.max(125, Math.round(processingMs * 4)));
 }
 
+/** Region analysis (grid + segmentation) is heavier than the reticle patch: ~3 updates/s, slower when processing is slow. */
+export function nextGridIntervalMs(processingMs: number): number {
+  return Math.min(1000, Math.max(300, Math.round(processingMs * 4)));
+}
+
+/** Test builds print measured rates to logcat (tag ReactNativeJS) every few seconds. Set false for a release build. */
+export const LIVE_PERF_LOG = true;
+
+/** Rates and mean durations per kind of work over a window, reported through `report`. */
+export function createPerfMeter(report: (line: string) => void, windowMs = 5000) {
+  let start = 0;
+  let kinds: Record<string, { n: number; ms: number }> = {};
+  return {
+    record(kind: string, ms: number, now: number, count = 1) {
+      if (!start) start = now;
+      const k = (kinds[kind] ??= { n: 0, ms: 0 });
+      k.n += count;
+      k.ms += ms;
+      if (now - start >= windowMs) {
+        const secs = (now - start) / 1000;
+        report(Object.entries(kinds).map(([name, v]) => `${name} ${(v.n / secs).toFixed(1)}/s ${(v.ms / v.n).toFixed(1)}ms`).join(' | '));
+        start = now;
+        kinds = {};
+      }
+    },
+  };
+}
+
 /** Camera runs only while the screen is focused, the app is in the foreground and permission is granted. */
 export function cameraShouldRun(s: { focused: boolean; appActive: boolean; permitted: boolean; hasDevice: boolean }): boolean {
   return s.focused && s.appActive && s.permitted && s.hasDevice;

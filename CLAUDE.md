@@ -66,6 +66,7 @@ and parity oracle for the Color Engine.
 - Compare, Koleksi, gallery inspector: `docs/PHASE_2_CORE_EXPANSION.md` → "Rules for future changes".
   Core: comparison is deterministic (no AI); saved measurements are immutable; library writes keep a recovery copy.
 - Phase 3 revised (live scanner, vision profiling, memory, highlighting): `docs/PHASE_3_PERSONALIZED_LIVE_VISION.md` §10. Core: never output a CVD type/severity; live colors are "perkiraan", capture pipeline is authoritative; capture scanner stays as fallback.
+- Live Scan (`app/live.tsx`, `services/liveFrame.ts|liveScan.ts|liveRegions.ts`; details `docs/PHASE_3_PERSONALIZED_LIVE_VISION.md` §12-13): frames are sampled in the Vision Camera worklet and measured by the unchanged Color Engine; live values are "perkiraan"; there is NO object detector (PO decision), so call results "wilayah warna", never "objek"; no frames are stored; Focus Scan stays reachable; keep `LIVE_PERF_LOG` false in releases.
 - My Color DNA (`services/colorDna.ts` rules, `services/dna.ts` storage): only user-confirmed pairs; never infer severity or diagnose; context sent to Qwen is limited to pairs for the measured color's exact palette id.
 
 ## Commands (Windows, PowerShell)
@@ -86,7 +87,7 @@ and parity oracle for the Color Engine.
 - Emulator camera captures are black: judge AI recognition quality on a phone only.
 
 ## Build notes
-- Windows 260-char path limit: `build-apk.ps1` builds from a mirror in `%USERPROFILE%\bwb` and
+- Windows 260-char path limit (`mobile/gradle-short-cxx.init.gradle`, passed by `build-apk.ps1`, also moves CMake build dirs to `C:\cx`; the Nitro libraries fail without it): `build-apk.ps1` builds from a mirror in `%USERPROFILE%\bwb` and
   `plugins/withCmakeObjectPathMax.js` sets `CMAKE_OBJECT_PATH_MAX=255`. Don't remove either.
 - npm blocks install scripts by default here; `llama.rn` is approved in package.json `allowScripts`
   (its postinstall downloads SHA-verified prebuilt native libs from the official GitHub release).

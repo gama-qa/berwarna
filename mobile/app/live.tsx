@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, AppState, Linking, Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
+import { ActivityIndicator, AppState, Linking, Pressable, ScrollView, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   Camera,
@@ -16,18 +16,23 @@ import { createSynchronizable, scheduleOnRN } from 'react-native-worklets';
 
 import { Button } from '@/components/Button';
 import { Illustration } from '@/components/Illustration';
+import { RegionOverlay, RegionPanel, visibleRegions } from '@/components/LiveRegions';
 import { QualityBadge } from '@/components/QualityBadge';
 import { ScanModeSwitch } from '@/components/ScanModeSwitch';
 import { Screen } from '@/components/Screen';
 import { TargetBox } from '@/components/TargetBox';
 import { colors, MIN_TOUCH, radius, spacing, type } from '@/constants/theme';
 import { analyzeImage } from '@/services/colorEngine';
-import { frameRectFromPoints, isLimitedRange, LIVE_PATCH, sampleYuvPatch } from '@/services/liveFrame';
+import { frameRectFromPoints, isLimitedRange, LIVE_PATCH, sampleYuvGrid, sampleYuvPatch, type YuvFrame } from '@/services/liveFrame';
+import { createRegionTracker, GRID_COLS, gridRows, measureRegion, segmentGrid, type LiveRegion } from '@/services/liveRegions';
 import {
   analysisShouldRun,
   CAMERA_HANDOVER_MS,
   cameraShouldRun,
+  createPerfMeter,
   createStabilizer,
+  LIVE_PERF_LOG,
+  nextGridIntervalMs,
   nextIntervalMs,
   UNAVAILABLE,
   type LiveLabel,
@@ -66,15 +71,30 @@ export default function LiveScanScreen() {
   const [corners, setCorners] = useState<Point[] | null>(null);
   const [label, setLabel] = useState<LiveLabel>(UNAVAILABLE);
   const [speaking, setSpeaking] = useState(false);
+  // Color regions (several uniform areas at once) are optional; the reticle stays as the fallback.
+  const [regionsOn, setRegionsOn] = useState(false);
+  const [regions, setRegions] = useState<LiveRegion[]>([]);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [viewMap, setViewMap] = useState<Point[] | null>(null);
+  const tracker = useMemo(() => createRegionTracker(), []);
+  const perf = useMemo(() => createPerfMeter((line) => console.log(`[LiveScan] perf ${line}`)), []);
 
   // Worklet-visible state: written from JS, read by the frame worklet without touching the JS thread.
   const enabled = useMemo(() => createSynchronizable(false), []);
   const lastRun = useMemo(() => createSynchronizable(0), []);
   const intervalMs = useMemo(() => createSynchronizable(125), []);
+  const regionsEnabled = useMemo(() => createSynchronizable(false), []);
+  const lastGrid = useMemo(() => createSynchronizable(0), []);
+  const gridInterval = useMemo(() => createSynchronizable(300), []);
+  const frames = useMemo(() => createSynchronizable(0), []);
+  const framesSeen = useRef(0);
 
   const cameraRuns = cameraShouldRun({ focused, appActive, permitted: permission.hasPermission, hasDevice: device != null });
   const analyzing = analysisShouldRun(cameraRuns && started, paused);
   const analyzingRef = useRef(false);
+  const regionsOnRef = useRef(false);
+  const gridCols = GRID_COLS;
+  const gridRowCount = container ? gridRows(GRID_COLS, container.height / container.width) : 40;
 
   // The camera is released as soon as this screen loses focus (other scanner, result, background).
   useFocusEffect(
@@ -90,11 +110,16 @@ export default function LiveScanScreen() {
         setTorchUsed(false);
         setError(null);
         setCorners(null);
+        setViewMap(null);
+        setRegionsOn(false);
+        tracker.clear();
+        setRegions([]);
+        setSelectedId(null);
         stabilizer.clear();
         setLabel(UNAVAILABLE);
         stopSpeaking();
       };
-    }, [stabilizer]),
+    }, [stabilizer, tracker]),
   );
 
   useEffect(() => {
@@ -107,24 +132,51 @@ export default function LiveScanScreen() {
     enabled.setBlocking(analyzing);
   }, [analyzing, enabled]);
 
+  // Regions are analyzed only while the toggle is on and analysis runs; turning them off forgets everything.
+  useEffect(() => {
+    regionsOnRef.current = regionsOn;
+    regionsEnabled.setBlocking(regionsOn && analyzing);
+    if (!regionsOn) {
+      tracker.clear();
+      setRegions([]);
+      setSelectedId(null);
+    }
+  }, [regionsOn, analyzing, regionsEnabled, tracker]);
+
   // No camera (background, blur, error) = no stale label. A pause keeps the last label on purpose.
   useEffect(() => {
     if (!cameraRuns) {
       setStarted(false);
       stabilizer.clear();
       setLabel(UNAVAILABLE);
+      tracker.clear();
+      setRegions([]);
+      setSelectedId(null);
     }
-  }, [cameraRuns, stabilizer]);
+  }, [cameraRuns, stabilizer, tracker]);
 
-  // Readings stop arriving (camera interrupted, reticle left the frame): clear the label instead of keeping it.
+  // Readings stop arriving (camera interrupted, reticle left the frame): clear labels instead of keeping them.
   useEffect(() => {
     if (!analyzing) return;
     const id = setInterval(() => {
-      const cleared = stabilizer.tick(Date.now());
+      const now = Date.now();
+      const cleared = stabilizer.tick(now);
       if (cleared) setLabel(cleared);
+      const expired = tracker.tick(now);
+      if (expired) setRegions(expired);
+      if (LIVE_PERF_LOG) {
+        const seen = frames.getDirty();
+        perf.record('frames', 0, now, seen - framesSeen.current);
+        framesSeen.current = seen;
+      }
     }, 400);
     return () => clearInterval(id);
-  }, [analyzing, stabilizer]);
+  }, [analyzing, stabilizer, tracker, perf, frames]);
+
+  // A selected region that is gone (left the view, expired) is deselected, never kept as a ghost.
+  useEffect(() => {
+    if (selectedId && !visibleRegions(regions).some((r) => r.trackingId === selectedId)) setSelectedId(null);
+  }, [regions, selectedId]);
 
   const onPatch = useCallback(
     (data: number[], size: number, workletMs: number) => {
@@ -132,53 +184,77 @@ export default function LiveScanScreen() {
       const t0 = Date.now();
       const color = analyzeImage({ width: size, height: size, data: Uint8Array.from(data) }, palette, FULL_ROI);
       setLabel(stabilizer.push(color, t0));
-      intervalMs.setBlocking(nextIntervalMs(workletMs + (Date.now() - t0)));
+      const ms = workletMs + (Date.now() - t0);
+      intervalMs.setBlocking(nextIntervalMs(ms));
+      if (LIVE_PERF_LOG) perf.record('reticle', ms, t0);
     },
-    [stabilizer, intervalMs],
+    [stabilizer, intervalMs, perf],
+  );
+
+  // Grid of the whole view -> segmentation -> one Color Engine measurement per region -> tracking.
+  const onGrid = useCallback(
+    (rgb: number[], cols: number, rows: number, workletMs: number, frameAt: number) => {
+      if (!analyzingRef.current || !regionsOnRef.current) return;
+      const t0 = Date.now();
+      const items = segmentGrid(rgb, cols, rows).map((region) => ({ region, color: measureRegion(rgb, region, palette) }));
+      setRegions(tracker.update(items, frameAt));
+      const ms = workletMs + (Date.now() - t0);
+      gridInterval.setBlocking(nextGridIntervalMs(ms));
+      if (LIVE_PERF_LOG) perf.record('regions', ms, t0);
+    },
+    [tracker, gridInterval, perf],
   );
 
   const onFrame = useCallback(
     (frame: Frame) => {
       'worklet';
       try {
-        if (!corners || !enabled.getDirty()) return;
+        frames.setBlocking((n) => n + 1);
+        if (!enabled.getDirty()) return;
         const begin = Date.now();
-        if (begin - lastRun.getDirty() < intervalMs.getDirty()) return;
-        lastRun.setBlocking(begin);
+        const doCenter = corners != null && begin - lastRun.getDirty() >= intervalMs.getDirty();
+        const doGrid = viewMap != null && regionsEnabled.getDirty() && begin - lastGrid.getDirty() >= gridInterval.getDirty();
+        if (!doCenter && !doGrid) return;
         const planes = frame.getPlanes();
         if (planes.length < 3) return;
-        // reticle corners (camera space) -> raw buffer pixels; handles rotation, crop and mirroring
-        const rect = frameRectFromPoints(
-          corners.map((p) => frame.convertCameraPointToFramePoint(p)),
-          frame.width,
-          frame.height,
-        );
-        if (!rect) return;
         const [py, pu, pv] = planes as [(typeof planes)[0], (typeof planes)[0], (typeof planes)[0]];
-        const patch = sampleYuvPatch(
-          {
-            y: new Uint8Array(py.getPixelBuffer()),
-            u: new Uint8Array(pu.getPixelBuffer()),
-            v: new Uint8Array(pv.getPixelBuffer()),
-            yRow: py.bytesPerRow,
-            uRow: pu.bytesPerRow,
-            vRow: pv.bytesPerRow,
-            yPx: Math.round(py.bytesPerRow / py.width),
-            uPx: Math.round(pu.bytesPerRow / pu.width),
-            vPx: Math.round(pv.bytesPerRow / pv.width),
-            width: frame.width,
-            height: frame.height,
-            limitedRange: isLimitedRange(frame.pixelFormat),
-          },
-          rect,
-          LIVE_PATCH,
-        );
-        scheduleOnRN(onPatch, patch, LIVE_PATCH, Date.now() - begin);
+        const yuv: YuvFrame = {
+          y: new Uint8Array(py.getPixelBuffer()),
+          u: new Uint8Array(pu.getPixelBuffer()),
+          v: new Uint8Array(pv.getPixelBuffer()),
+          yRow: py.bytesPerRow,
+          uRow: pu.bytesPerRow,
+          vRow: pv.bytesPerRow,
+          yPx: Math.round(py.bytesPerRow / py.width),
+          uPx: Math.round(pu.bytesPerRow / pu.width),
+          vPx: Math.round(pv.bytesPerRow / pv.width),
+          width: frame.width,
+          height: frame.height,
+          limitedRange: isLimitedRange(frame.pixelFormat),
+        };
+        if (doCenter && corners) {
+          lastRun.setBlocking(begin);
+          // reticle corners (camera space) -> raw buffer pixels; handles rotation, crop and mirroring
+          const rect = frameRectFromPoints(
+            corners.map((p) => frame.convertCameraPointToFramePoint(p)),
+            frame.width,
+            frame.height,
+          );
+          if (rect) scheduleOnRN(onPatch, sampleYuvPatch(yuv, rect, LIVE_PATCH), LIVE_PATCH, Date.now() - begin);
+        }
+        if (doGrid && viewMap) {
+          lastGrid.setBlocking(begin);
+          const t1 = Date.now();
+          // view top-left / top-right / bottom-left (camera space) -> buffer: an affine map of the whole view
+          const b = viewMap.map((p) => frame.convertCameraPointToFramePoint(p));
+          const grid = sampleYuvGrid(yuv, b[0]!, b[1]!, b[2]!, gridCols, gridRowCount);
+          scheduleOnRN(onGrid, grid, gridCols, gridRowCount, Date.now() - t1, begin);
+        }
       } finally {
         frame.dispose(); // always: an undisposed frame stalls the camera pipeline
       }
     },
-    [corners, enabled, lastRun, intervalMs, onPatch],
+    [corners, viewMap, gridCols, gridRowCount, enabled, lastRun, intervalMs, regionsEnabled, lastGrid, gridInterval, frames, onPatch, onGrid],
   );
 
   const frameOutput = useFrameOutput({ pixelFormat: 'yuv', targetResolution: { width: 640, height: 480 }, onFrame, onFrameDropped: noop });
@@ -202,14 +278,18 @@ export default function LiveScanScreen() {
         { x: box.x, y: box.y + s },
       ];
       setCorners(view.map((p) => cameraRef.current!.convertViewPointToCameraPoint(p)));
+      // Whole view for color regions: top-left, top-right, bottom-left (an affine map is enough for rotation/crop/mirror).
+      const whole = [{ x: 0, y: 0 }, { x: container!.width, y: 0 }, { x: 0, y: container!.height }];
+      setViewMap(whole.map((p) => cameraRef.current!.convertViewPointToCameraPoint(p)));
     } catch {
       // Preview not ready yet: no reading rather than a wrong one, and try again shortly (max ~10 s).
       setCorners(null);
+      setViewMap(null);
       if (cornerTry >= 25) return;
       const timer = setTimeout(() => setCornerTry((n) => n + 1), 400);
       return () => clearTimeout(timer);
     }
-  }, [started, box, cornerTry]);
+  }, [started, box, container, cornerTry]);
 
   // A running preview means any earlier error was transient.
   useEffect(() => {
@@ -228,24 +308,34 @@ export default function LiveScanScreen() {
     if (paused) {
       stabilizer.clear(); // fresh readings after resuming, never the label from before the pause
       setLabel(UNAVAILABLE);
+      tracker.clear();
+      setRegions([]);
     }
     stopSpeaking();
     setPaused(!paused);
   };
 
   const result = label.result;
+  const shown = visibleRegions(regions);
+  // With regions on and at least one stable region, regions replace the reticle; otherwise the reticle is the fallback.
+  const showRegions = regionsOn && shown.length > 0;
+  const selected = shown.find((r) => r.trackingId === selectedId) ?? null;
+  const speakText = showRegions
+    ? selected?.label.result
+      ? `${selected.label.result.color_name}. Ini perkiraan dari kamera.`
+      : `Wilayah warna: ${shown.map((r) => r.label.result?.color_name).filter(Boolean).join(', ')}. Ini perkiraan dari kamera.`
+    : result
+      ? `${result.color_name}. Ini perkiraan dari kamera.${label.state === 'uncertain' ? ' Hasil kurang pasti.' : ''}`
+      : null;
   const speak = () => {
     if (speaking) {
       stopSpeaking();
       setSpeaking(false);
       return;
     }
-    if (!result) return;
+    if (!speakText) return;
     setSpeaking(true);
-    void speakIndonesian(`${result.color_name}. Ini perkiraan dari kamera.${label.state === 'uncertain' ? ' Hasil kurang pasti.' : ''}`, {
-      onDone: () => setSpeaking(false),
-      onError: () => setSpeaking(false),
-    });
+    void speakIndonesian(speakText, { onDone: () => setSpeaking(false), onError: () => setSpeaking(false) });
   };
 
   if (!permission.hasPermission) {
@@ -310,6 +400,19 @@ export default function LiveScanScreen() {
         )}
       </View>
       <ScanModeSwitch mode="live" />
+      <Pressable
+        accessibilityRole="switch"
+        accessibilityLabel="Wilayah warna"
+        accessibilityHint="Menampilkan beberapa wilayah warna sekaligus di kamera"
+        accessibilityState={{ checked: regionsOn }}
+        onPress={() => setRegionsOn((value) => !value)}
+        style={[styles.regionToggle, regionsOn && styles.regionToggleOn]}
+      >
+        <Ionicons name={regionsOn ? 'grid' : 'grid-outline'} size={18} color={regionsOn ? colors.ink : '#FFFFFF'} />
+        <Text style={[type.caption, type.strong, { color: regionsOn ? colors.ink : '#FFFFFF' }]}>
+          Wilayah warna: {regionsOn ? 'Hidup' : 'Mati'}
+        </Text>
+      </Pressable>
 
       <View style={styles.viewport} onLayout={onLayout}>
         {focused && device ? (
@@ -330,11 +433,17 @@ export default function LiveScanScreen() {
             }}
           />
         ) : null}
-        {box ? <TargetBox box={box} /> : null}
+        {showRegions && container ? (
+          <RegionOverlay regions={shown} container={container} selectedId={selected?.trackingId ?? null} onSelect={setSelectedId} />
+        ) : box ? (
+          <TargetBox box={box} />
+        ) : null}
 
         <View style={styles.statusChip} accessible accessibilityLabel={paused ? 'Pemindaian dijeda' : analyzing ? 'Pemindaian langsung aktif' : 'Kamera belum aktif'}>
           <Ionicons name={paused ? 'pause' : analyzing ? 'radio-outline' : 'time-outline'} size={16} color="#FFFFFF" />
-          <Text style={styles.statusText}>{paused ? 'Dijeda' : analyzing ? 'Langsung' : 'Menyiapkan'}</Text>
+          <Text style={styles.statusText}>
+            {paused ? 'Dijeda' : analyzing ? (regionsOn ? 'Langsung · Wilayah' : 'Langsung') : 'Menyiapkan'}
+          </Text>
         </View>
 
         {!started && !problem ? (
@@ -346,6 +455,7 @@ export default function LiveScanScreen() {
       </View>
 
       <View style={styles.bottom}>
+        <View style={regionsOn ? styles.regionSlot : undefined}>
         {problem ? (
           <View style={styles.error} accessibilityLiveRegion="assertive">
             <Ionicons name="alert-circle" size={20} color="#FFFFFF" />
@@ -354,6 +464,10 @@ export default function LiveScanScreen() {
               {error && !started ? ` (${error.slice(0, 140)})` : ''}
             </Text>
           </View>
+        ) : showRegions ? (
+          <ScrollView showsVerticalScrollIndicator={false} style={styles.regionScroll}>
+            <RegionPanel regions={shown} selectedId={selected?.trackingId ?? null} onSelect={setSelectedId} />
+          </ScrollView>
         ) : (
           <View
             style={styles.card}
@@ -404,6 +518,11 @@ export default function LiveScanScreen() {
           </View>
         )}
 
+        </View>
+        {regionsOn && !showRegions && !problem ? (
+          <Text style={styles.hintCaption}>Mencari wilayah warna… Titik bidik tetap bisa dipakai.</Text>
+        ) : null}
+
         <View style={styles.actions}>
           <Button
             label={paused ? 'Lanjutkan' : 'Jeda'}
@@ -416,7 +535,7 @@ export default function LiveScanScreen() {
           <Button
             label={speaking ? 'Hentikan' : 'Bacakan'}
             icon={speaking ? 'stop' : 'volume-high-outline'}
-            disabled={!result}
+            disabled={!speakText}
             onPress={speak}
             style={styles.flex}
           />
@@ -434,6 +553,12 @@ const styles = StyleSheet.create({
   roundButton: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.14)' },
   roundPlaceholder: { width: MIN_TOUCH, height: MIN_TOUCH },
   roundButtonActive: { backgroundColor: colors.primary },
+  regionToggle: { flexDirection: 'row', alignItems: 'center', alignSelf: 'center', gap: spacing.xs, minHeight: MIN_TOUCH - 8, marginTop: spacing.xs, paddingHorizontal: spacing.md, borderRadius: radius.pill, backgroundColor: 'rgba(255,255,255,0.14)' },
+  regionToggleOn: { backgroundColor: colors.primary },
+  // stable height while regions come and go, so the camera view does not jump (and the grid keeps its aspect)
+  // Fixed height (the panel scrolls inside): opening the details must never shrink the camera view.
+  regionSlot: { height: 232, justifyContent: 'center' },
+  regionScroll: { flexGrow: 0 },
   viewport: { flex: 1, overflow: 'hidden', backgroundColor: '#000000', marginHorizontal: spacing.sm, marginTop: spacing.sm, borderRadius: radius.lg },
   statusChip: { position: 'absolute', top: spacing.sm, left: spacing.sm, flexDirection: 'row', alignItems: 'center', gap: spacing.xs, paddingHorizontal: spacing.ms, paddingVertical: 6, borderRadius: radius.pill, backgroundColor: colors.scrim },
   statusText: { ...type.caption, ...type.strong, color: '#FFFFFF' },
@@ -449,5 +574,6 @@ const styles = StyleSheet.create({
   error: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, backgroundColor: colors.error, paddingVertical: spacing.sm, paddingHorizontal: spacing.md, borderRadius: radius.md },
   errorText: { ...type.body, color: '#FFFFFF', flexShrink: 1 },
   actions: { flexDirection: 'row', gap: spacing.sm },
+  hintCaption: { ...type.caption, color: 'rgba(255,255,255,0.82)', textAlign: 'center' },
   flex: { flex: 1 },
 });
