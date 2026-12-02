@@ -46,7 +46,9 @@ try {
     Write-Host '3/4 Building release APK (first build: 10-30 minutes) ...'
     Set-Location (Join-Path $stageMobile 'android')
     # Overrides the buildArchs value from app.json for this build only.
-    .\gradlew.bat assembleRelease "-PreactNativeArchitectures=$Archs"
+    # The init script moves CMake build folders to a short path (see gradle-short-cxx.init.gradle).
+    $cxxRoot = Join-Path $env:SystemDrive 'cx'
+    .\gradlew.bat assembleRelease "-PreactNativeArchitectures=$Archs" -I (Join-Path $mobileDir 'gradle-short-cxx.init.gradle') "-PberwarnaCxxRoot=$cxxRoot"
     if ($LASTEXITCODE -ne 0) { throw 'Gradle build failed' }
     .\gradlew.bat --stop | Out-Null
 }

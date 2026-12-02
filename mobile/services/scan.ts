@@ -14,7 +14,7 @@ import type { CapturedPhoto, ColorResult, ColorSubject, ExplainResponse, Profile
 /** Safety limit for decoding; photos from the scanner are already at most 1280 px. */
 const MAX_DECODE_PIXELS = 4_000_000;
 
-const palette = buildPalette((colorsJson as unknown as { colors: ReferenceColor[] }).colors);
+export const palette = buildPalette((colorsJson as unknown as { colors: ReferenceColor[] }).colors);
 
 export class ScanError extends Error {}
 

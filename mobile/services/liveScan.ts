@@ -1,0 +1,116 @@
+/**
+ * Live Scan logic that is not camera-specific: label stabilization, live warning texts, adaptive
+ * throttle and the lifecycle rules. Pure (type-only imports besides the Color Engine messages) so it
+ * is unit-tested in Node (tests/liveScan.test.ts). Frame sampling lives in services/liveFrame.ts.
+ */
+import type { ColorResult } from '../types/index.ts';
+import { WARNING_MESSAGES } from './colorEngine.ts';
+
+export type LiveState = 'live' | 'uncertain' | 'poor' | 'unavailable';
+
+export interface LiveLabel {
+  state: LiveState;
+  /** Set for 'live' and 'uncertain'. Never set for 'poor' (a misleading name is worse than none). */
+  result: ColorResult | null;
+  warning: string | null;
+}
+
+export const UNAVAILABLE: LiveLabel = { state: 'unavailable', result: null, warning: null };
+
+/** Consecutive identical readings needed to show the first label / to replace the shown one. */
+export const ACQUIRE_AFTER = 2;
+export const SWITCH_AFTER = 3;
+/** No reading for this long -> the label is cleared instead of kept. */
+export const STALE_MS = 1200;
+const RGB_WINDOW = 5;
+/** After Live <-> Focus switch the incoming screen waits this long so the outgoing camera session is released first. */
+export const CAMERA_HANDOVER_MS = 450;
+
+// Live wording: the engine's texts say "pindai ulang", which does not fit a camera that is already scanning.
+const LIVE_MESSAGES: Record<string, string> = {
+  too_dark: 'Pencahayaan kurang baik. Coba arahkan kamera ke tempat yang lebih terang.',
+  overexposed_heavy: 'Area bidik terlalu terang atau memantulkan cahaya. Geser kamera sedikit.',
+  mixed_colors_heavy: 'Area bidik berisi banyak warna. Arahkan kotak ke satu bagian warna saja.',
+};
+
+/** The most important warning of a measurement, in live wording. */
+export function liveWarning(result: ColorResult): string | null {
+  const first = result.quality.warnings[0];
+  return first ? (LIVE_MESSAGES[first.code] ?? WARNING_MESSAGES[first.code] ?? first.message) : null;
+}
+
+const median = (values: number[]) => {
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = sorted.length >> 1;
+  return sorted.length % 2 ? sorted[mid]! : Math.round((sorted[mid - 1]! + sorted[mid]!) / 2);
+};
+const hex = (rgb: number[]) => `#${rgb.map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase()}`;
+
+/**
+ * Hysteresis + short history, kept simple:
+ *  - a label appears after ACQUIRE_AFTER consecutive readings of the same palette color and is only
+ *    replaced after SWITCH_AFTER consecutive readings of another one (a single outlier never flips it);
+ *  - the swatch/HEX shown is the per-channel median of the last readings of the shown color;
+ *  - a 'poor' reading clears everything (no name through darkness or glare);
+ *  - `tick` clears a label whose readings stopped arriving.
+ */
+export function createStabilizer() {
+  let held: string | null = null;
+  let run: { id: string; count: number } | null = null;
+  let recent: ColorResult[] = [];
+  let lastAt = 0;
+
+  const clear = (): LiveLabel => {
+    held = null;
+    run = null;
+    recent = [];
+    lastAt = 0;
+    return UNAVAILABLE;
+  };
+
+  return {
+    clear,
+    push(reading: ColorResult, now: number): LiveLabel {
+      lastAt = now;
+      if (reading.quality.level === 'poor') {
+        const warning = liveWarning(reading);
+        clear();
+        lastAt = now;
+        return { state: 'poor', result: null, warning };
+      }
+      run = run && run.id === reading.color_id ? { id: run.id, count: run.count + 1 } : { id: reading.color_id, count: 1 };
+      if ((held === null && run.count >= ACQUIRE_AFTER) || (held !== null && run.id !== held && run.count >= SWITCH_AFTER)) {
+        held = run.id;
+        recent = [];
+      }
+      if (held === null) return UNAVAILABLE;
+      if (reading.color_id === held) recent = [...recent, reading].slice(-RGB_WINDOW);
+      const latest = recent[recent.length - 1]!;
+      const rgb = [0, 1, 2].map((c) => median(recent.map((r) => r.measured_rgb[c]!)));
+      return {
+        state: latest.quality.level === 'uncertain' ? 'uncertain' : 'live',
+        result: { ...latest, measured_rgb: rgb as [number, number, number], measured_hex: hex(rgb) },
+        warning: liveWarning(latest),
+      };
+    },
+    /** Returns UNAVAILABLE when the shown label has gone stale, otherwise null (nothing to change). */
+    tick(now: number): LiveLabel | null {
+      return lastAt !== 0 && now - lastAt > STALE_MS ? clear() : null;
+    },
+  };
+}
+
+/** Adaptive throttle: ~8 updates/s while processing is cheap, slower (never faster) when it is not. */
+export function nextIntervalMs(processingMs: number): number {
+  return Math.min(500, Math.max(125, Math.round(processingMs * 4)));
+}
+
+/** Camera runs only while the screen is focused, the app is in the foreground and permission is granted. */
+export function cameraShouldRun(s: { focused: boolean; appActive: boolean; permitted: boolean; hasDevice: boolean }): boolean {
+  return s.focused && s.appActive && s.permitted && s.hasDevice;
+}
+
+/** Frames are analyzed only while the camera runs and the user has not paused. */
+export function analysisShouldRun(cameraRuns: boolean, paused: boolean): boolean {
+  return cameraRuns && !paused;
+}

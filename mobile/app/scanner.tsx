@@ -19,8 +19,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '@/components/Button';
 import { Illustration } from '@/components/Illustration';
 import { Screen } from '@/components/Screen';
+import { ScanModeSwitch } from '@/components/ScanModeSwitch';
 import { TargetBox } from '@/components/TargetBox';
 import { colors, MIN_TOUCH, radius, spacing, type } from '@/constants/theme';
+import { CAMERA_HANDOVER_MS } from '@/services/liveScan';
 import { boxToRoi, centerBoxAt, type Box, type Size } from '@/services/roi';
 import { useProfile } from '@/components/ProfileProvider';
 import { measureSubject } from '@/services/scan';
@@ -39,11 +41,12 @@ export default function ScannerScreen() {
   const router = useRouter();
   const navigation = useNavigation();
   // ?target=a|b: measure for Color Compare and go back, instead of opening the result screen.
-  const { target } = useLocalSearchParams<{ target?: string }>();
+  // ?switched=1: arrived from Live Scan, whose camera session is still closing (see CAMERA_HANDOVER_MS).
+  const { target, switched } = useLocalSearchParams<{ target?: string; switched?: string }>();
   const { profile } = useProfile();
   const [permission, requestPermission] = useCameraPermissions();
   const cameraRef = useRef<CameraView>(null);
-  const [focused, setFocused] = useState(true);
+  const [focused, setFocused] = useState(!switched);
   const [cameraReady, setCameraReady] = useState(false);
   const [torch, setTorch] = useState(false);
   const [capturing, setCapturing] = useState(false);
@@ -55,13 +58,16 @@ export default function ScannerScreen() {
   // Only one camera preview may be active; unmount it when this screen loses focus.
   useFocusEffect(
     useCallback(() => {
-      setFocused(true);
+      // Never two camera sessions at once: after a mode switch wait for the other screen to release its camera.
+      const timer = switched ? setTimeout(() => setFocused(true), CAMERA_HANDOVER_MS) : undefined;
+      if (!switched) setFocused(true);
       return () => {
+        clearTimeout(timer);
         setFocused(false);
         setCameraReady(false);
         setTorch(false);
       };
-    }, []),
+    }, [switched]),
   );
 
   const onLayout = (event: LayoutChangeEvent) => {
@@ -195,6 +201,7 @@ export default function ScannerScreen() {
           <View style={styles.roundPlaceholder} />
         )}
       </View>
+      {!photo && !isCompareSlot(target) ? <ScanModeSwitch mode="focus" /> : null}
 
       <View style={styles.viewport} onLayout={onLayout}>
         {photo ? (

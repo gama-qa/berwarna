@@ -1,0 +1,17 @@
+// Gradle init script used by build-apk.ps1 (Windows only): `gradlew -I gradle-short-cxx.init.gradle -PberwarnaCxxRoot=C:\cx`.
+//
+// Why: CMake puts each library's build folder inside node_modules\<pkg>\android\.cxx\..., and objects of
+// sources outside the CMake folder (Nitro's generated C++) embed the absolute source path as well. For
+// react-native-vision-camera(-worklets) / nitro-image that exceeds Windows' 260-character limit, and ninja
+// fails with "mkdir(...): No such file or directory" (LongPathsEnabled is off by default).
+// This moves every library's CMake build directory to a short root. Sources and outputs are unchanged.
+allprojects { p ->
+    def root = p.findProperty('berwarnaCxxRoot')
+    if (!root) return
+    ['com.android.library', 'com.android.application'].each { id ->
+        p.pluginManager.withPlugin(id) {
+            // Short and unique per module: hash of the Gradle path, not its (long) name.
+            p.android.externalNativeBuild.cmake.buildStagingDirectory = new File(root.toString(), Integer.toHexString(p.path.hashCode()))
+        }
+    }
+}
