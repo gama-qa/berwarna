@@ -13,9 +13,10 @@ import { PERSONAL_VARIATION_NOTE, PROFILES } from '@/constants/profiles';
 import { colors, MIN_TOUCH, radius, spacing, type } from '@/constants/theme';
 import { roiToContainBox, type Size } from '@/services/roi';
 import { explainColor, measureColor, ScanError } from '@/services/scan';
-import { partnersFor, statementFor } from '@/services/colorDna';
+import { statementFor } from '@/services/colorDna';
 import { measurementFromResult } from '@/services/compareColors';
-import { getDna, paletteColor, useDna } from '@/services/dna';
+import { paletteColor, useDna } from '@/services/dna';
+import { getAiContext } from '@/services/personalContext';
 import { getCurrentPhoto, setSaveDraft, startCompare } from '@/services/session';
 import { findIndonesianVoice, speakIndonesian, stopSpeaking } from '@/services/speech';
 import { addHistoryItem } from '@/services/storage';
@@ -82,10 +83,9 @@ export default function ResultScreen() {
       setScanState({ kind: 'done', scan });
       setExplainState({ kind: 'loading' });
       try {
-        // Only colors the user reported as hard to tell apart from this one, and only if personal notes are on.
-        const dnaNow = await getDna().catch(() => null);
-        const partners = dnaNow?.preferences.includePersonalNotes ? partnersFor(dnaNow, scan.color.color_id).map((p) => p.name) : [];
-        const result = await explainColor(photo, scan.color, profile, partners);
+        // Fresh profile + only the colors the user reported as hard to tell apart from this one (if personal notes are on).
+        const ctx = await getAiContext(scan.color.color_id).catch(() => ({ profile, difficultWith: [] as string[] }));
+        const result = await explainColor(photo, scan.color, ctx.profile, ctx.difficultWith);
         if (!controller.signal.aborted) setExplainState({ kind: 'done', result });
       } catch {
         if (controller.signal.aborted) return;

@@ -10,13 +10,14 @@ import { Screen } from '@/components/Screen';
 import { SCREENING_DISCLAIMER } from '@/constants/profiles';
 import demo from '@/constants/screeningDemo.json';
 import { colors, radius, spacing, type } from '@/constants/theme';
+import { evaluateScreening } from '@/services/personalMemory';
 
 type Stage = 'intro' | 'demo' | 'summary';
 type Answer = 'different' | 'similar';
 
 export default function ScreeningScreen() {
   const router = useRouter();
-  const { updateProfile } = useProfile();
+  const { updateProfile, hasProfile } = useProfile();
   const [stage, setStage] = useState<Stage>('intro');
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>([]);
@@ -26,8 +27,16 @@ export default function ScreeningScreen() {
   const pair = pairs[index];
 
   const skip = async () => {
-    await updateProfile('unknown').catch(() => undefined);
+    // Never overwrite a profile the user already chose.
+    if (!hasProfile) await updateProfile('unknown').catch(() => undefined);
     router.replace({ pathname: '/profile', params: { stage: 'result' } });
+  };
+
+  const restart = () => {
+    setAnswers([]);
+    setIndex(0);
+    setRevealed(false);
+    setStage('demo');
   };
 
   const answer = (value: Answer) => {
@@ -109,35 +118,64 @@ export default function ScreeningScreen() {
             Pasangan seperti ini sering terlihat mirip bagi sebagian orang dengan defisiensi penglihatan warna.
           </Text>
         ) : null}
-        <Text style={type.caption}>{demo.label}. Jawabanmu tidak digunakan untuk menentukan profil.</Text>
+        <Text style={type.caption}>{demo.label}. Jawabanmu hanya dipakai untuk ringkasan simulasi ini, bukan untuk menentukan jenis profil.</Text>
       </Screen>
     );
   }
 
+  // The demo material cannot tell protan, deutan and tritan apart (see services/personalMemory.ts),
+  // so the only outcomes are "no indication in this simulation" and "inconclusive".
+  const outcome = evaluateScreening(answers, pairs.length);
   const similarCount = answers.filter((a) => a === 'similar').length;
+  const chooseProfile = () => router.replace({ pathname: '/profile', params: { stage: 'select' } });
+  const useResult = async () => {
+    await updateProfile('normal', { source: 'screening', outcome }).catch(() => undefined);
+    router.replace({ pathname: '/profile', params: { stage: 'result' } });
+  };
+
   return (
     <Screen
       footer={
-        <>
-          <Button
-            label="Pilih profil"
-            onPress={() => router.replace({ pathname: '/profile', params: { stage: 'select' } })}
-          />
-          <Button label="Lanjut tanpa profil" variant="secondary" onPress={skip} />
-        </>
+        outcome === 'no_indication' ? (
+          <>
+            <Button label="Gunakan hasil ini" onPress={useResult} />
+            <Button label="Ubah profil" variant="secondary" onPress={chooseProfile} />
+            <Button label="Ulangi tes" variant="ghost" icon="refresh" onPress={restart} />
+          </>
+        ) : (
+          <>
+            <Button label="Pilih profil" onPress={chooseProfile} />
+            <Button label="Lanjut tanpa profil" variant="secondary" onPress={skip} />
+            <Button label="Ulangi tes" variant="ghost" icon="refresh" onPress={restart} />
+          </>
+        )
       }
     >
       <Text style={type.label}>Simulasi selesai</Text>
       <Text style={type.title} accessibilityRole="header">
-        Kamu menandai {similarCount} dari {pairs.length} pasangan sebagai tampak mirip.
+        {outcome === 'no_indication'
+          ? 'Tidak ada indikasi pada simulasi ini'
+          : 'Simulasi belum bisa menentukan profilmu'}
       </Text>
-      <Text style={type.bodySecondary}>
-        Simulasi ini hanya contoh dan tidak menentukan profil penglihatan warnamu. Jika kamu sering kesulitan
-        membedakan warna, pertimbangkan pemeriksaan oleh tenaga kesehatan profesional.
-      </Text>
-      <Text style={type.bodySecondary}>
-        Jika kamu sudah mengetahui profilmu, pilih secara manual. Jika belum, kamu tetap bisa memakai Berwarna.
-      </Text>
+      {outcome === 'no_indication' ? (
+        <Text style={type.bodySecondary}>
+          Kamu menandai semua {pairs.length} pasangan sebagai tampak berbeda. Simulasi singkat ini tidak bisa menyingkirkan
+          kemungkinan adanya kesulitan membedakan warna. Berwarna memakai profilmu untuk menyesuaikan penjelasan warna;
+          kamu bisa menggantinya kapan saja.
+        </Text>
+      ) : (
+        <>
+          <Text style={type.bodySecondary}>
+            Kamu menandai {similarCount} dari {pairs.length} pasangan sebagai tampak mirip. Warna layar ponsel belum
+            dikalibrasi dan simulasi ini hanya contoh, jadi Berwarna tidak bisa menentukan jenis profil (protan, deutan,
+            atau tritan) dari jawabanmu.
+          </Text>
+          <Text style={type.bodySecondary}>
+            Jika kamu sudah mengetahui profilmu, pilih secara manual. Jika belum, kamu tetap bisa memakai Berwarna tanpa
+            profil. Jika sering kesulitan membedakan warna, pertimbangkan pemeriksaan oleh tenaga kesehatan profesional.
+          </Text>
+        </>
+      )}
       <Disclaimer text={SCREENING_DISCLAIMER} />
     </Screen>
   );

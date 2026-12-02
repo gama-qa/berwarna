@@ -126,7 +126,7 @@ export const difficultCount = (data: DnaData) => data.pairs.filter((p) => p.stat
  * The colors the user said are hard to tell apart from `colorId`. Exact palette ids only: nothing is
  * generalized to color families, and only a few are returned so prompts stay short.
  */
-export function partnersFor(data: DnaData, colorId: string, limit = 2): DifficultyColor[] {
+export function partnersFor(data: Pick<DnaData, 'pairs'>, colorId: string, limit = 2): DifficultyColor[] {
   return data.pairs
     .filter((p) => p.status === 'difficult' && (p.colorA.colorId === colorId || p.colorB.colorId === colorId))
     .sort((x, y) => y.updatedAt - x.updatedAt)

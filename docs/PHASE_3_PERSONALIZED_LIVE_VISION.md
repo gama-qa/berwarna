@@ -1,0 +1,177 @@
+# Phase 3 (revised): Personalized Live Vision — technical feasibility report
+
+Date: 2026-12-02 · Status: **analysis only, no app code changed, nothing built or run on a device.**
+Supersedes the scope of `PHASE_3_PRODUCT_DIFFERENTIATION.md` (My Color DNA from that doc is done and stays).
+Postponed: Color Decision Assistant, Smart Color Match, Contextual AI Follow-up.
+
+Facts below were read from this repo and from the npm packages (`react-native-vision-camera@5.2.5`,
+`react-native-fast-tflite@3.0.1`, downloaded and read, not executed). Items marked **[spike]** are
+unverified until a build runs on a phone.
+
+## 1. Stack today
+
+Expo SDK 58.1, RN 0.88.1 (New Architecture), React 19.3, Hermes, minSdk 24 / targetSdk 36, NDK 27.1,
+arm64-v8a only, llama.rn 0.12.9 (CPU only, 4 threads, Qwen3-VL 2B Q4_K_M, 384 px image, one inference
+at a time through `exclusive()`), `expo-camera` 58 (CameraX **1.6.0**) for capture. Release APK ≈ 118 MB.
+**No phone test has ever been run** (PROGRESS known gap #1): all speed numbers are emulator numbers
+(Qwen ≈ 21 s per scan on an M4-hosted arm64 emulator; a mid-range phone will be slower).
+
+## 2. What can be reused
+
+| Need | Existing piece | Verdict |
+|---|---|---|
+| Measured color | `colorEngine.analyzeImage(RgbImage, palette, roi)` (ROI ≤ 160 px side, CIEDE2000, quality levels) | **Reuse unchanged.** Feed it a small RGB patch per region; never re-implement in a worklet (parity-tested file). |
+| ROI math | `services/roi.ts` (`boxToRoi`, cover/contain) | Reuse; add a "preview → frame" mapping for live (rotation/aspect). |
+| Saved objects, matching | `library.ts`, `libraryData.ts`, `compareColors.ts` (ΔE2000 verdicts) | Reuse for memory: "this looks like your *Kemeja biru*". |
+| Difficult pairs | `dna.ts`, `colorDna.ts` (user-confirmed, exact palette id, ≤ 2 sent to Qwen) | Reuse as the highlight source; rules stay (never infer). |
+| Qwen | `localAi.explainWithModel`, `SYSTEM_PROMPT` KV cache, grammar schema, `completeWithTimeout` + `stopCompletion`, `mentionsMeasuredColor` guard, template fallback | Reuse; add one multi-region prompt/schema variant. |
+| Capture scanner | `app/scanner.tsx` + `expo-camera` | **Keep untouched** as fallback and as the authoritative "confirm" path. |
+| Profile | `storage.ts` (`berwarna.profile.v1` = one string), `profiles.ts`, `screening.tsx` | Modify (see §3). |
+| Camera frame access | none | **New** (Vision Camera). |
+| Object detection | none | **New** (TFLite), conditional. |
+| Native module | `decodeImageRgb`, device/memory info | Reuse; optional Kotlin helper only if JS YUV→RGB is too slow [spike]. |
+
+## 3. Screening methodology: limits (why no type classification)
+
+Current `screening.tsx` is a labelled demo: 5 fixed hex pairs, "mirip/berbeda" answers, answers
+**discarded** ("tidak digunakan untuk menentukan profil"), result is a count only. Profile is set manually.
+That is correct for a demo, and cannot be turned into a classifier because:
+
+1. **Uncalibrated display.** Phone panels vary in gamut (sRGB/P3), brightness, night-light/dark/eye-comfort
+   modes. The stimulus chromaticity and luminance are unknown. Validated computer tests (e.g. Cambridge
+   Colour Test, CAD) require calibrated displays; the gold standard for protan vs deutan is the anomaloscope.
+2. **Pairs are not designed along confusion axes.** Red/olive, green/brown and pink/grey are confused by
+   *both* protans and deutans; blue/purple depends on L-cone input too. None isolates protan from deutan,
+   and tritan has one pair (turquoise/teal) with no control.
+3. **No controls.** No catch trials (clearly different pairs), no randomisation or luminance noise, no
+   repeat trials; the answer reveals the colour names after each trial (learning effect). With 5 yes/no
+   answers there is no way to separate colour-deficiency from response bias or screen settings.
+4. **No severity or anomalous-vs-dichromat model**, and tritan prevalence is tiny, so false positives would
+   dominate.
+5. Established plate tests (Ishihara, HRR) are copyrighted and their scoring assumes printed, illuminant-
+   controlled plates, not a phone.
+
+**Recommendation — "Pemetaan kesulitan warna", not diagnosis.** Keep the manual profile (user-declared, e.g.
+from a clinician) as the only "type". Add an optional guided *difficulty mapping*: sweep ΔE2000 steps along
+three descriptive axes (merah↔hijau, biru↔kuning, terang↔gelap) with catch trials and randomised order, ask
+"mirip / berbeda", store per-axis **coarse zones** (`mudah | kadang sulit | sulit`) plus the display caveat
+(brightness/night-light on or off). Output is used only to personalise highlighting and the Qwen hint. It never
+produces "protan/deutan/tritan", severity or percentages. Store separately (`berwarna.visionmap.v1`); do **not**
+write inferred pairs into My Color DNA (DNA = user-confirmed only) — offer "tambahkan ke My Color DNA?" per pair.
+Usefulness (not accuracy) is checked with volunteers, ideally some with a clinical diagnosis.
+Disclaimer text in `profiles.ts` stays verbatim.
+
+## 4. Live camera: compatibility
+
+**Vision Camera v5.2.5** (Nitro, CameraX) + `react-native-vision-camera-worklets` 5.2.5 (needed for
+`useFrameOutput` / `onFrame`) + `react-native-nitro-modules` ≥ 0.37.2 + `react-native-nitro-image` 0.15.2 +
+`react-native-worklets`. Peer ranges say `react-native: *`.
+- `react-native-worklets` **0.14.0 is already in `node_modules`** (transitive peer of reanimated/router); its range is
+  RN 0.87–0.89, so it matches RN 0.88. Make it an explicit dependency via `npx expo install react-native-worklets`.
+  `babel-preset-expo` adds the worklets plugin automatically when installed [spike].
+- Frames: YUV planar frames are readable on the CPU through `Frame.getPlanes()` (Android `ImageProxy`); `'yuv'`
+  output is cheapest, `'rgb'` costs ~2.6× memory and a conversion. No Expo config plugin: add `CAMERA` manually
+  (expo-camera's plugin already adds it); no microphone needed.
+- **Risk — CameraX version clash:** expo-camera uses CameraX 1.6.0, Vision Camera pins **1.7.0-rc02** (a release
+  candidate). Gradle will resolve both to 1.7.0-rc02, so the *fallback* scanner would silently run on an RC.
+  The spike must re-test the capture scanner after installing; if it regresses, force 1.6.0 (if VC allows) or move
+  capture to Vision Camera's photo output later.
+- Only one camera session may be live: live route and capture route are separate screens, each unmounting on blur
+  (existing `useFocusEffect` pattern).
+- Live colour ≠ still colour: YUV→RGB (BT.601/709, range) and per-frame auto exposure/white balance differ from
+  the JPEG path. Live values are labelled **"perkiraan"**; the authoritative colour comes from the existing capture
+  pipeline when the user confirms. Measure the live-vs-still ΔE on a colour card [spike].
+- **Frame path:** worklet (parallel runtime) samples ≤ 32×32 YUV per region → RGB patch → throttled hand-off to the
+  JS thread (5–10 Hz) → existing `analyzeImage`. No Color Engine code goes into the worklet.
+- Not feasible: continuous Qwen on frames (seconds per image). "Live" Qwen = on-demand/throttled snapshot (§6).
+- 16 KB page-size devices (Android 15+): llama.rn, Vision Camera and TFLite native libs must be 16 KB-aligned
+  [spike: check on an Android 15+ device/emulator image].
+
+## 5. Multi-colour and multi-object detection
+
+- **Multi-colour (no ML):** cluster a downsampled frame in Lab (k ≤ 5), match each cluster to the 62-colour palette
+  with the existing engine, report area share. Cheap, deterministic, fits the "Color Engine is the source of truth"
+  rule. Produces *colour regions*, not objects.
+- **Multi-object:** `react-native-fast-tflite` 3.0.1 (MIT, Nitro — same `nitro-modules` as Vision Camera, has an
+  `app.plugin.js`) running a small int8 detector (EfficientDet-Lite0 / SSD-MobileNet class, ~4–7 MB, Apache-2.0
+  models). **Limit:** COCO's 80 classes contain almost no clothing (the core use case) — shirt/trousers/shoes are
+  missing. Options: Open-Images-trained detector (clothing classes, larger), class-agnostic box proposals, or
+  use regions from the multi-colour step and let Qwen name the object on demand. ML Kit is excluded (proprietary
+  Play Services dependency, breaks "free and open-source only").
+- Go/no-go for the detector is decided by a benchmark on ~100 real photos of target objects and fps/thermal on the
+  two test phones, not by assumption.
+- **Decision needed:** CLAUDE.md says model files are never bundled in the APK (written for the 1.5 GB Qwen). A 5 MB
+  `.tflite` is best bundled (offline, simple); confirm this exception explicitly before adding it.
+
+## 6. Personalised highlighting and live Qwen
+
+- **Highlighting:** overlay RN views (no Skia) driven by region state at ≤ 10 Hz; highlight regions whose colour
+  belongs to a user-confirmed DNA pair or to a "sulit" vision-map zone. Never colour alone: text name + outline
+  style + icon. Throttle TalkBack (no per-frame announcements; "Baca sekarang" button + `expo-speech`), honour
+  `useReducedMotion`.
+- **Qwen live context:** one in-flight request, user-triggered or after a stable-scene cooldown, cancelled on
+  navigation/blur (`stopCompletion`), paused while detection runs (both are CPU-bound; 4 Qwen threads + TFLite +
+  camera will throttle a mid-range phone). Input = still crop (≤ 384 px) + measured colours of the regions +
+  ≤ 2 relevant DNA pairs; same validation (`mentionsMeasuredColor` for each region) and labelled template fallback.
+  Frames are never stored; resized copies deleted as today. Qwen may name/explain, never override a measurement.
+- Memory: Qwen (1.55 GB of model files plus runtime/KV cache; real RSS unmeasured) + camera session + TFLite on a 4 GB phone is the main crash risk;
+  use `memory pressure` events already exposed by the native module to drop live mode first, then the model.
+
+## 7. Recommended sequence (each step gated; capture scanner untouched throughout)
+
+| # | Step | Needs native? | Gate to continue |
+|---|---|---|---|
+| 0 | **Phone baseline** with the current APK: Qwen latency, RAM, capture-scanner sanity | no | Numbers recorded in TEST_REPORT |
+| 1 | **Vision-map profiling v2** (§3) + copy fixes in screening | no | `npm test` + typecheck + TalkBack pass |
+| 2 | **Personal Color Memory**: match live/captured colour to saved objects (ΔE), recent/frequent colours, user labels. Reuses library/DNA/history; new store only if user corrections need one | no | Tests; no image stored |
+| 3 | **Live spike** (branch, throw-away): install VC stack, `onFrame` → YUV patch → `analyzeImage`; measure fps, live-vs-still ΔE, CameraX clash, 16 KB, APK size | yes | Go/no-go on Vision Camera |
+| 4 | **Live scanner v1**: new `live` route, centre-region continuous colour, stable-frame lock, "Ambil foto" hands over to the existing capture result; auto-fallback to capture scanner on init failure / low RAM | yes | Phone test matrix §8 |
+| 5 | **Multi-colour regions** (deterministic) | no extra | Colour-card ΔE within capture-path tolerance |
+| 6 | **Multi-object detector** (fast-tflite) behind go/no-go benchmark | yes | §5 benchmark |
+| 7 | **Personalised highlighting** | no | A11y review |
+| 8 | **Qwen live context** (on-demand) | no | Latency + memory on phones |
+
+Steps 1–2 are JS-only and can ship before any native risk is taken. Step 3 is the risk gate for 4–8.
+
+## 8. Physical-device testing (nothing here has been done yet)
+
+- **Devices:** ≥ 2 arm64 phones: low/mid (4 GB RAM, Snapdragon 6-class/Helio) and mid/high (8 GB); one on Android 15+ (16 KB pages). Emulator camera returns black frames and cannot judge colour/object recognition.
+- **Measure:** live fps and dropped frames; JS-thread stalls; `adb shell dumpsys meminfo` with Qwen loaded + live camera + detector; temperature/throttling after 5 and 10 min; battery drain per 10 min; Qwen latency with camera active vs idle; cold start of live route.
+- **Colour accuracy:** printed colour card/swatches under daylight, warm LED, dim light; live ΔE vs capture path vs reference.
+- **Detector:** hit rate on ≈ 100 photos of everyday objects incl. clothes; false boxes in clutter.
+- **Profiling:** same phone at 3 brightness levels and with night-light on/off — zones must not flip arbitrarily; volunteer feedback on clarity (with and without known CVD).
+- **Fallback:** deny camera permission, kill app during live, low-memory kill, model not installed, background/foreground, rotation lock; verify capture scanner still behaves exactly as v0.4.0 after the VC install.
+- **Accessibility:** TalkBack on live screen, font scale 1.3×, reduced motion.
+
+## 9. Dependencies to add (only when their step starts; pin exact versions)
+
+Step 3–4: `react-native-vision-camera@5.2.5`, `react-native-vision-camera-worklets@5.2.5`,
+`react-native-nitro-modules@0.37.2`, `react-native-nitro-image@0.15.2`, `react-native-worklets` (explicit, 0.14.x).
+Step 6 only: `react-native-fast-tflite@3.0.1` + one `.tflite` model with licence noted.
+Not needed: Skia, ML Kit, any cloud service, extra storage library.
+
+## 10. Rules for future changes (Phase 3 revised)
+
+- Never output a CVD type, severity or percentage from any test or behaviour; `profiles.ts` disclaimer verbatim.
+- Live values are "perkiraan"; the capture pipeline is the authoritative measurement.
+- Do not store frames; thumbnails only on explicit "Simpan ke koleksi".
+- Capture scanner stays reachable from every live failure.
+- DNA = user-confirmed pairs only; derived suggestions need explicit confirmation.
+- Qwen never runs per frame; one request at a time; always cancellable.
+
+## 11. Phase 3A + 3B implementation (2026-12-02)
+
+**Screening limits (unchanged by this work).** The only material is the 5-pair demo in `constants/screeningDemo.json`
+(§3). It is not Ishihara/HRR, uses an uncalibrated phone display, and has no catch trials, so it cannot separate protan
+from deutan (Ishihara-style red-green material has that limit by itself) and has no tritan control. No clinical threshold
+is invented. `evaluateScreening` therefore returns only `no_indication` (all pairs answered "berbeda") or `inconclusive`;
+the UI says so, never shows a type, severity or percentage, and the disclaimer stays verbatim. A real classifier needs
+validated, calibrated test material; replace `evaluateScreening` then (bump `SCREENING_VERSION`).
+
+**Data.** `berwarna.profile.v1` is unchanged (plain profile string). New `berwarna.profilemeta.v1` = `{profile, source: screening|manual, outcome?, screeningVersion?, updatedAt}`, written together with the profile (`multiSet`); meta whose `profile` differs from the stored one is ignored. Profiles saved before this change have no meta and read as manual/self-reported/confirmed (derived on read, nothing rewritten). Screening answers are not stored. "Gunakan hasil ini" after `no_indication` stores profile `normal` with source `screening` (indicative); any later manual pick overwrites the source with `manual`. Skipping never overwrites an existing profile.
+
+**Personal Color Memory** = `buildMemory(record, dna)` in `services/personalMemory.ts`; not stored. `personalizationEnabled` is the existing My Color DNA "catatan pribadi" switch (it gates pairs; the profile itself is controlled by choosing "Belum tahu"). Accessors in `services/personalContext.ts`: `getPersonalMemory()` (profile, difficult pairs, flag, updatedAt) and `getAiContext(colorId)` (profile + at most 2 partners of the exact palette id). Neither calls Qwen. The future live scanner uses the same functions.
+
+**Qwen.** `result.tsx` calls `getAiContext` per request (fresh profile + current DNA). Only the profile and the reported partners of the measured color are sent. `SYSTEM_PROMPT` gained rules: no claim of knowing how the user sees colors, general-profile hedging vs the user's own reports, no invented memories, no forced warning when nothing personal is known. Grammar schema is unchanged (a reported partner must still be named in the note).
+
+**Not done / manual verification left:** real Qwen run on a device or emulator (checking it does not invent feedback or alter the color), TalkBack on the new result buttons, restart persistence on a device (Node tests cover the serialize/parse round trip, not AsyncStorage), font scale 1.3×. DNA edit/remove UI is the existing one (`app/dna.tsx`), unchanged.

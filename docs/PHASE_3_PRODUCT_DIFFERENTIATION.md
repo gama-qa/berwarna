@@ -1,5 +1,8 @@
 # BERWARNA V2 — PHASE 3: PRODUCT DIFFERENTIATION
 
+> **Scope superseded (2026-12-02).** Only My Color DNA from this document is implemented. The other three
+> capabilities are postponed. Current Phase 3 plan: `PHASE_3_PERSONALIZED_LIVE_VISION.md`.
+
 ## 01. ROLE
 
 Act as a Senior Product Engineer, AI Engineer, React Native Mobile Engineer, and Accessibility-focused Product Designer.

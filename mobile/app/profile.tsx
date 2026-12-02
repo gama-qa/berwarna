@@ -15,7 +15,7 @@ import type { ProfileType } from '@/types';
 export default function ProfileScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ stage?: string }>();
-  const { profile, updateProfile } = useProfile();
+  const { profile, record, updateProfile } = useProfile();
   const [stage, setStage] = useState<'select' | 'result'>(params.stage === 'result' ? 'result' : 'select');
   const [selected, setSelected] = useState<ProfileType>(profile);
   const [saving, setSaving] = useState(false);
@@ -57,8 +57,13 @@ export default function ProfileScreen() {
         <View style={styles.note}>
           <Text style={type.bodySecondary}>{PERSONAL_VARIATION_NOTE}</Text>
           <Text style={type.bodySecondary}>
-            Profil ini kamu pilih sendiri dan bukan hasil diagnosis. Kamu bisa mengubahnya kapan saja dari tab Profil.
+            {record.source === 'screening'
+              ? 'Profil ini berasal dari simulasi skrining dan hanya indikasi, bukan hasil diagnosis. Kamu sudah memilih untuk memakainya dan bisa mengubahnya kapan saja dari tab Profil.'
+              : 'Profil ini kamu pilih sendiri dan bukan hasil diagnosis. Kamu bisa mengubahnya kapan saja dari tab Profil.'}
           </Text>
+          {profile !== 'unknown' ? (
+            <Text style={type.bodySecondary}>Berwarna memakai profil ini untuk menyesuaikan penjelasan warna.</Text>
+          ) : null}
         </View>
       </Screen>
     );

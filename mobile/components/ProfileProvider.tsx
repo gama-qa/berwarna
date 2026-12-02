@@ -1,28 +1,34 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
-import { getProfile, setProfile } from '@/services/storage';
+import { makeMeta, resolveProfileRecord, type ProfileOrigin, type ProfileRecord } from '@/services/personalMemory';
+import { loadProfile, setProfile } from '@/services/storage';
 import type { ProfileType } from '@/types';
+
+const NO_PROFILE = resolveProfileRecord(null, null);
 
 interface ProfileContextValue {
   profile: ProfileType;
+  /** Where the profile came from (screening / manual / unknown) and whether it is indicative or self-reported. */
+  record: ProfileRecord;
   /** True when the user has explicitly picked (or skipped to) a profile. */
   hasProfile: boolean;
   ready: boolean;
-  updateProfile: (profile: ProfileType) => Promise<void>;
+  /** `origin` defaults to a manual pick; the screening passes its own so the provenance is kept. */
+  updateProfile: (profile: ProfileType, origin?: ProfileOrigin) => Promise<void>;
 }
 
 const ProfileContext = createContext<ProfileContextValue | null>(null);
 
 export function ProfileProvider({ children }: { children: ReactNode }) {
-  const [profile, setProfileState] = useState<ProfileType>('unknown');
+  const [record, setRecord] = useState<ProfileRecord>(NO_PROFILE);
   const [hasProfile, setHasProfile] = useState(false);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    getProfile()
-      .then((stored) => {
+    loadProfile()
+      .then(({ stored, record: loaded }) => {
         if (stored) {
-          setProfileState(stored);
+          setRecord(loaded);
           setHasProfile(true);
         }
       })
@@ -30,13 +36,17 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
       .finally(() => setReady(true));
   }, []);
 
-  const updateProfile = useCallback(async (next: ProfileType) => {
-    setProfileState(next);
+  const updateProfile = useCallback(async (next: ProfileType, origin: ProfileOrigin = { source: 'manual' }) => {
+    const meta = makeMeta(next, origin, Date.now());
+    setRecord(resolveProfileRecord(next, meta));
     setHasProfile(true);
-    await setProfile(next);
+    await setProfile(next, meta);
   }, []);
 
-  const value = useMemo(() => ({ profile, hasProfile, ready, updateProfile }), [profile, hasProfile, ready, updateProfile]);
+  const value = useMemo(
+    () => ({ profile: record.profile, record, hasProfile, ready, updateProfile }),
+    [record, hasProfile, ready, updateProfile],
+  );
   return <ProfileContext.Provider value={value}>{children}</ProfileContext.Provider>;
 }
 

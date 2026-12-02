@@ -65,6 +65,7 @@ and parity oracle for the Color Engine.
   Core: all styling comes from `mobile/constants/theme.ts`; state is never color alone; the scanner guide uses the same `box` as `boxToRoi`.
 - Compare, Koleksi, gallery inspector: `docs/PHASE_2_CORE_EXPANSION.md` → "Rules for future changes".
   Core: comparison is deterministic (no AI); saved measurements are immutable; library writes keep a recovery copy.
+- Phase 3 revised (live scanner, vision profiling, memory, highlighting): `docs/PHASE_3_PERSONALIZED_LIVE_VISION.md` §10. Core: never output a CVD type/severity; live colors are "perkiraan", capture pipeline is authoritative; capture scanner stays as fallback.
 - My Color DNA (`services/colorDna.ts` rules, `services/dna.ts` storage): only user-confirmed pairs; never infer severity or diagnose; context sent to Qwen is limited to pairs for the measured color's exact palette id.
 
 ## Commands (Windows, PowerShell)

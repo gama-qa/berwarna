@@ -28,9 +28,30 @@ Legend:
 
 | v2 Phase 1. UI/UX revamp | ✅ (emulator) / 🟡 | Branch `feature/phase-1-ui-ux-revamp`. Design system (Manrope/Inter bundled, yellow/ink/canvas tokens), new splash, 3-slide onboarding, home with scanner hero, floating tab bar (Beranda · Pindai · Riwayat · Profil), restyled scanner and result. Logic and data unchanged. See `docs/PHASE_1_UI_UX_REVAMP.md`. TalkBack and phone checks still open. |
 | v2 Phase 3a. My Color DNA | ✅ (emulator) / 🟡 | Only this Phase 3 feature so far. User-reported difficult color pairs (`berwarna.dna.v1`, palette colors, A/B normalized, no duplicates), manual add/edit/remove in Profil → My Color DNA, optional skippable feedback after a comparison, "Sering tertukar…" link on scan results, deterministic "Catatan pribadimu" statement, relevant pairs (exact color id, max 2) added to the Qwen prompt, switch to turn personal notes off, clear all (profile, history, library untouched). No scores or inferred severity. 8 new tests plus prompt/schema assertions (68 total). Phone and TalkBack checks open. |
+| v2 Phase 3A+3B. Profile outcomes + Personal Color Memory | 🟡 (Node tests only) | Screening now evaluates deterministically (`evaluateScreening`): all 5 pairs "berbeda" → *tidak ada indikasi pada simulasi ini*, otherwise *belum bisa menentukan*; never a type (demo material cannot support it, see doc §11). Result screen: Gunakan hasil ini / Ubah profil / Ulangi tes / Lanjut tanpa profil. Profile string key unchanged; provenance in new `berwarna.profilemeta.v1` (legacy profiles read as manual, no migration). `services/personalMemory.ts` (pure) + `personalContext.ts` (`getPersonalMemory`, `getAiContext`); scan result now gets profile + relevant DNA partners from it. System prompt got 4 personalization guardrails. 85 tests pass (17 new). Typecheck: only 4 pre-existing missing-package errors. Real Qwen inference, TalkBack and restart persistence on a device NOT run. |
+| v2 Phase 3 (revised): Personalized Live Vision | 🟡 analysis only | Scope changed: My Color DNA (3a) stays; Decision Assistant, Smart Color Match and Contextual AI Follow-up are postponed. Feasibility report: `docs/PHASE_3_PERSONALIZED_LIVE_VISION.md` (no app code changed, nothing built). Roadmap below. |
 | Workflow docs | ✅ | `CLAUDE.md` now has a short token-efficient workflow section; phase-specific rules moved into the phase docs ("Rules for future changes"). No app code changed. |
 | v0.3.0 branding + APK | ✅ (emulator) | App icon (`app-icon.png`, adaptive + themed) and logo (`logo-in-app.png`) replace the placeholders. `Berwarna.apk` 118 MB, arm64, release build, same signing key as before. Verified on the emulator in release mode, over the old data. Not yet on a phone. |
 | v2 Phase 2. Core expansion | ✅ (emulator) / 🟡 | Branch `feature/phase-2-core-expansion`. Color Compare (CIEDE2000, deterministic), Koleksi tab (collections, saved objects with thumbnails, Riwayat kept inside), gallery inspector (system photo picker, letterboxed ROI, EXIF), save/edit/move/delete. QA review fixed 11 defects; 60 tests. See `docs/PHASE_2_CORE_EXPANSION.md` §8. Not signed off until phone and TalkBack checks pass. |
+
+## Roadmap: Phase 3 revised (details, risks and test matrix in `docs/PHASE_3_PERSONALIZED_LIVE_VISION.md`)
+
+Capture scanner stays untouched as fallback and as the authoritative measurement. Steps are gated in order.
+
+| Step | Feature | Status | Gate |
+|---|---|---|---|
+| 3.0 | Phone baseline with the current APK (Qwen latency, RAM, capture scanner) | ⬜ | numbers in TEST_REPORT |
+| 3.1 | Screening evaluation + honest profile outcomes (`no_indication` / `inconclusive`; **no** protan/deutan/tritan classification possible with the demo material). "Pemetaan kesulitan warna" (per-axis zones) stays a later option | 🟡 code + Node tests done; phone/TalkBack open | tests, TalkBack |
+| 3.2 | Persistent Personal Color Memory: one shared read-only view over profile + provenance + My Color DNA; Qwen request reads it; local accessor for the live scanner. Matching to saved objects / recent colors not started | 🟡 code + Node tests done; real Qwen run open | tests, no image stored |
+| 3.3 | Live spike: Vision Camera v5 + worklets, YUV patch → Color Engine; CameraX 1.6.0 vs 1.7.0-rc02 clash, 16 KB pages, fps, live-vs-still ΔE | ⬜ | go/no-go on Vision Camera |
+| 3.4 | Real-time Color Scanner (new `live` route, labelled "perkiraan", auto-fallback to capture) | ⬜ | phone test matrix |
+| 3.5 | Multi-color regions (deterministic Lab clustering + Color Engine) | ⬜ | colour-card ΔE |
+| 3.6 | Multi-object detection (fast-tflite; COCO lacks clothing → benchmark first) | ⬜ | ≈100-photo benchmark, thermals |
+| 3.7 | Personalized Color Highlighting (DNA pairs + vision map; never color alone) | ⬜ | a11y review |
+| 3.8 | Qwen Live Context Intelligence (on-demand, one in flight, cancellable) | ⬜ | latency + memory on phones |
+
+Open decisions for the Product Owner: (a) allow a bundled ~5 MB `.tflite` despite "no model files in the APK"
+(written for the 1.5 GB Qwen); (b) accept the "Pemetaan kesulitan warna" reframing instead of a type test.
 
 ## Known gaps / next steps
 

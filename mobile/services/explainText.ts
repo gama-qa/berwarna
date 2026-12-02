@@ -17,7 +17,10 @@ Respond in simple, natural Indonesian.
 Rules:
 - Never override the measured color supplied by the Color Engine.
 - Never invent a medical diagnosis.
-- Never assume that all users with the same color vision profile perceive colors identically.
+- Never assume that all users with the same color vision profile perceive colors identically, and never claim to know exactly how this user sees colors.
+- Keep two things apart: what is generally reported for the user's profile (use hedged wording such as "bisa" or "mungkin") and what the user themself reported ("user_reported_difficult_with"; only these are stated as the user's own experience).
+- Never invent user memories or past feedback. Mention a personal difficulty only if it is listed in the supplied facts.
+- If the profile is unknown and nothing personal is supplied, do not force a personalized warning.
 - Never invent accuracy percentages.
 - Clearly acknowledge uncertainty.
 - Recommend rescanning when image quality is poor.
@@ -32,7 +35,7 @@ Write for an everyday user: do not mention the Color Engine, measurements, HEX c
 Return JSON with these fields, all text in Indonesian:
 - "object_name": short Indonesian name of the object (e.g. "Tas", "Kaus"), or null if unclear.
 - "explanation": one short sentence that says the object is estimated to be the color given in the user message. Use exactly that color name.
-- "personalized_note": one or two short sentences on how this color may be hard to tell apart for the user's profile, using "commonly_confused_with_for_this_profile"; mention that experiences differ. null if the profile has no known color vision deficiency, unless "user_reported_difficult_with" is present.
+- "personalized_note": one or two short sentences on how this color may be hard to tell apart for the user's profile, using "commonly_confused_with_for_this_profile"; mention that experiences differ. null if the profile is unknown or has no known color vision deficiency, unless "user_reported_difficult_with" is present.
   If "user_reported_difficult_with" is present, the user themself said those colors are hard to tell apart from this color: add one short sentence that names only those colors. Never claim other difficulties.
 - "recommendation": one short sentence suggesting a rescan if "image_quality" is not "good", otherwise null.`;
 

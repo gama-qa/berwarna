@@ -1,9 +1,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { parseProfileMeta, resolveProfileRecord, type ProfileMeta, type ProfileRecord } from '@/services/personalMemory';
 import type { HistoryItem, ProfileType } from '@/types';
 
 const KEYS = {
   profile: 'berwarna.profile.v1',
+  profileMeta: 'berwarna.profilemeta.v1',
   onboarded: 'berwarna.onboarded.v1',
   history: 'berwarna.history.v1',
   modelSetupSeen: 'berwarna.modelSetupSeen.v1',
@@ -19,8 +21,19 @@ export async function getProfile(): Promise<ProfileType | null> {
   return value && (VALID_PROFILES as string[]).includes(value) ? (value as ProfileType) : null;
 }
 
-export async function setProfile(profile: ProfileType): Promise<void> {
-  await AsyncStorage.setItem(KEYS.profile, profile);
+/** Profile string (unchanged format) + its provenance, written together. */
+export async function setProfile(profile: ProfileType, meta: ProfileMeta): Promise<void> {
+  await AsyncStorage.multiSet([
+    [KEYS.profileMeta, JSON.stringify(meta)],
+    [KEYS.profile, profile],
+  ]);
+}
+
+/** `stored` is null when the user has never picked or skipped; `record` is always usable. */
+export async function loadProfile(): Promise<{ stored: ProfileType | null; record: ProfileRecord }> {
+  const stored = await getProfile();
+  const meta = parseProfileMeta(await AsyncStorage.getItem(KEYS.profileMeta), stored);
+  return { stored, record: resolveProfileRecord(stored, meta) };
 }
 
 export async function isOnboarded(): Promise<boolean> {
