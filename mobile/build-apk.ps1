@@ -16,7 +16,10 @@ param(
     # Short folder used only for building. Safe to delete at any time.
     [string]$StageDir = "$env:USERPROFILE\bwb",
     # CPU architecture(s), comma separated: arm64-v8a for phones, x86_64 for the PC emulator.
-    [string]$Archs = 'arm64-v8a'
+    [string]$Archs = 'arm64-v8a',
+    # 0 = Gradle default. A small number (2-3) limits parallel C++ compilation when the PC runs out of memory
+    # ("Gradle build daemon disappeared unexpectedly" / hs_err log in android\).
+    [int]$MaxWorkers = 0
 )
 
 $ErrorActionPreference = 'Stop'
@@ -48,7 +51,12 @@ try {
     # Overrides the buildArchs value from app.json for this build only.
     # The init script moves CMake build folders to a short path (see gradle-short-cxx.init.gradle).
     $cxxRoot = Join-Path $env:SystemDrive 'cx'
-    .\gradlew.bat assembleRelease "-PreactNativeArchitectures=$Archs" -I (Join-Path $mobileDir 'gradle-short-cxx.init.gradle') "-PberwarnaCxxRoot=$cxxRoot"
+    if ($MaxWorkers -gt 0) {
+        .\gradlew.bat assembleRelease "-PreactNativeArchitectures=$Archs" -I (Join-Path $mobileDir 'gradle-short-cxx.init.gradle') "-PberwarnaCxxRoot=$cxxRoot" "-Dorg.gradle.workers.max=$MaxWorkers"
+    }
+    else {
+        .\gradlew.bat assembleRelease "-PreactNativeArchitectures=$Archs" -I (Join-Path $mobileDir 'gradle-short-cxx.init.gradle') "-PberwarnaCxxRoot=$cxxRoot"
+    }
     if ($LASTEXITCODE -ne 0) { throw 'Gradle build failed' }
     .\gradlew.bat --stop | Out-Null
 }

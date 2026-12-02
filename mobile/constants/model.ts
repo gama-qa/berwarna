@@ -64,4 +64,8 @@ export const RUNTIME = {
   maxAnswerTokens: 300,
   temperature: 0.2,
   inferenceTimeoutMs: 150_000,
+  // Live Scan AI insight (Phase 3F): shorter limits than a capture explanation, the user waits next to a live camera.
+  liveInsightTokens: 300,
+  followUpTokens: 150,
+  liveTimeoutMs: 100_000,
 } as const;

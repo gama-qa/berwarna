@@ -165,12 +165,16 @@ export async function releaseIfIdle(): Promise<boolean> {
   return true;
 }
 
-async function completeWithTimeout(ctx: LlamaContext, params: Parameters<LlamaContext['completion']>[0]) {
+async function completeWithTimeout(
+  ctx: LlamaContext,
+  params: Parameters<LlamaContext['completion']>[0],
+  timeoutMs: number = RUNTIME.inferenceTimeoutMs,
+) {
   let timedOut = false;
   const timer = setTimeout(() => {
     timedOut = true;
     void ctx.stopCompletion();
-  }, RUNTIME.inferenceTimeoutMs);
+  }, timeoutMs);
   try {
     const result = await ctx.completion(params);
     if (timedOut || result.interrupted) throw new LocalAiError('Analisis AI melebihi batas waktu.', 'timeout');
@@ -338,4 +342,79 @@ export async function explainWithModel(
     // The resized copy is only needed for this inference; never keep images.
     if (imageUri) BerwarnaNative.deleteFile(uriToPath(imageUri));
   }
+}
+
+export interface LiveCompletionOptions {
+  system: string;
+  text: string;
+  /** A photo of the scene (file URI); resized to the model's image size and deleted again. Omit for a text-only request. */
+  imageUri?: string | null;
+  schema: object;
+  maxTokens: number;
+  timeoutMs?: number;
+}
+
+export interface LiveCompletion {
+  content: string;
+  latencyMs: number;
+  promptTokens: number;
+  predictedTokens: number;
+}
+
+/**
+ * One grammar-constrained completion for Live Scan's AI insight and follow-ups (Phase 3F). Same context, queue,
+ * image preparation and timeout handling as the capture explanation; it never retries and never invents text: on any
+ * problem it throws a LocalAiError and the caller shows its deterministic fallback.
+ */
+export async function runLiveCompletion(paths: ModelPaths, options: LiveCompletionOptions): Promise<LiveCompletion> {
+  const started = Date.now();
+  let imageUri: string | null = null;
+  try {
+    await loadModel(paths);
+    if (options.imageUri) imageUri = await prepareImage(options.imageUri);
+    const prepared = imageUri;
+    const result = await exclusive(async () => {
+      const ctx = context;
+      if (!ctx) throw new LocalAiError('Model belum dimuat.', 'not_loaded');
+      return completeWithTimeout(
+        ctx,
+        {
+          messages: [
+            { role: 'system', content: options.system },
+            {
+              role: 'user',
+              content: prepared
+                ? [
+                    { type: 'image_url', image_url: { url: prepared } },
+                    { type: 'text', text: options.text },
+                  ]
+                : options.text,
+            },
+          ],
+          n_predict: options.maxTokens,
+          temperature: RUNTIME.temperature,
+          jinja: true,
+          response_format: { type: 'json_schema', json_schema: { strict: true, schema: options.schema } },
+        },
+        options.timeoutMs ?? RUNTIME.liveTimeoutMs,
+      );
+    });
+    logTimings('live', result.timings);
+    return {
+      content: result.content || result.text || '',
+      latencyMs: Date.now() - started,
+      promptTokens: result.timings?.prompt_n ?? result.tokens_evaluated,
+      predictedTokens: result.tokens_predicted,
+    };
+  } catch (error) {
+    if (error instanceof LocalAiError) throw error;
+    throw new LocalAiError(`AI di perangkat gagal memproses (${errorText(error)}).`, 'inference_failed');
+  } finally {
+    if (imageUri) BerwarnaNative.deleteFile(uriToPath(imageUri));
+  }
+}
+
+/** Stops the running generation (the request that was running is discarded by its caller as stale). */
+export function cancelInference(): void {
+  if (context && busy) void context.stopCompletion();
 }

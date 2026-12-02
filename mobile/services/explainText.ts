@@ -260,7 +260,7 @@ export function parseModelOutput(content: string): ModelOutput {
 }
 
 /** Like Python's JSONDecoder.raw_decode: parse the first complete object, ignore trailing text. */
-function parseFirstJsonObject(text: string): unknown {
+export function parseFirstJsonObject(text: string): unknown {
   let depth = 0;
   let inString = false;
   let escaped = false;

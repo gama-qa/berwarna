@@ -16,6 +16,7 @@ import { createSynchronizable, scheduleOnRN } from 'react-native-worklets';
 
 import { Button } from '@/components/Button';
 import { Illustration } from '@/components/Illustration';
+import { AiInsightSheet } from '@/components/AiInsightSheet';
 import { GuidanceNote, RegionOverlay, RegionPanel, visibleRegions } from '@/components/LiveRegions';
 import { useProfile } from '@/components/ProfileProvider';
 import { QualityBadge } from '@/components/QualityBadge';
@@ -40,7 +41,9 @@ import {
   UNAVAILABLE,
   type LiveLabel,
 } from '@/services/liveScan';
+import { sceneStillCurrent, type SceneRegion } from '@/services/liveAiCore';
 import { buildMemory } from '@/services/personalMemory';
+import { useLiveAi } from '@/services/useLiveAi';
 import { createGuidanceTracker, evaluateRegions, evaluateSingle, type PersonalColorGuidance } from '@/services/personalGuidance';
 import type { Box, Size } from '@/services/roi';
 import { palette } from '@/services/scan';
@@ -356,6 +359,30 @@ export default function LiveScanScreen() {
   // With regions on and at least one stable region, regions replace the reticle; otherwise the reticle is the fallback.
   const showRegions = regionsOn && shown.length > 0;
   const selected = shown.find((r) => r.trackingId === selectedId) ?? null;
+  // "Analisis dengan AI" (Phase 3F): one snapshot + one on-device Qwen request per tap, outside the camera loop.
+  const reticleRoi = useMemo(
+    () => (box && container ? { x: box.x / container.width, y: box.y / container.height, width: box.size / container.width, height: box.size / container.height } : null),
+    [box, container],
+  );
+  // The stabilized live measurements: only used when no snapshot can be taken (then the model gets no image).
+  const liveScene = useMemo<SceneRegion[]>(
+    () =>
+      regionsOn && shown.length
+        ? shown.flatMap((r) => (r.label.result ? [{ regionId: r.trackingId, result: r.label.result, bounds: r.bounds, anchor: r.centroid }] : []))
+        : result
+          ? [{ regionId: 'center', result, anchor: { x: 0.5, y: 0.5 } }]
+          : [],
+    [regionsOn, shown, result],
+  );
+  const ai = useLiveAi({ cameraRef, memory, mode: regionsOn ? 'multi' : 'single', reticle: reticleRoi, liveScene, active: cameraRuns });
+  // The camera moved away from the analyzed scene: the insight is "previous", never a live overlay.
+  const aiStale =
+    !!ai.state.context &&
+    !!ai.state.insight &&
+    !sceneStillCurrent(ai.state.context, {
+      centerColorId: result?.color_id ?? null,
+      regionColorIds: shown.flatMap((r) => (r.label.result ? [r.label.result.color_id] : [])),
+    });
   // One short personal note for the center color (single mode only), from the same engine and the same memory.
   const singleGuidance = useMemo(() => (showRegions ? null : evaluateSingle(memory, label, Date.now())), [memory, label, showRegions]);
   const spokenGuidance = (showRegions ? guidance.map((g) => g.message) : singleGuidance ? [singleGuidance.message] : []).join(' ');
@@ -597,8 +624,37 @@ export default function LiveScanScreen() {
             style={styles.flex}
           />
         </View>
+        {!problem ? (
+          <Button
+            label={
+              ai.state.phase === 'processing'
+                ? 'Menganalisis… (lihat)'
+                : ai.state.insight
+                  ? aiStale
+                    ? 'Hasil analisis sebelumnya'
+                    : 'Lihat analisis AI'
+                  : 'Analisis dengan AI'
+            }
+            icon="sparkles-outline"
+            variant="secondary"
+            disabled={!started}
+            onPress={() => (ai.state.phase === 'idle' ? void ai.analyze() : ai.open())}
+          />
+        ) : null}
         {problem ? <Button label="Pakai Focus Scan" icon="camera-outline" variant="secondary" onPress={toFocusScan} /> : null}
       </View>
+      <AiInsightSheet
+        state={ai.state}
+        stale={aiStale}
+        onClose={ai.close}
+        onRetry={() => void ai.analyze()}
+        onCancel={ai.cancel}
+        onAsk={(q) => void ai.ask(q)}
+        onOpenSetup={() => {
+          ai.close();
+          router.push('/model-setup');
+        }}
+      />
     </SafeAreaView>
   );
 }
