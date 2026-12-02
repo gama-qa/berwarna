@@ -16,13 +16,16 @@ import { createSynchronizable, scheduleOnRN } from 'react-native-worklets';
 
 import { Button } from '@/components/Button';
 import { Illustration } from '@/components/Illustration';
-import { RegionOverlay, RegionPanel, visibleRegions } from '@/components/LiveRegions';
+import { GuidanceNote, RegionOverlay, RegionPanel, visibleRegions } from '@/components/LiveRegions';
+import { useProfile } from '@/components/ProfileProvider';
 import { QualityBadge } from '@/components/QualityBadge';
 import { ScanModeSwitch } from '@/components/ScanModeSwitch';
 import { Screen } from '@/components/Screen';
 import { TargetBox } from '@/components/TargetBox';
 import { colors, MIN_TOUCH, radius, spacing, type } from '@/constants/theme';
+import { EMPTY_DNA } from '@/services/colorDna';
 import { analyzeImage } from '@/services/colorEngine';
+import { setPersonalNotes, useDna } from '@/services/dna';
 import { frameRectFromPoints, isLimitedRange, LIVE_PATCH, sampleYuvGrid, sampleYuvPatch, type YuvFrame } from '@/services/liveFrame';
 import { createRegionTracker, GRID_COLS, gridRows, measureRegion, segmentGrid, type LiveRegion } from '@/services/liveRegions';
 import {
@@ -37,6 +40,8 @@ import {
   UNAVAILABLE,
   type LiveLabel,
 } from '@/services/liveScan';
+import { buildMemory } from '@/services/personalMemory';
+import { createGuidanceTracker, evaluateRegions, evaluateSingle, type PersonalColorGuidance } from '@/services/personalGuidance';
 import type { Box, Size } from '@/services/roi';
 import { palette } from '@/services/scan';
 import { speakIndonesian, stopSpeaking } from '@/services/speech';
@@ -77,6 +82,14 @@ export default function LiveScanScreen() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [viewMap, setViewMap] = useState<Point[] | null>(null);
   const tracker = useMemo(() => createRegionTracker(), []);
+  // Personal Color Memory for live guidance: rebuilt only when the profile or My Color DNA change, never per frame and
+  // never from storage. The "Panduan warna personal" switch is the existing personalization flag (My Color DNA "catatan pribadi").
+  const { record } = useProfile();
+  const dna = useDna();
+  const memory = useMemo(() => buildMemory(record, dna ?? EMPTY_DNA), [record, dna]);
+  const personalOn = memory.preferences.personalizationEnabled;
+  const guidanceTracker = useMemo(() => createGuidanceTracker(), []);
+  const [guidance, setGuidance] = useState<PersonalColorGuidance[]>([]);
   const perf = useMemo(() => createPerfMeter((line) => console.log(`[LiveScan] perf ${line}`)), []);
 
   // Worklet-visible state: written from JS, read by the frame worklet without touching the JS thread.
@@ -114,12 +127,14 @@ export default function LiveScanScreen() {
         setRegionsOn(false);
         tracker.clear();
         setRegions([]);
+        guidanceTracker.clear();
+        setGuidance([]);
         setSelectedId(null);
         stabilizer.clear();
         setLabel(UNAVAILABLE);
         stopSpeaking();
       };
-    }, [stabilizer, tracker]),
+    }, [stabilizer, tracker, guidanceTracker]),
   );
 
   useEffect(() => {
@@ -151,9 +166,11 @@ export default function LiveScanScreen() {
       setLabel(UNAVAILABLE);
       tracker.clear();
       setRegions([]);
+      guidanceTracker.clear();
+      setGuidance([]);
       setSelectedId(null);
     }
-  }, [cameraRuns, stabilizer, tracker]);
+  }, [cameraRuns, stabilizer, tracker, guidanceTracker]);
 
   // Readings stop arriving (camera interrupted, reticle left the frame): clear labels instead of keeping them.
   useEffect(() => {
@@ -164,6 +181,8 @@ export default function LiveScanScreen() {
       if (cleared) setLabel(cleared);
       const expired = tracker.tick(now);
       if (expired) setRegions(expired);
+      const faded = guidanceTracker.tick(now);
+      if (faded) setGuidance(faded);
       if (LIVE_PERF_LOG) {
         const seen = frames.getDirty();
         perf.record('frames', 0, now, seen - framesSeen.current);
@@ -171,12 +190,27 @@ export default function LiveScanScreen() {
       }
     }, 400);
     return () => clearInterval(id);
-  }, [analyzing, stabilizer, tracker, perf, frames]);
+  }, [analyzing, stabilizer, tracker, guidanceTracker, perf, frames]);
 
   // A selected region that is gone (left the view, expired) is deselected, never kept as a ghost.
   useEffect(() => {
     if (selectedId && !visibleRegions(regions).some((r) => r.trackingId === selectedId)) setSelectedId(null);
   }, [regions, selectedId]);
+
+  // Personal guidance is evaluated when the (already stabilized) regions or the personal data change, at most ~3 times a
+  // second, and never in the camera loop. Switching it off or leaving region mode clears it at once.
+  useEffect(() => {
+    if (!regionsOn || !personalOn) {
+      guidanceTracker.clear();
+      setGuidance((prev) => (prev.length ? [] : prev));
+      return;
+    }
+    const t0 = performance.now();
+    const now = Date.now();
+    const next = guidanceTracker.update(evaluateRegions(memory, regions, now), now);
+    setGuidance((prev) => (prev.map((g) => g.id + g.message).join('|') === next.map((g) => g.id + g.message).join('|') ? prev : next));
+    if (LIVE_PERF_LOG) perf.record('guidance', performance.now() - t0, now);
+  }, [regionsOn, personalOn, regions, memory, guidanceTracker, perf]);
 
   const onPatch = useCallback(
     (data: number[], size: number, workletMs: number) => {
@@ -310,6 +344,8 @@ export default function LiveScanScreen() {
       setLabel(UNAVAILABLE);
       tracker.clear();
       setRegions([]);
+      guidanceTracker.clear();
+      setGuidance([]);
     }
     stopSpeaking();
     setPaused(!paused);
@@ -320,13 +356,18 @@ export default function LiveScanScreen() {
   // With regions on and at least one stable region, regions replace the reticle; otherwise the reticle is the fallback.
   const showRegions = regionsOn && shown.length > 0;
   const selected = shown.find((r) => r.trackingId === selectedId) ?? null;
-  const speakText = showRegions
+  // One short personal note for the center color (single mode only), from the same engine and the same memory.
+  const singleGuidance = useMemo(() => (showRegions ? null : evaluateSingle(memory, label, Date.now())), [memory, label, showRegions]);
+  const spokenGuidance = (showRegions ? guidance.map((g) => g.message) : singleGuidance ? [singleGuidance.message] : []).join(' ');
+  const baseSpeech = showRegions
     ? selected?.label.result
       ? `${selected.label.result.color_name}. Ini perkiraan dari kamera.`
       : `Wilayah warna: ${shown.map((r) => r.label.result?.color_name).filter(Boolean).join(', ')}. Ini perkiraan dari kamera.`
     : result
       ? `${result.color_name}. Ini perkiraan dari kamera.${label.state === 'uncertain' ? ' Hasil kurang pasti.' : ''}`
       : null;
+  // Spoken only when the user taps "Bacakan"; the personal guidance is read after the colors, never on its own.
+  const speakText = baseSpeech ? `${baseSpeech} ${spokenGuidance}`.trim() : null;
   const speak = () => {
     if (speaking) {
       stopSpeaking();
@@ -400,19 +441,34 @@ export default function LiveScanScreen() {
         )}
       </View>
       <ScanModeSwitch mode="live" />
-      <Pressable
-        accessibilityRole="switch"
-        accessibilityLabel="Wilayah warna"
-        accessibilityHint="Menampilkan beberapa wilayah warna sekaligus di kamera"
-        accessibilityState={{ checked: regionsOn }}
-        onPress={() => setRegionsOn((value) => !value)}
-        style={[styles.regionToggle, regionsOn && styles.regionToggleOn]}
-      >
-        <Ionicons name={regionsOn ? 'grid' : 'grid-outline'} size={18} color={regionsOn ? colors.ink : '#FFFFFF'} />
-        <Text style={[type.caption, type.strong, { color: regionsOn ? colors.ink : '#FFFFFF' }]}>
-          Wilayah warna: {regionsOn ? 'Hidup' : 'Mati'}
-        </Text>
-      </Pressable>
+      <View style={styles.toggleRow}>
+        <Pressable
+          accessibilityRole="switch"
+          accessibilityLabel="Wilayah warna"
+          accessibilityHint="Menampilkan beberapa wilayah warna sekaligus di kamera"
+          accessibilityState={{ checked: regionsOn }}
+          onPress={() => setRegionsOn((value) => !value)}
+          style={[styles.regionToggle, regionsOn && styles.regionToggleOn]}
+        >
+          <Ionicons name={regionsOn ? 'grid' : 'grid-outline'} size={18} color={regionsOn ? colors.ink : '#FFFFFF'} />
+          <Text style={[type.caption, type.strong, { color: regionsOn ? colors.ink : '#FFFFFF' }]}>
+            Wilayah warna: {regionsOn ? 'Hidup' : 'Mati'}
+          </Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="switch"
+          accessibilityLabel="Panduan warna personal"
+          accessibilityHint="Menyorot warna yang kamu tandai sulit dibedakan. Sama dengan pengaturan catatan pribadi di My Color DNA."
+          accessibilityState={{ checked: personalOn }}
+          onPress={() => void setPersonalNotes(!personalOn).catch(() => undefined)}
+          style={[styles.regionToggle, personalOn && styles.regionToggleOn]}
+        >
+          <Ionicons name={personalOn ? 'person-circle' : 'person-circle-outline'} size={18} color={personalOn ? colors.ink : '#FFFFFF'} />
+          <Text style={[type.caption, type.strong, { color: personalOn ? colors.ink : '#FFFFFF' }]}>
+            Panduan personal: {personalOn ? 'Hidup' : 'Mati'}
+          </Text>
+        </Pressable>
+      </View>
 
       <View style={styles.viewport} onLayout={onLayout}>
         {focused && device ? (
@@ -434,7 +490,7 @@ export default function LiveScanScreen() {
           />
         ) : null}
         {showRegions && container ? (
-          <RegionOverlay regions={shown} container={container} selectedId={selected?.trackingId ?? null} onSelect={setSelectedId} />
+          <RegionOverlay regions={shown} container={container} selectedId={selected?.trackingId ?? null} onSelect={setSelectedId} guidance={guidance} />
         ) : box ? (
           <TargetBox box={box} />
         ) : null}
@@ -466,7 +522,7 @@ export default function LiveScanScreen() {
           </View>
         ) : showRegions ? (
           <ScrollView showsVerticalScrollIndicator={false} style={styles.regionScroll}>
-            <RegionPanel regions={shown} selectedId={selected?.trackingId ?? null} onSelect={setSelectedId} />
+            <RegionPanel regions={shown} selectedId={selected?.trackingId ?? null} onSelect={setSelectedId} guidance={guidance} />
           </ScrollView>
         ) : (
           <View
@@ -474,7 +530,7 @@ export default function LiveScanScreen() {
             accessible
             accessibilityLabel={
               result
-                ? `Warna ${result.color_name}, perkiraan.${label.state === 'uncertain' ? ' Hasil kurang pasti.' : ''}`
+                ? `Warna ${result.color_name}, perkiraan.${label.state === 'uncertain' ? ' Hasil kurang pasti.' : ''}${singleGuidance ? ` ${singleGuidance.message}` : ''}`
                 : label.state === 'poor'
                   ? (label.warning ?? 'Belum bisa mengukur warna.')
                   : waiting
@@ -501,6 +557,7 @@ export default function LiveScanScreen() {
                     {label.warning ? <Text style={type.caption}>{label.warning}</Text> : null}
                   </>
                 ) : null}
+                <GuidanceNote guidance={singleGuidance ? [singleGuidance] : []} />
               </>
             ) : label.state === 'poor' ? (
               <View style={styles.poorRow}>
@@ -553,7 +610,8 @@ const styles = StyleSheet.create({
   roundButton: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.14)' },
   roundPlaceholder: { width: MIN_TOUCH, height: MIN_TOUCH },
   roundButtonActive: { backgroundColor: colors.primary },
-  regionToggle: { flexDirection: 'row', alignItems: 'center', alignSelf: 'center', gap: spacing.xs, minHeight: MIN_TOUCH - 8, marginTop: spacing.xs, paddingHorizontal: spacing.md, borderRadius: radius.pill, backgroundColor: 'rgba(255,255,255,0.14)' },
+  toggleRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: spacing.xs, paddingHorizontal: spacing.sm, marginTop: spacing.xs },
+  regionToggle: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, minHeight: MIN_TOUCH - 8, paddingHorizontal: spacing.md, borderRadius: radius.pill, backgroundColor: 'rgba(255,255,255,0.14)' },
   regionToggleOn: { backgroundColor: colors.primary },
   // stable height while regions come and go, so the camera view does not jump (and the grid keeps its aspect)
   // Fixed height (the panel scrolls inside): opening the details must never shrink the camera view.

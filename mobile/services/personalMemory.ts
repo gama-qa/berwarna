@@ -110,6 +110,8 @@ export interface PersonalColorMemory {
   visionProfile: ProfileRecord;
   /** Only pairs the user reported as hard to tell apart (My Color DNA is the source of truth). */
   difficultyPairs: ColorDifficultyPair[];
+  /** Pairs the user explicitly said are NOT hard: they veto approximate matches in live guidance. Never sent to the AI. */
+  notDifficultPairs: ColorDifficultyPair[];
   /** The existing My Color DNA "catatan pribadi" switch: when off, no pair is used for notes or prompts. */
   preferences: { personalizationEnabled: boolean };
   updatedAt: number;
@@ -119,6 +121,7 @@ export function buildMemory(record: ProfileRecord, dna: DnaData): PersonalColorM
   return {
     visionProfile: record,
     difficultyPairs: dna.pairs.filter((p) => p.status === 'difficult'),
+    notDifficultPairs: dna.pairs.filter((p) => p.status === 'not_difficult'),
     preferences: { personalizationEnabled: dna.preferences.includePersonalNotes },
     updatedAt: Math.max(record.updatedAt, dna.updatedAt),
   };
