@@ -11,7 +11,11 @@
     "../services/explainText.ts",
     "../services/modelFiles.ts",
     "../constants/model.ts",
-    "../types/index.ts"
+    "../types/index.ts",
+    "../services/compareColors.ts",
+    "../services/libraryData.ts",
+    "../services/roi.ts",
+    "../services/colorDna.ts"
   ],
   "exclude": []
 }

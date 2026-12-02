@@ -44,6 +44,9 @@ export async function getHistory(): Promise<HistoryItem[]> {
 
 export async function addHistoryItem(item: HistoryItem): Promise<void> {
   const current = await getHistory();
+  // Unreadable history reads as empty; keep a copy before this write replaces it.
+  const raw = current.length === 0 ? await AsyncStorage.getItem(KEYS.history) : null;
+  if (raw && raw !== '[]') await AsyncStorage.setItem(`${KEYS.history}.backup`, raw);
   const next = [item, ...current.filter((existing) => existing.id !== item.id)].slice(0, MAX_HISTORY);
   await AsyncStorage.setItem(KEYS.history, JSON.stringify(next));
 }

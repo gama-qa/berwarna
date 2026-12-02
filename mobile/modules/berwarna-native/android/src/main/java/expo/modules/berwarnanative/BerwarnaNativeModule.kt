@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.ColorSpace
 import android.graphics.Matrix
@@ -102,6 +103,13 @@ class BerwarnaNativeModule : Module() {
       dir.absolutePath
     }
 
+    /** Saved-object thumbnails ("Koleksi"). Separate from models/, so removing the AI never touches them. */
+    Function("getObjectsDirectory") {
+      val dir = File(context.filesDir, "objects")
+      if (!dir.exists()) dir.mkdirs()
+      dir.absolutePath
+    }
+
     Function("getStorageInfo") {
       val stat = StatFs(context.filesDir.absolutePath)
       mapOf("freeBytes" to stat.availableBytes.toDouble(), "totalBytes" to stat.totalBytes.toDouble())
@@ -134,13 +142,24 @@ class BerwarnaNativeModule : Module() {
       !file.exists() || file.delete()
     }
 
-    /** Atomic rename inside the same directory (used to promote a verified ".part" file). */
+    /**
+     * Atomic rename inside one directory (used to promote a verified ".part" file). Between
+     * directories it copies, so a file from cache/ gets normal app-file ownership in files/.
+     */
     Function("moveFile") { from: String, to: String ->
       val source = File(from)
       val target = File(to)
       if (!source.isFile) throw FileException("Source file does not exist")
       if (target.exists() && !target.delete()) throw FileException("Could not replace target file")
-      if (!source.renameTo(target)) throw FileException("Could not move file")
+      if (source.parentFile?.canonicalPath != target.parentFile?.canonicalPath || !source.renameTo(target)) {
+        try {
+          source.copyTo(target)
+          source.delete()
+        } catch (e: Exception) {
+          target.delete()
+          throw FileException("Could not move file")
+        }
+      }
       true
     }
 
@@ -215,6 +234,29 @@ class BerwarnaNativeModule : Module() {
      */
     AsyncFunction("decodeImageRgb") Coroutine { uri: String, maxPixels: Double ->
       withContext(Dispatchers.Default) { decodeRgb(uri, maxPixels.toLong()) }
+    }
+
+    /**
+     * Rewrites a PNG with transparent areas onto white, in place, so the picture on screen, the saved
+     * thumbnail and the AI all see what decodeRgb measures.
+     */
+    AsyncFunction("flattenOnWhite") Coroutine { path: String ->
+      withContext(Dispatchers.IO) {
+        val options = BitmapFactory.Options().apply {
+          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) inPreferredColorSpace = ColorSpace.get(ColorSpace.Named.SRGB)
+        }
+        val source = BitmapFactory.decodeFile(path, options) ?: throw DecodeException("Not a valid image")
+        if (source.hasAlpha()) {
+          val flat = Bitmap.createBitmap(source.width, source.height, Bitmap.Config.ARGB_8888)
+          Canvas(flat).apply {
+            drawColor(Color.WHITE)
+            drawBitmap(source, 0f, 0f, null)
+          }
+          FileOutputStream(File(path)).use { flat.compress(Bitmap.CompressFormat.PNG, 100, it) }
+          flat.recycle()
+        }
+        source.recycle()
+      }
     }
 
     /** Writes a small solid-color PNG used for the post-install multimodal self-test. */

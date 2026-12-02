@@ -10,12 +10,12 @@ type IconName = ComponentProps<typeof Ionicons>['name'];
 
 const TABS: Record<string, { label: string; icon: IconName; activeIcon: IconName }> = {
   home: { label: 'Beranda', icon: 'home-outline', activeIcon: 'home' },
-  history: { label: 'Riwayat', icon: 'time-outline', activeIcon: 'time' },
+  library: { label: 'Koleksi', icon: 'albums-outline', activeIcon: 'albums' },
   settings: { label: 'Profil', icon: 'person-outline', activeIcon: 'person' },
 };
 
 /**
- * Floating pill tab bar. "Pindai" is not a tab: it opens the full-screen scanner on the root stack,
+ * Floating pill tab bar (Beranda · Pindai · Koleksi · Profil). "Pindai" is not a tab: it opens the full-screen scanner on the root stack,
  * so the bar is never shown over the camera. Active tab = dark pill + filled icon + selected state.
  */
 export function TabBar({ state, emitter, navigateToTab, insets }: BottomTabBarProps) {

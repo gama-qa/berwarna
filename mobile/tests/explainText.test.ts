@@ -108,6 +108,13 @@ test('prompt carries the authoritative color and Indonesian profile text', () =>
 });
 
 test('per-request schema forces null for fields that are already known', () => {
+  assert.doesNotMatch(buildUserPrompt(color(), 'deutan'), /user_reported_difficult_with/);
+  assert.match(buildUserPrompt(color(), 'deutan', ['Khaki']), /"user_reported_difficult_with":\["Khaki"\]/);
+  const withDifficulty = outputSchemaFor(color(), 'normal', ['Khaki']).properties.personalized_note as { type: string; pattern: string };
+  assert.equal(withDifficulty.type, 'string');
+  assert.ok(new RegExp(withDifficulty.pattern).test('Warna ini sulit dibedakan dari khaki.'));
+  assert.ok(!new RegExp(withDifficulty.pattern).test('Warna ini mudah dikenali.'));
+  assert.match(buildUserPrompt(color(), 'deutan', ['Khaki']), /"personalized_note" must say the user reported/);
   const normalGood = outputSchemaFor(color(), 'normal');
   assert.deepEqual(normalGood.properties.personalized_note, { type: 'null' });
   assert.deepEqual(normalGood.properties.recommendation, { type: 'null' });

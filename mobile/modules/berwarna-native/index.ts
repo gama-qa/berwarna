@@ -57,6 +57,7 @@ type Events = {
 
 interface BerwarnaNativeModule {
   getModelDirectory(): string;
+  getObjectsDirectory(): string;
   getStorageInfo(): StorageInfo;
   getDeviceInfo(): DeviceInfo;
   getFileSize(path: string): number;
@@ -68,6 +69,7 @@ interface BerwarnaNativeModule {
   isDownloading(id: string): boolean;
   listFiles(path: string): string[];
   startImport(id: string, sourceUri: string, partPath: string, expectedBytes: number): boolean;
+  flattenOnWhite(path: string): Promise<void>;
   decodeImageRgb(uri: string, maxPixels: number): Promise<DecodedImage>;
   writeTestImage(path: string, hexColor: string, size: number): Promise<string>;
   addListener<K extends keyof Events>(event: K, listener: Events[K]): EventSubscription;

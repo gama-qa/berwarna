@@ -1,17 +1,18 @@
-import { Text } from 'react-native';
+import { Image } from 'react-native';
 
-import { colors, type } from '@/constants/theme';
+const LOGO = require('../assets/logo-in-app.png');
+const ASPECT = 1400 / 256;
 
-/** Typographic wordmark "berwarna." The native splash uses the same mark (assets/splash-wordmark.png). */
-export function Wordmark({ size = 26 }: { size?: number }) {
+/** The Berwarna logo. The native splash shows the same file (app.json, 180 dp wide). */
+export function Wordmark({ width = 150 }: { width?: number }) {
   return (
-    <Text
+    <Image
+      source={LOGO}
+      style={{ width, height: width / ASPECT }}
+      resizeMode="contain"
+      accessible
       accessibilityRole="header"
       accessibilityLabel="Berwarna"
-      maxFontSizeMultiplier={1.3}
-      style={[type.wordmark, { fontSize: size, lineHeight: size * 1.2, letterSpacing: -size * 0.03 }]}
-    >
-      berwarna<Text style={{ color: colors.primary }}>.</Text>
-    </Text>
+    />
   );
 }

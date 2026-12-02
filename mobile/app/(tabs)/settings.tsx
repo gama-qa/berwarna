@@ -15,6 +15,8 @@ import {
 } from '@/constants/model';
 import { PROFILES } from '@/constants/profiles';
 import { colors, radius, spacing, type } from '@/constants/theme';
+import { insights } from '@/services/colorDna';
+import { useDna } from '@/services/dna';
 import { formatBytes } from '@/services/format';
 import {
   cancelInstall,
@@ -33,6 +35,7 @@ export default function SettingsScreen() {
   const router = useRouter();
   const { profile } = useProfile();
   const state = useModelState();
+  const dna = useDna();
   const [disk, setDisk] = useState<{ installed: number; free: number } | null>(null);
 
   useFocusEffect(
@@ -103,6 +106,30 @@ export default function SettingsScreen() {
           icon="eye-outline"
           onPress={() => router.push({ pathname: '/profile', params: { stage: 'select' } })}
         />
+      </View>
+
+      <View style={styles.card}>
+        <Text style={type.label}>My Color DNA</Text>
+        <Text style={type.section} accessibilityRole="header">
+          Kenali caramu melihat warna.
+        </Text>
+        <Text style={type.bodySecondary}>Berwarna menyesuaikan penjelasan berdasarkan warna yang menurutmu sulit dibedakan.</Text>
+        {dna ? (
+          <>
+            <Text style={type.body}>Profil: {PROFILES[profile].shortLabel}</Text>
+            {insights(dna).map((line) => (
+              <Text key={line} style={type.body}>
+                {line}
+              </Text>
+            ))}
+            {dna.pairs.slice(0, 3).map((p) => (
+              <Text key={p.id} style={type.caption}>
+                • {p.colorA.name} dan {p.colorB.name} ({p.status === 'difficult' ? 'sulit dibedakan' : 'tidak terlalu sulit'})
+              </Text>
+            ))}
+          </>
+        ) : null}
+        <Button label="Kelola My Color DNA" variant="secondary" icon="color-palette-outline" onPress={() => router.push('/dna')} />
       </View>
 
       <View style={styles.card}>
@@ -182,7 +209,7 @@ export default function SettingsScreen() {
         <Text style={type.label}>Tentang Berwarna</Text>
         <Text style={type.caption}>
           Berwarna adalah prototipe aksesibilitas. Pengenalan warna dan AI berjalan sepenuhnya di ponselmu; foto tidak
-          dikirim ke mana pun dan tidak disimpan. Nama warna adalah perkiraan terdekat dan bukan untuk keperluan medis.
+          dikirim ke mana pun, dan hanya disimpan jika kamu menyimpan benda ke koleksi. Nama warna adalah perkiraan terdekat dan bukan untuk keperluan medis.
         </Text>
         <Text style={type.caption}>
           Model: {MODEL_FULL_NAME}, {MODEL_PUBLISHER}, lisensi {MODEL_LICENSE}, revisi {MODEL_REVISION.slice(0, 7)}.

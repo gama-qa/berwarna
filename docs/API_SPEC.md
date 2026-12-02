@@ -2,6 +2,8 @@
 
 > **Legacy (v0.1).** The mobile app no longer calls this API; since v0.2 everything runs on the
 > phone (see ARCHITECTURE.md). The backend remains as the Color Engine reference implementation.
+> Phase 2 (Color Compare, gallery inspector, Koleksi) added **no endpoint**: comparison runs on the
+> phone with the same CIEDE2000 (`mobile/services/compareColors.ts`).
 
 Base URL: `http://<laptop-ip>:8000`. Every error response has the same shape:
 

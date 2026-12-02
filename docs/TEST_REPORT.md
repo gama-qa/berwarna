@@ -24,7 +24,7 @@ Environment:
 
 | Suite | Result |
 |---|---|
-| `mobile: npm test` (Node 24 test runner) | ✅ **39 passed**, 0 failed (2026-12-02: +5 picked-file matching, +2 per-request schema / color pattern) |
+| `mobile: npm test` (Node 24 test runner) | ✅ **60 passed**, 0 failed (2026-12-02: +5 picked-file matching, +2 per-request schema / color pattern; Phase 2: +18 compare, library data, gallery ROI) |
 | `mobile: npm run typecheck` (app + tests, strict) | ✅ 0 errors |
 | `mobile: npx expo-doctor` | ✅ 20/20 |
 | `backend: pytest` (reference implementation, unchanged) | ✅ 57 passed, 1 deselected (live) |
@@ -142,6 +142,15 @@ after adding the color-name pattern to the grammar 3/3.
 
 Not verified here: recognition quality on real photos (the emulator camera returns black frames on
 this Mac too) and phone latency.
+
+## 3c. v2 Phase 2 (2026-12-02) — ✅ (emulator, not a phone)
+
+57 unit tests (adds comparison, library data, gallery ROI mapping). Device checks with controlled
+images (EXIF rotation, letterboxed screenshot, quadrants, 24 MP, invalid file), compare, save, move,
+delete and restart persistence: see `docs/PHASE_2_CORE_EXPANSION.md` §7.
+
+QA review (same day): 60/60 tests, 11 defects fixed and re-checked on the emulator, open items in
+`docs/PHASE_2_CORE_EXPANSION.md` §8.
 
 ## 4. Requirements for a physical phone (🟡)
 

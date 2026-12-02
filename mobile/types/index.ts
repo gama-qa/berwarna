@@ -78,10 +78,112 @@ export interface HistoryItem {
   explanationSource: 'ai' | 'fallback';
 }
 
-/** A captured photo waiting to be analysed. Lives only in memory. */
+export type PhotoSource = 'camera' | 'gallery';
+
+/** A captured or picked photo waiting to be analysed. Lives only in memory. */
 export interface CapturedPhoto {
   uri: string;
   width: number;
   height: number;
   roi: RegionOfInterest;
+  /** Missing = camera (the pre-Phase-2 default). */
+  source?: PhotoSource;
+}
+
+/** The measured color, copied from a ColorResult. Never recomputed or edited afterwards. */
+export interface ColorMeasurement {
+  name: string;
+  hex: string;
+  rgb: [number, number, number];
+  lab: [number, number, number];
+  family: string;
+  quality: QualityLevel;
+  /** Indonesian warning messages from the Color Engine. */
+  warnings: string[];
+}
+
+/** Something with a measured color: a fresh scan, a gallery pick or a saved object. */
+export interface ColorSubject {
+  measurement: ColorMeasurement;
+  imageUri?: string;
+  roi?: RegionOfInterest;
+  source: PhotoSource;
+  objectName?: string | null;
+  aiExplanation?: string | null;
+  originalScanId?: string;
+  scannedAt: number;
+  /** Set when the subject is an object already in the library. */
+  savedObjectId?: string;
+}
+
+export interface ColorCollection {
+  id: string;
+  name: string;
+  createdAt: number;
+  updatedAt: number;
+}
+
+export interface SavedObject {
+  id: string;
+  /** null = "Tanpa koleksi". */
+  collectionId: string | null;
+  name: string;
+  /** file:// URI of an app-owned thumbnail in files/objects. */
+  imageUri?: string;
+  roi?: RegionOfInterest;
+  color: ColorMeasurement;
+  source: PhotoSource;
+  originalScanId?: string;
+  scannedAt: number;
+  aiExplanation?: string;
+  note?: string;
+  createdAt: number;
+  updatedAt: number;
+}
+
+export interface LibraryData {
+  version: 1;
+  collections: ColorCollection[];
+  objects: SavedObject[];
+}
+
+export type ComparisonCategory = 'very_similar' | 'similar' | 'different' | 'uncertain';
+
+export interface ColorComparison {
+  deltaE: number | null;
+  /** Category from ΔE alone, also when quality makes the final category 'uncertain'. */
+  measuredCategory: Exclude<ComparisonCategory, 'uncertain'> | null;
+  category: ComparisonCategory;
+  explanation: string;
+  warnings: string[];
+  personalNote: string | null;
+}
+
+// My Color DNA: only what the user explicitly reported. Stored under 'berwarna.dna.v1'.
+export interface DifficultyColor {
+  /** Id in the reference palette (constants/colors.json). */
+  colorId: string;
+  name: string;
+  hex: string;
+}
+
+export type DifficultyStatus = 'difficult' | 'not_difficult';
+export type DifficultySource = 'manual' | 'comparison_feedback' | 'scan_feedback';
+
+export interface ColorDifficultyPair {
+  id: string;
+  /** Always stored in palette-id order, so A/B and B/A are the same pair. */
+  colorA: DifficultyColor;
+  colorB: DifficultyColor;
+  status: DifficultyStatus;
+  source: DifficultySource;
+  createdAt: number;
+  updatedAt: number;
+}
+
+export interface DnaData {
+  version: 1;
+  pairs: ColorDifficultyPair[];
+  preferences: { includePersonalNotes: boolean };
+  updatedAt: number;
 }

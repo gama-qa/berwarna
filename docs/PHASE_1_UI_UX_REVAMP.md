@@ -48,7 +48,7 @@ the Color Engine, AI inference, model install, storage keys or persisted data.**
 | `assets/illustrations/onboarding-personal.webp` | Fanned translucent cards, each with a shape symbol (●▲■◆) |
 | `assets/illustrations/home-hero.webp` | Existing mug + viewfinder corners + acrylic layers |
 | `assets/illustrations/splash-glow.webp` | Blurred yellow/peach/lavender/sky glow for the splash |
-| `assets/splash-wordmark.png` | "berwarna." wordmark for the native splash |
+| `assets/splash-wordmark.png` | (Replaced after Phase 2 by `logo-in-app.png`, the final logo.) |
 | `assets/fonts/*.ttf` | Manrope 700/800, Inter 400/500/600/700 |
 
 No image-generation model was used. The new images are **compositions**: the three existing flat
@@ -132,3 +132,17 @@ Screenshots: `docs/screenshots/phase-1/` (emulator).
 5. TalkBack: reading order on home/result, tab bar roles, the scanner "Ambil foto" control.
 6. Small screen (≤ 360 dp wide) and font scale 1.5×+.
 7. Release APK via `build-apk.ps1` (Windows) to confirm the splash and fonts in a release build.
+
+## Rules for future changes
+- All colors, spacing, radius and type come from `mobile/constants/theme.ts`. Don't hard-code new
+  colors. Text on yellow (`primary`) is always `ink`. State is never shown by color alone (icon + text).
+- Fonts: `fontFamily: 'Manrope' | 'Inter'` + `fontWeight`. They are native Android font families
+  from the `expo-font` plugin in `app.json` (TTFs in `assets/fonts`), so changing them needs a
+  native rebuild. Use `type.*` styles rather than raw `fontWeight`.
+- Tabs live in `app/(tabs)/` (home, library = "Koleksi" with Koleksi|Riwayat, settings = "Profil") with `components/TabBar.tsx`.
+  "Pindai" pushes `/scanner` on the root stack. Full-screen flows stay on the root stack.
+- The scanner guide is drawn on the same `box` that `boxToRoi` maps; never size it separately.
+- Branding: `assets/app-icon.png` (app icon), `assets/logo-in-app.png` (in-app logo via `components/Wordmark.tsx`
+  and the native splash). The adaptive icon is `android-icon-foreground.png` (the icon scaled to the safe zone) on
+  `#F6C344`, plus `android-icon-monochrome.png`; regenerate both if `app-icon.png` changes.
+- Illustrations are compositions rendered from `docs/design/illustrations.html` (headless Chrome → WebP).

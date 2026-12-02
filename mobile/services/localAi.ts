@@ -270,6 +270,7 @@ export async function explainWithModel(
   photoUri: string,
   color: ColorResult,
   profile: ProfileType,
+  difficultWith: string[] = [],
 ): Promise<ExplainResponse> {
   const started = Date.now();
   let imageUri: string | null = null;
@@ -287,14 +288,14 @@ export async function explainWithModel(
             role: 'user',
             content: [
               { type: 'image_url', image_url: { url: preparedUri } },
-              { type: 'text', text: buildUserPrompt(color, profile) },
+              { type: 'text', text: buildUserPrompt(color, profile, difficultWith) },
             ],
           },
         ],
         n_predict: RUNTIME.maxAnswerTokens,
         temperature: RUNTIME.temperature,
         jinja: true,
-        response_format: { type: 'json_schema', json_schema: { strict: true, schema: outputSchemaFor(color, profile) } },
+        response_format: { type: 'json_schema', json_schema: { strict: true, schema: outputSchemaFor(color, profile, difficultWith) } },
       });
     });
 
@@ -321,7 +322,7 @@ export async function explainWithModel(
       model: MODEL_DISPLAY_NAME,
       object_name: output.object_name,
       explanation: output.explanation,
-      personalized_note: profile === 'normal' ? null : output.personalized_note,
+      personalized_note: profile === 'normal' && difficultWith.length === 0 ? null : output.personalized_note,
       recommendation,
       fallback_reason: null,
       color,

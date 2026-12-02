@@ -9,13 +9,17 @@ colors of everyday objects (SDG 10). Since v0.2 it is a **standalone, fully offl
 - the model (~1.55 GB) is downloaded once by the app itself, after the user agrees. It is not
   inside the APK.
 
+What it does: identify the color of an object with the camera or from a photo/screenshot, compare
+two colors (CIEDE2000, no AI needed), and keep a personal collection of saved objects with their
+measured colors to compare against later.
+
 After setup the app needs no laptop, no server, no Expo Go and no internet. No cloud AI, paid
 APIs, accounts or analytics are used. The app's user interface is in Indonesian; these docs are
 in English.
 
 ## Install on a phone
 
-1. Copy **`Berwarna.apk`** (project folder, 117.2 MB) to the phone: USB cable, Google Drive, or
+1. Copy **`Berwarna.apk`** (project folder, 118 MB, v0.4.0) to the phone: USB cable, Google Drive, or
    WhatsApp to yourself.
 2. Open it on the phone and allow "install unknown apps" when asked. With USB debugging on,
    `adb install -r Berwarna.apk` also works.
@@ -46,6 +50,19 @@ npx expo run:android            # builds, installs on the running emulator/phone
 An arm64 emulator (e.g. a Pixel AVD with the "Google APIs ARM 64 v8a" Android 36 image, 6 GB RAM,
 12 GB storage) runs the same arm64 build as phones. The emulator camera returns black frames, so
 judge recognition quality on a phone.
+
+## Build the APK on a Mac
+
+```bash
+cd mobile
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home" ANDROID_HOME=~/Library/Android/sdk
+npx expo prebuild -p android --clean --no-install
+cd android && ./gradlew assembleRelease      # -> app/build/outputs/apk/release/app-release.apk
+cp app/build/outputs/apk/release/app-release.apk ../../Berwarna.apk
+```
+
+arm64 only, no Metro needed. It is signed with the template's debug key, so it installs over earlier
+builds from the Windows script without uninstalling (same certificate, SHA-256 `fac61745…`).
 
 ## Build the APK yourself (Windows)
 
@@ -153,6 +170,7 @@ Gemma 4 E2B (the smallest Gemma with vision, 3.4 GB) was tried as a replacement 
 - [docs/PRODUCT_SCOPE.md](docs/PRODUCT_SCOPE.md)
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - [docs/TEST_REPORT.md](docs/TEST_REPORT.md)
+- [docs/PHASE_2_CORE_EXPANSION.md](docs/PHASE_2_CORE_EXPANSION.md) (Color Compare, Koleksi, gallery inspector, screenshots in `docs/screenshots/phase-2/`)
 - [docs/PHASE_1_UI_UX_REVAMP.md](docs/PHASE_1_UI_UX_REVAMP.md) (v2 design system and redesign, screenshots in `docs/screenshots/phase-1/`)
 - [docs/API_SPEC.md](docs/API_SPEC.md) (legacy laptop backend)
 - [PROGRESS.md](PROGRESS.md)

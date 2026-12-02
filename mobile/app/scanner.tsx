@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -19,9 +19,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '@/components/Button';
 import { Illustration } from '@/components/Illustration';
 import { Screen } from '@/components/Screen';
+import { TargetBox } from '@/components/TargetBox';
 import { colors, MIN_TOUCH, radius, spacing, type } from '@/constants/theme';
 import { boxToRoi, centerBoxAt, type Box, type Size } from '@/services/roi';
-import { setCurrentPhoto } from '@/services/session';
+import { useProfile } from '@/components/ProfileProvider';
+import { measureSubject } from '@/services/scan';
+import { isCompareSlot, setCompareSlot, setCurrentPhoto } from '@/services/session';
 
 const GUIDE_FRACTION = 0.3; // guide side as a fraction of the shorter container side
 const MAX_ANALYSIS_SIDE = 1280;
@@ -34,6 +37,10 @@ interface Photo {
 
 export default function ScannerScreen() {
   const router = useRouter();
+  const navigation = useNavigation();
+  // ?target=a|b: measure for Color Compare and go back, instead of opening the result screen.
+  const { target } = useLocalSearchParams<{ target?: string }>();
+  const { profile } = useProfile();
   const [permission, requestPermission] = useCameraPermissions();
   const cameraRef = useRef<CameraView>(null);
   const [focused, setFocused] = useState(true);
@@ -98,10 +105,26 @@ export default function ScannerScreen() {
     setBox(centerBoxAt(locationX, locationY, box.size, container));
   };
 
-  const analyze = () => {
-    if (!photo || !box || !container) return;
+  const analyze = async () => {
+    if (!photo || !box || !container || capturing) return;
     const roi = boxToRoi(box, container, { width: photo.width, height: photo.height });
-    setCurrentPhoto({ uri: photo.uri, width: photo.width, height: photo.height, roi });
+    const captured = { uri: photo.uri, width: photo.width, height: photo.height, roi, source: 'camera' as const };
+    if (isCompareSlot(target)) {
+      setCapturing(true);
+      try {
+        const subject = await measureSubject(captured, profile);
+        // Closed while measuring: don't fill the slot, and don't pop a second screen.
+        if (!navigation.isFocused()) return;
+        setCompareSlot(target, subject);
+        router.back();
+      } catch {
+        setError('Warna tidak dapat diukur dari foto ini. Coba ambil foto lagi.');
+      } finally {
+        setCapturing(false);
+      }
+      return;
+    }
+    setCurrentPhoto(captured);
     router.push('/result');
   };
 
@@ -140,7 +163,7 @@ export default function ScannerScreen() {
         </Text>
         <Text style={type.bodySecondary}>
           Kamera dipakai untuk memotret benda yang ingin kamu ketahui warnanya. Foto dianalisis langsung di ponselmu,
-          tidak dikirim ke mana pun, dan tidak disimpan permanen.
+          tidak dikirim ke mana pun, dan tidak disimpan permanen kecuali kamu menyimpan benda ke koleksi.
         </Text>
         {!permission.canAskAgain ? (
           <Text style={type.bodySecondary}>Izin kamera ditolak. Aktifkan izin kamera untuk Berwarna di pengaturan ponsel.</Text>
@@ -194,20 +217,7 @@ export default function ScannerScreen() {
           />
         ) : null}
 
-        {box ? (
-          <View
-            pointerEvents="none"
-            style={[styles.guide, { left: box.x, top: box.y, width: box.size, height: box.size }]}
-          >
-            {/* Exactly the ROI box: outline (white on a dark halo, visible on any background) + corners. */}
-            <View style={styles.guideOutline} />
-            <View style={[styles.corner, styles.cornerTL]} />
-            <View style={[styles.corner, styles.cornerTR]} />
-            <View style={[styles.corner, styles.cornerBL]} />
-            <View style={[styles.corner, styles.cornerBR]} />
-            <View style={styles.centerDot} />
-          </View>
-        ) : null}
+        {box ? <TargetBox box={box} /> : null}
 
         {!photo && focused && !cameraReady && !error ? (
           <View style={styles.busy} accessibilityLiveRegion="polite">
@@ -242,7 +252,13 @@ export default function ScannerScreen() {
         {photo ? (
           <View style={styles.reviewActions}>
             <Button label="Ambil ulang" variant="inverse" icon="camera-reverse-outline" onPress={retake} style={styles.flex} />
-            <Button label="Kenali warna" icon="color-palette-outline" onPress={analyze} style={styles.flex} />
+            <Button
+              label={isCompareSlot(target) ? `Pakai untuk benda ${target.toUpperCase()}` : 'Kenali warna'}
+              icon="color-palette-outline"
+              onPress={analyze}
+              loading={capturing}
+              style={styles.flex}
+            />
           </View>
         ) : (
           <Pressable
@@ -260,8 +276,6 @@ export default function ScannerScreen() {
     </SafeAreaView>
   );
 }
-
-const CORNER = 22;
 
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.canvas },
@@ -285,31 +299,6 @@ const styles = StyleSheet.create({
   roundPlaceholder: { width: MIN_TOUCH, height: MIN_TOUCH },
   roundButtonActive: { backgroundColor: colors.primary },
   viewport: { flex: 1, overflow: 'hidden', backgroundColor: '#000000', marginHorizontal: spacing.sm, borderRadius: radius.lg },
-  guide: { position: 'absolute' },
-  guideOutline: {
-    ...StyleSheet.absoluteFill,
-    borderWidth: 1.5,
-    borderColor: '#FFFFFF',
-    borderRadius: radius.sm,
-    boxShadow: '0 0 0 1.5px rgba(0,0,0,0.55), inset 0 0 0 1.5px rgba(0,0,0,0.35)',
-  },
-  corner: { position: 'absolute', width: CORNER, height: CORNER, borderColor: '#FFFFFF' },
-  cornerTL: { left: -3, top: -3, borderLeftWidth: 5, borderTopWidth: 5, borderTopLeftRadius: radius.md },
-  cornerTR: { right: -3, top: -3, borderRightWidth: 5, borderTopWidth: 5, borderTopRightRadius: radius.md },
-  cornerBL: { left: -3, bottom: -3, borderLeftWidth: 5, borderBottomWidth: 5, borderBottomLeftRadius: radius.md },
-  cornerBR: { right: -3, bottom: -3, borderRightWidth: 5, borderBottomWidth: 5, borderBottomRightRadius: radius.md },
-  centerDot: {
-    position: 'absolute',
-    left: '50%',
-    top: '50%',
-    width: 8,
-    height: 8,
-    marginLeft: -4,
-    marginTop: -4,
-    borderRadius: 4,
-    backgroundColor: '#FFFFFF',
-    boxShadow: '0 0 0 1.5px rgba(0,0,0,0.6)',
-  },
   busy: { ...StyleSheet.absoluteFill, backgroundColor: colors.scrim, alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
   busyText: { ...type.body, color: '#FFFFFF' },
   bottom: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.lg, gap: spacing.md, alignItems: 'center' },

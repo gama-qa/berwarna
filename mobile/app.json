@@ -3,9 +3,9 @@
     "name": "Berwarna",
     "slug": "berwarna",
     "scheme": "berwarna",
-    "version": "0.2.0",
+    "version": "0.4.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/app-icon.png",
     "userInterfaceStyle": "light",
     "backgroundColor": "#F4F3EF",
     "ios": {
@@ -13,11 +13,10 @@
     },
     "android": {
       "package": "com.berwarna.app",
-      "versionCode": 2,
+      "versionCode": 4,
       "adaptiveIcon": {
-        "backgroundColor": "#F4F3EF",
+        "backgroundColor": "#F6C344",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
@@ -57,8 +56,8 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#F4F3EF",
-          "image": "./assets/splash-wordmark.png",
-          "imageWidth": 200,
+          "image": "./assets/logo-in-app.png",
+          "imageWidth": 180,
           "resizeMode": "contain"
         }
       ],
@@ -103,6 +102,14 @@
               }
             ]
           }
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Berwarna membuka foto yang kamu pilih untuk mengenali warnanya.",
+          "cameraPermission": "Berwarna memakai kamera untuk memotret benda yang ingin kamu ketahui warnanya.",
+          "microphonePermission": false
         }
       ]
     ]

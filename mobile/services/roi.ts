@@ -1,4 +1,4 @@
-import type { RegionOfInterest } from '@/types';
+import type { RegionOfInterest } from '../types/index.ts';
 
 export interface Size {
   width: number;
@@ -62,5 +62,40 @@ export function centerBoxAt(pointX: number, pointY: number, size: number, contai
     x: Math.min(Math.max(0, pointX - size / 2), container.width - size),
     y: Math.min(Math.max(0, pointY - size / 2), container.height - size),
     size,
+  };
+}
+
+export interface Rect {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+/** Where an image drawn with resizeMode "contain" lands inside a container (letterbox bars excluded). */
+export function containRect(container: Size, image: Size): Rect {
+  const scale = Math.min(container.width / image.width, container.height / image.height);
+  const width = image.width * scale;
+  const height = image.height * scale;
+  return { left: (container.width - width) / 2, top: (container.height - height) / 2, width, height };
+}
+
+/** Maps a square box drawn over a "contain" image to a normalized ROI of the full image. */
+export function containBoxToRoi(box: Box, container: Size, image: Size): RegionOfInterest {
+  const rect = containRect(container, image);
+  const left = clamp01((box.x - rect.left) / rect.width);
+  const top = clamp01((box.y - rect.top) / rect.height);
+  const right = clamp01((box.x + box.size - rect.left) / rect.width);
+  const bottom = clamp01((box.y + box.size - rect.top) / rect.height);
+  return { x: left, y: top, width: Math.max(0.001, right - left), height: Math.max(0.001, bottom - top) };
+}
+
+/** Centers a square box on a point, kept inside `rect` (the drawn image), shrinking it if the image is smaller. */
+export function centerBoxInRect(pointX: number, pointY: number, size: number, rect: Rect): Box {
+  const side = Math.min(size, rect.width, rect.height);
+  return {
+    x: Math.min(Math.max(rect.left, pointX - side / 2), rect.left + rect.width - side),
+    y: Math.min(Math.max(rect.top, pointY - side / 2), rect.top + rect.height - side),
+    size: side,
   };
 }

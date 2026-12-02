@@ -8,14 +8,18 @@ import { useProfile } from '@/components/ProfileProvider';
 import { QualityBadge } from '@/components/QualityBadge';
 import { Screen } from '@/components/Screen';
 import { useReducedMotion } from '@/components/useReducedMotion';
+import { DIGITAL_IMAGE_NOTE } from '@/constants/notes';
 import { PERSONAL_VARIATION_NOTE, PROFILES } from '@/constants/profiles';
 import { colors, MIN_TOUCH, radius, spacing, type } from '@/constants/theme';
 import { roiToContainBox, type Size } from '@/services/roi';
 import { explainColor, measureColor, ScanError } from '@/services/scan';
-import { getCurrentPhoto } from '@/services/session';
+import { partnersFor, statementFor } from '@/services/colorDna';
+import { measurementFromResult } from '@/services/compareColors';
+import { getDna, paletteColor, useDna } from '@/services/dna';
+import { getCurrentPhoto, setSaveDraft, startCompare } from '@/services/session';
 import { findIndonesianVoice, speakIndonesian, stopSpeaking } from '@/services/speech';
 import { addHistoryItem } from '@/services/storage';
-import type { ColorResult, ExplainResponse, ScanResponse } from '@/types';
+import type { ColorResult, ColorSubject, ExplainResponse, ScanResponse } from '@/types';
 
 type ScanState =
   | { kind: 'loading' }
@@ -78,7 +82,10 @@ export default function ResultScreen() {
       setScanState({ kind: 'done', scan });
       setExplainState({ kind: 'loading' });
       try {
-        const result = await explainColor(photo, scan.color, profile);
+        // Only colors the user reported as hard to tell apart from this one, and only if personal notes are on.
+        const dnaNow = await getDna().catch(() => null);
+        const partners = dnaNow?.preferences.includePersonalNotes ? partnersFor(dnaNow, scan.color.color_id).map((p) => p.name) : [];
+        const result = await explainColor(photo, scan.color, profile, partners);
         if (!controller.signal.aborted) setExplainState({ kind: 'done', result });
       } catch {
         if (controller.signal.aborted) return;
@@ -107,7 +114,10 @@ export default function ResultScreen() {
   }, [color, appear, reducedMotion]);
   const explanation =
     explainState.kind === 'done' ? explainState.result.explanation : color ? localExplanation(color) : '';
-  const note = explainState.kind === 'done' ? explainState.result.personalized_note : null;
+  const dna = useDna();
+  const personalNotes = dna?.preferences.includePersonalNotes ?? true;
+  const dnaStatement = dna && color ? statementFor(dna, paletteColor(color.color_id)) : null;
+  const note = personalNotes && explainState.kind === 'done' ? explainState.result.personalized_note : null;
   const recommendation =
     explainState.kind === 'done'
       ? explainState.result.recommendation
@@ -126,6 +136,7 @@ export default function ResultScreen() {
     const parts = [
       `Warna terukur: ${color.color_name}.`,
       explainState.kind === 'loading' ? '' : explanation,
+      dnaStatement ?? '',
       note ?? '',
       recommendation ?? '',
     ].filter(Boolean);
@@ -137,7 +148,7 @@ export default function ResultScreen() {
         setSpeechNote('Suara tidak dapat diputar di ponsel ini.');
       },
     });
-  }, [color, speaking, explanation, note, recommendation, explainState.kind]);
+  }, [color, speaking, explanation, note, dnaStatement, recommendation, explainState.kind]);
 
   const save = async () => {
     if (scanState.kind !== 'done' || !color) return;
@@ -159,6 +170,45 @@ export default function ResultScreen() {
     abortRef.current?.abort();
     stopSpeaking();
     router.replace('/scanner');
+  };
+
+  const source = photo?.source ?? 'camera';
+
+  /** What "Simpan ke koleksi" and "Bandingkan warna" carry: the measured color, never recomputed. */
+  const subject = (): ColorSubject | null =>
+    photo && scanState.kind === 'done'
+      ? {
+          measurement: measurementFromResult(scanState.scan.color),
+          imageUri: photo.uri,
+          roi: photo.roi,
+          source,
+          objectName,
+          aiExplanation: explainState.kind === 'done' && explainState.result.source === 'ai' ? explainState.result.explanation : null,
+          originalScanId: scanState.scan.scan_id,
+          scannedAt: Date.now(),
+        }
+      : null;
+
+  const saveToCollection = () => {
+    const s = subject();
+    if (!s) return;
+    stopSpeaking();
+    setSaveDraft(s);
+    router.push('/save-object');
+  };
+
+  const compare = () => {
+    const s = subject();
+    if (!s) return;
+    stopSpeaking();
+    startCompare(s);
+    router.push('/compare');
+  };
+
+  const pickAnother = () => {
+    abortRef.current?.abort();
+    stopSpeaking();
+    router.replace('/inspect');
   };
 
   const goHome = () => {
@@ -196,16 +246,19 @@ export default function ResultScreen() {
                 style={styles.flex}
               />
               <Button
-                label={saved ? 'Tersimpan' : 'Simpan'}
-                icon={saved ? 'checkmark' : 'bookmark-outline'}
+                label="Bandingkan"
+                icon="git-compare-outline"
                 variant="secondary"
-                disabled={saved || explainState.kind === 'loading'}
-                onPress={save}
-                accessibilityHint="Menyimpan hasil ke riwayat, tanpa foto"
+                onPress={compare}
+                accessibilityHint="Membandingkan warna ini dengan benda lain"
                 style={styles.flex}
               />
             </View>
-            <Button label="Pindai lagi" icon="scan" onPress={rescan} />
+            {source === 'gallery' ? (
+              <Button label="Pilih gambar lain" icon="images-outline" onPress={pickAnother} />
+            ) : (
+              <Button label="Pindai lagi" icon="scan" onPress={rescan} />
+            )}
           </>
         ) : scanState.kind === 'error' ? (
           <View style={styles.row}>
@@ -265,13 +318,20 @@ export default function ResultScreen() {
             accessibilityLiveRegion="polite"
             accessibilityLabel={`Warna terukur: ${color.color_name}. Kelompok warna ${color.family}.${objectName ? ` Objek: ${objectName}.` : ''}`}
           >
-            <Text style={type.label}>Warna terukur</Text>
+            <Text style={type.label}>{source === 'gallery' ? 'Warna terukur dari gambar' : 'Warna terukur'}</Text>
             <Text style={styles.colorName}>{color.color_name}</Text>
             <Text style={type.bodySecondary}>
               Kelompok warna {color.family}
               {objectName ? ` · ${objectName}` : ''}
             </Text>
           </View>
+
+          {source === 'gallery' ? (
+            <View style={styles.digitalNote}>
+              <Ionicons name="image-outline" size={20} color={colors.ink} />
+              <Text style={[type.caption, styles.flex]}>{DIGITAL_IMAGE_NOTE}</Text>
+            </View>
+          ) : null}
 
           {color.quality.level !== 'good' ? (
             <View style={styles.warning} accessible accessibilityLiveRegion="polite">
@@ -281,7 +341,21 @@ export default function ResultScreen() {
                   {warning.message}
                 </Text>
               ))}
-              <Text style={type.caption}>Ketuk “Pindai lagi” untuk memotret ulang dengan cahaya yang lebih baik.</Text>
+              <Text style={type.caption}>
+                {source === 'gallery'
+                  ? 'Ketuk “Pilih gambar lain” untuk memilih gambar atau bagian warna yang lain.'
+                  : 'Ketuk “Pindai lagi” untuk memotret ulang.'}
+              </Text>
+            </View>
+          ) : null}
+
+          {dnaStatement ? (
+            <View style={styles.dnaNote} accessible accessibilityLabel={`Catatan pribadimu. ${dnaStatement}`}>
+              <Ionicons name="person-circle-outline" size={22} color={colors.ink} />
+              <View style={styles.flex}>
+                <Text style={type.label}>Catatan pribadimu</Text>
+                <Text style={type.body}>{dnaStatement}</Text>
+              </View>
             </View>
           ) : null}
 
@@ -338,6 +412,29 @@ export default function ResultScreen() {
             )}
           </View>
 
+          {color.quality.level !== 'poor' ? (
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => router.push({ pathname: '/dna-pair', params: { a: color.color_id, source: 'scan_feedback' } })}
+              style={styles.dnaLink}
+            >
+              <Text style={[type.body, type.strong, styles.underline]}>Sering tertukar dengan warna lain? Tandai di My Color DNA</Text>
+            </Pressable>
+          ) : null}
+
+          <View style={styles.actions}>
+            <Button label="Simpan ke koleksi" icon="albums-outline" variant="dark" onPress={saveToCollection} />
+            <Button
+              label={saved ? 'Tersimpan di riwayat' : 'Simpan ke riwayat'}
+              icon={saved ? 'checkmark' : 'time-outline'}
+              variant="ghost"
+              disabled={saved || explainState.kind === 'loading'}
+              onPress={save}
+              accessibilityHint="Menyimpan nama warna dan penjelasan ke riwayat, tanpa foto"
+            />
+            {source === 'gallery' ? <Button label="Pindai dengan kamera" icon="scan" variant="ghost" onPress={rescan} /> : null}
+          </View>
+
           <View>
             <Pressable
               accessibilityRole="button"
@@ -362,10 +459,12 @@ export default function ResultScreen() {
             ) : null}
           </View>
 
-          <Text style={type.caption}>
-            Warna dari kamera dipengaruhi pencahayaan dan bisa sedikit berbeda dari warna asli benda. Nama warna adalah
-            perkiraan terdekat.
-          </Text>
+          {source === 'camera' ? (
+            <Text style={type.caption}>
+              Warna dari kamera dipengaruhi pencahayaan dan bisa sedikit berbeda dari warna asli benda. Nama warna adalah
+              perkiraan terdekat.
+            </Text>
+          ) : null}
           {speechNote ? <Text style={type.caption}>{speechNote}</Text> : null}
         </Animated.View>
       ) : null}
@@ -423,6 +522,11 @@ const styles = StyleSheet.create({
     borderColor: colors.canvas,
   },
   result: { gap: spacing.lg },
+  actions: { gap: spacing.xs },
+  dnaNote: { flexDirection: 'row', gap: spacing.ms, padding: spacing.md, borderRadius: radius.lg, backgroundColor: colors.surface },
+  dnaLink: { minHeight: MIN_TOUCH, justifyContent: 'center' },
+  underline: { textDecorationLine: 'underline' },
+  digitalNote: { flexDirection: 'row', gap: spacing.sm, padding: spacing.md, borderRadius: radius.lg, backgroundColor: colors.surface },
   loading: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   errorBox: {
     flexDirection: 'row',

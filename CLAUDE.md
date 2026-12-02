@@ -8,6 +8,17 @@ Since v0.2 the app is **standalone and fully offline**: Color Engine and AI both
 The FastAPI backend is no longer a runtime dependency; it remains as the reference implementation
 and parity oracle for the Color Engine.
 
+## Development workflow (token-efficient; never at the cost of correctness, accessibility or security)
+- Follow Ponytail Full mode. Reuse existing implementations before adding abstractions; no unrelated refactoring.
+- Read only files relevant to the task. Search for the symbol first (`grep`), then read just that range. Don't rescan
+  the repo, and don't re-read docs that haven't changed this session.
+- Edit with targeted edits, not full-file rewrites. Don't install dependencies unless needed (`npx expo install`).
+- No subagents or parallel agents unless the task truly needs them.
+- Run the targeted test while implementing; run `npm test`, `npm run typecheck` and `npx expo-doctor` at feature milestones.
+- Keep terminal and build output short (`| tail`, `grep` for errors), but never hide an actionable error.
+- Preserve existing functionality and stored data. Never clear AsyncStorage or uninstall the app to "simplify" a test.
+- Update `PROGRESS.md` with a one-line status per feature. Final replies are concise and don't restate the request.
+
 ## Non-negotiable constraints
 - All AI runs on the device: llama.rn (llama.cpp) + Qwen3-VL 2B Instruct GGUF (Q4_K_M) with its
   Q8_0 vision projector, pinned to a Hugging Face revision with SHA-256 checks (`mobile/constants/model.ts`).
@@ -27,7 +38,8 @@ and parity oracle for the Color Engine.
 - Screening is a labelled demonstration. Never classify users from it, never claim clinical accuracy.
   The disclaimer text in `mobile/constants/profiles.ts` is required verbatim.
 - No fabricated confidence percentages; use quality levels `good | uncertain | poor`.
-- Do not store captured images permanently. History stores metadata only. Resized AI copies are deleted.
+- Do not store captured images permanently, except a thumbnail when the user explicitly taps "Simpan ke koleksi"
+  (app-private `files/objects`, deleted with the object). History stores metadata only. Resized AI copies are deleted.
 - Deleting the model must not touch profile or history.
 - Reuse model files instead of re-downloading (auto-detect, "Pasang dari file di ponsel", keep data on
   uninstall); imported files pass the same pinned SHA-256 check as downloads.
@@ -48,16 +60,12 @@ and parity oracle for the Color Engine.
   `backend/tools/export_parity_fixtures.py` regenerates the parity fixtures.
 - `docs/` product scope, architecture, API spec (legacy backend), test report. `PROGRESS.md` tracks phases.
 
-## UI (v2 Phase 1, `docs/PHASE_1_UI_UX_REVAMP.md`)
-- All colors, spacing, radius and type come from `mobile/constants/theme.ts`. Don't hard-code new
-  colors. Text on yellow (`primary`) is always `ink`. State is never shown by color alone (icon + text).
-- Fonts: `fontFamily: 'Manrope' | 'Inter'` + `fontWeight`. They are native Android font families
-  from the `expo-font` plugin in `app.json` (TTFs in `assets/fonts`), so changing them needs a
-  native rebuild. Use `type.*` styles rather than raw `fontWeight`.
-- Tabs live in `app/(tabs)/` (home, history, settings = "Profil") with `components/TabBar.tsx`.
-  "Pindai" pushes `/scanner` on the root stack. Full-screen flows stay on the root stack.
-- The scanner guide is drawn on the same `box` that `boxToRoi` maps; never size it separately.
-- Illustrations are compositions rendered from `docs/design/illustrations.html` (headless Chrome → WebP).
+## Phase rules (details live in the phase docs; read them only when touching that area)
+- UI, fonts, tabs, branding, illustrations: `docs/PHASE_1_UI_UX_REVAMP.md` → "Rules for future changes".
+  Core: all styling comes from `mobile/constants/theme.ts`; state is never color alone; the scanner guide uses the same `box` as `boxToRoi`.
+- Compare, Koleksi, gallery inspector: `docs/PHASE_2_CORE_EXPANSION.md` → "Rules for future changes".
+  Core: comparison is deterministic (no AI); saved measurements are immutable; library writes keep a recovery copy.
+- My Color DNA (`services/colorDna.ts` rules, `services/dna.ts` storage): only user-confirmed pairs; never infer severity or diagnose; context sent to Qwen is limited to pairs for the measured color's exact palette id.
 
 ## Commands (Windows, PowerShell)
 - Mobile tests: `cd mobile; npm test` · typecheck: `npm run typecheck`
@@ -68,6 +76,7 @@ and parity oracle for the Color Engine.
 - Add Expo packages with `npx expo install <pkg>` (SDK-compatible versions), never plain npm install.
 
 ## Commands (macOS dev machine, zsh)
+- Release APK: see README "Build the APK on a Mac" (bump `version`/`android.versionCode` in `app.json` first).
 - `export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home" ANDROID_HOME=~/Library/Android/sdk`
 - Run on emulator/phone: `cd mobile && npx expo run:android` (arm64 AVD `Berwarna_API36`; Metro on 8081).
 - Model files for dev live in `~/BerwarnaModels` (outside the repo); `mobile/push-model.sh` copies them to

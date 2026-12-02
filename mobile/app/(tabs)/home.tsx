@@ -1,10 +1,10 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useRouter } from 'expo-router';
+import type { ComponentProps } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
-import { HistoryRow } from '@/components/HistoryRow';
+import { CollectionCard } from '@/components/CollectionCard';
 import { Illustration } from '@/components/Illustration';
 import { useProfile } from '@/components/ProfileProvider';
 import { Screen } from '@/components/Screen';
@@ -12,20 +12,23 @@ import { Wordmark } from '@/components/Wordmark';
 import { PROFILES } from '@/constants/profiles';
 import { colors, MIN_TOUCH, radius, spacing, type } from '@/constants/theme';
 import { statusLabel, useModelState } from '@/services/modelManager';
-import { getHistory } from '@/services/storage';
-import type { HistoryItem } from '@/types';
+import { useLibrary } from '@/services/library';
+import { startCompare } from '@/services/session';
 
 export default function HomeScreen() {
   const router = useRouter();
   const { profile } = useProfile();
-  const [history, setHistory] = useState<HistoryItem[]>([]);
   const model = useModelState();
-
-  useFocusEffect(
-    useCallback(() => {
-      getHistory().then(setHistory).catch(() => setHistory([]));
-    }, []),
-  );
+  const library = useLibrary();
+  // Newest collections first, at most two cards; "Semua benda" when there are none yet.
+  const previews = library
+    ? library.collections.length > 0
+      ? [...library.collections]
+          .reverse()
+          .slice(0, 2)
+          .map((c) => ({ id: c.id, name: c.name, items: library.objects.filter((o) => o.collectionId === c.id) }))
+      : [{ id: 'all', name: 'Semua benda', items: library.objects }]
+    : [];
 
   const profileInfo = PROFILES[profile];
   const aiReady = model.status === 'ready';
@@ -33,7 +36,7 @@ export default function HomeScreen() {
   return (
     <Screen edges={['top', 'left', 'right']}>
       <View style={styles.header}>
-        <Wordmark size={26} />
+        <Wordmark />
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={`Profil penglihatan warna: ${profileInfo.shortLabel}. Ketuk untuk mengubah.`}
@@ -66,21 +69,48 @@ export default function HomeScreen() {
         />
       </View>
 
+      <View style={styles.shortcuts}>
+        <Shortcut
+          title="Bandingkan"
+          subtitle="Cek dua warna"
+          accent={colors.lavender}
+          layers={[colors.sky, colors.peach]}
+          onPress={() => {
+            startCompare();
+            router.push('/compare');
+          }}
+        />
+        <Shortcut
+          title="Dari galeri"
+          subtitle="Periksa gambar"
+          accent={colors.sage}
+          layers={[colors.primary, colors.lavender]}
+          icon="image-outline"
+          onPress={() => router.push('/inspect')}
+        />
+      </View>
+
       <View style={styles.section}>
         <View style={styles.sectionHeader}>
           <Text style={type.section} accessibilityRole="header">
-            Terakhir dipindai
+            Koleksi warnamu
           </Text>
-          {history.length > 0 ? (
-            <Pressable accessibilityRole="button" accessibilityLabel="Lihat semua riwayat" onPress={() => router.navigate('/history')} style={styles.linkButton}>
+          {library && library.objects.length + library.collections.length > 0 ? (
+            <Pressable accessibilityRole="button" accessibilityLabel="Lihat semua koleksi" onPress={() => router.navigate({ pathname: '/library', params: { view: 'collections' } })} style={styles.linkButton}>
               <Text style={styles.link}>Lihat semua</Text>
             </Pressable>
           ) : null}
         </View>
-        {history.length > 0 ? (
+        {library && library.objects.length + library.collections.length > 0 ? (
           <View style={styles.list}>
-            {history.slice(0, 3).map((item) => (
-              <HistoryRow key={item.id} item={item} compact />
+            {previews.map((entry, i) => (
+              <CollectionCard
+                key={entry.id}
+                name={entry.name}
+                items={entry.items}
+                accent={[colors.lavender, colors.sage][i % 2]!}
+                onPress={() => router.push(`/collection/${entry.id}`)}
+              />
             ))}
           </View>
         ) : (
@@ -91,8 +121,8 @@ export default function HomeScreen() {
               <View style={[styles.emptySwatch, { backgroundColor: colors.sage }]} />
             </View>
             <View style={styles.flex}>
-              <Text style={type.heading}>Belum ada warna yang dipindai.</Text>
-              <Text style={type.caption}>Mulai kenali warna benda di sekitarmu.</Text>
+              <Text style={type.heading}>Belum ada benda tersimpan.</Text>
+              <Text style={type.caption}>Setelah memindai, ketuk “Simpan ke koleksi” untuk mengingat warnanya.</Text>
             </View>
           </View>
         )}
@@ -127,6 +157,43 @@ export default function HomeScreen() {
   );
 }
 
+/** Secondary feature tile: a pastel block with a small layered-swatch composition, not a lone icon. */
+function Shortcut({
+  title,
+  subtitle,
+  accent,
+  layers,
+  icon = 'git-compare-outline',
+  onPress,
+}: {
+  title: string;
+  subtitle: string;
+  accent: string;
+  layers: [string, string];
+  icon?: ComponentProps<typeof Ionicons>['name'];
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${title}. ${subtitle}`}
+      onPress={onPress}
+      style={({ pressed }) => [styles.shortcut, { backgroundColor: accent }, pressed && styles.pressed]}
+    >
+      <View style={styles.layers} importantForAccessibility="no-hide-descendants">
+        <View style={[styles.layer, { backgroundColor: layers[0], transform: [{ rotate: '-10deg' }] }]} />
+        <View style={[styles.layer, styles.layerFront, { backgroundColor: layers[1] }]}>
+          <Ionicons name={icon} size={18} color={colors.ink} />
+        </View>
+      </View>
+      <View>
+        <Text style={type.heading}>{title}</Text>
+        <Text style={[type.caption, { color: colors.ink }]}>{subtitle}</Text>
+      </View>
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.md },
   profileChip: {
@@ -154,7 +221,12 @@ const styles = StyleSheet.create({
   heroTitle: { color: colors.primaryText, maxWidth: 300 },
   section: { gap: spacing.md, marginTop: spacing.sm },
   sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  list: { gap: spacing.md },
+  list: { gap: spacing.ms },
+  shortcuts: { flexDirection: 'row', gap: spacing.ms },
+  shortcut: { flex: 1, minHeight: 132, padding: spacing.md, borderRadius: radius.lg, justifyContent: 'space-between', gap: spacing.md },
+  layers: { width: 64, height: 44 },
+  layer: { position: 'absolute', left: 0, top: 2, width: 40, height: 40, borderRadius: radius.sm, borderWidth: 2, borderColor: 'rgba(255,255,255,0.7)', opacity: 0.85 },
+  layerFront: { left: 20, top: 4, opacity: 0.95, alignItems: 'center', justifyContent: 'center', boxShadow: '0 6px 14px -6px rgba(25,25,25,0.35)' },
   linkButton: { minHeight: MIN_TOUCH, justifyContent: 'center', paddingLeft: spacing.sm },
   link: { ...type.body, ...type.strong, textDecorationLine: 'underline' },
   empty: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },

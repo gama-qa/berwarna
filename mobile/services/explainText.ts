@@ -32,7 +32,8 @@ Write for an everyday user: do not mention the Color Engine, measurements, HEX c
 Return JSON with these fields, all text in Indonesian:
 - "object_name": short Indonesian name of the object (e.g. "Tas", "Kaus"), or null if unclear.
 - "explanation": one short sentence that says the object is estimated to be the color given in the user message. Use exactly that color name.
-- "personalized_note": one or two short sentences on how this color may be hard to tell apart for the user's profile, using "commonly_confused_with_for_this_profile"; mention that experiences differ. null if the profile has no known color vision deficiency.
+- "personalized_note": one or two short sentences on how this color may be hard to tell apart for the user's profile, using "commonly_confused_with_for_this_profile"; mention that experiences differ. null if the profile has no known color vision deficiency, unless "user_reported_difficult_with" is present.
+  If "user_reported_difficult_with" is present, the user themself said those colors are hard to tell apart from this color: add one short sentence that names only those colors. Never claim other difficulties.
 - "recommendation": one short sentence suggesting a rescan if "image_quality" is not "good", otherwise null.`;
 
 // Everything static lives in SYSTEM_PROMPT on purpose: it is the identical prefix of every request,
@@ -138,7 +139,8 @@ export function fallbackTexts(color: ColorResult, profile: ProfileType, objectNa
   return { explanation, personalizedNote: note, recommendation };
 }
 
-export function buildUserPrompt(color: ColorResult, profile: ProfileType): string {
+/** `difficultWith`: names of colors the user explicitly reported as hard to tell apart from this one (My Color DNA). */
+export function buildUserPrompt(color: ColorResult, profile: ProfileType, difficultWith: string[] = []): string {
   const facts = {
     measured_color_name: color.color_name,
     measured_hex: color.measured_hex,
@@ -147,10 +149,14 @@ export function buildUserPrompt(color: ColorResult, profile: ProfileType): strin
     quality_warnings: color.quality.warnings.map((w) => w.message),
     user_profile: PROFILE_DESCRIPTIONS_ID[profile],
     commonly_confused_with_for_this_profile: confusionsFor(profile, color.family),
+    ...(difficultWith.length ? { user_reported_difficult_with: difficultWith } : {}),
   };
   return [
     `Color Engine result: ${JSON.stringify(facts)}`,
     `The "explanation" must say the object is estimated to be "${color.color_name.toLowerCase()}".`,
+    ...(difficultWith.length
+      ? [`The "personalized_note" must say the user reported that "${color.color_name}" is hard to tell apart from ${difficultWith.map((n) => `"${n}"`).join(' and ')}.`]
+      : []),
   ].join('\n');
 }
 
@@ -189,14 +195,19 @@ export function colorMentionPattern(colorName: string): string {
  *   vision deficiency profile, no rescan advice for a good photo), so the model doesn't spend time
  *   generating text that would be discarded anyway.
  */
-export function outputSchemaFor(color: ColorResult, profile: ProfileType) {
+export function outputSchemaFor(color: ColorResult, profile: ProfileType, difficultWith: string[] = []) {
   const nullOnly = { type: 'null' } as const;
   return {
     ...OUTPUT_JSON_SCHEMA,
     properties: {
       ...OUTPUT_JSON_SCHEMA.properties,
       explanation: { type: 'string', pattern: colorMentionPattern(color.color_name) },
-      personalized_note: profile === 'normal' ? nullOnly : OUTPUT_JSON_SCHEMA.properties.personalized_note,
+      // With a user-reported difficulty the note is required and must name that color (same grammar trick as the explanation).
+      personalized_note: difficultWith.length
+        ? { type: 'string', pattern: colorMentionPattern(difficultWith[0]!) }
+        : profile === 'normal'
+          ? nullOnly
+          : OUTPUT_JSON_SCHEMA.properties.personalized_note,
       recommendation: color.quality.level === 'good' ? nullOnly : OUTPUT_JSON_SCHEMA.properties.recommendation,
     },
   };

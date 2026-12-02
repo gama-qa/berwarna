@@ -13,7 +13,7 @@ const GLOW = require('../assets/illustrations/splash-glow.webp');
 
 /**
  * Routes to the right first screen. No artificial delay: it stays only as long as the stored state
- * takes to read. The wordmark (size 42) sits where the native splash image (200 dp) does.
+ * takes to read. The wordmark (180 dp) sits where the native splash image does.
  */
 export default function SplashScreen() {
   const router = useRouter();
@@ -48,7 +48,7 @@ export default function SplashScreen() {
 
   return (
     <View style={styles.container}>
-      <Wordmark size={42} />
+      <Wordmark width={180} />
       <Animated.View pointerEvents="none" style={[styles.glow, { opacity: glow }]}>
         <Image source={GLOW} style={styles.glowImage} resizeMode="stretch" accessible={false} />
       </Animated.View>
