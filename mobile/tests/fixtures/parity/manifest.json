@@ -194,7 +194,7 @@
     }
    ],
    "quality": {
-    "level": "poor",
+    "level": "uncertain",
     "mean_lightness": 14.49,
     "dark_fraction": 1.0,
     "overexposed_fraction": 0.0,
@@ -202,7 +202,7 @@
     "warnings": [
      {
       "code": "too_dark",
-      "message": "Pencahayaan terlalu gelap. Coba pindai ulang di tempat yang lebih terang."
+      "message": "Area ini sangat gelap. Kalau bendanya memang hitam, hasilnya benar; kalau karena kurang cahaya, coba pindai ulang di tempat yang lebih terang."
      },
      {
       "code": "small_region",
@@ -991,7 +991,7 @@
     }
    ],
    "quality": {
-    "level": "poor",
+    "level": "uncertain",
     "mean_lightness": 5.66,
     "dark_fraction": 1.0,
     "overexposed_fraction": 0.0,
@@ -999,7 +999,7 @@
     "warnings": [
      {
       "code": "too_dark",
-      "message": "Pencahayaan terlalu gelap. Coba pindai ulang di tempat yang lebih terang."
+      "message": "Area ini sangat gelap. Kalau bendanya memang hitam, hasilnya benar; kalau karena kurang cahaya, coba pindai ulang di tempat yang lebih terang."
      }
     ]
    },
@@ -1064,7 +1064,7 @@
     }
    ],
    "quality": {
-    "level": "poor",
+    "level": "uncertain",
     "mean_lightness": 85.37,
     "dark_fraction": 0.0,
     "overexposed_fraction": 1.0,
@@ -1072,7 +1072,7 @@
     "warnings": [
      {
       "code": "overexposed_heavy",
-      "message": "Area target terlalu terang atau memantulkan cahaya. Hindari pantulan lampu, lalu pindai ulang."
+      "message": "Area target sangat terang. Bisa jadi bendanya memang putih, bisa juga pantulan cahaya. Hindari pantulan lampu, lalu pindai ulang bila ragu."
      }
     ]
    },
@@ -1093,47 +1093,47 @@
   "file": "mixed_stripes.png",
   "roi": null,
   "expected": {
-   "color_name": "Cokelat karamel",
-   "color_name_en": "Caramel",
-   "color_id": "cokelat_karamel",
-   "family": "cokelat",
-   "measured_hex": "#A35728",
+   "color_name": "Merah",
+   "color_name_en": "Red",
+   "color_id": "merah",
+   "family": "merah",
+   "measured_hex": "#E61E1E",
    "measured_rgb": [
-    163,
-    87,
-    40
+    230,
+    30,
+    30
    ],
    "measured_lab": [
-    45.3,
-    27.59,
-    39.99
+    49.31,
+    71.08,
+    52.76
    ],
-   "reference_hex": "#AF6E3D",
-   "delta_e": 7.97,
+   "reference_hex": "#D32F2F",
+   "delta_e": 4.52,
    "alternatives": [
     {
-     "id": "oranye_tua",
-     "name_id": "Oranye tua",
-     "name_en": "Dark orange",
-     "hex": "#C75B12",
-     "family": "oranye",
-     "delta_e": 8.28
+     "id": "merah_terang",
+     "name_id": "Merah terang",
+     "name_en": "Bright red",
+     "hex": "#FF2A2A",
+     "family": "merah",
+     "delta_e": 5.88
     },
     {
-     "id": "terakota",
-     "name_id": "Terakota",
-     "name_en": "Terracotta",
-     "hex": "#C4643B",
-     "family": "oranye",
-     "delta_e": 8.88
+     "id": "merah_crimson",
+     "name_id": "Merah crimson",
+     "name_en": "Crimson",
+     "hex": "#DC143C",
+     "family": "merah",
+     "delta_e": 8.73
     },
     {
-     "id": "cokelat",
-     "name_id": "Cokelat",
-     "name_en": "Brown",
-     "hex": "#7B4A2A",
-     "family": "cokelat",
-     "delta_e": 9.7
+     "id": "merah_bata",
+     "name_id": "Merah bata",
+     "name_en": "Brick red",
+     "hex": "#B5452E",
+     "family": "merah",
+     "delta_e": 8.85
     }
    ],
    "quality": {

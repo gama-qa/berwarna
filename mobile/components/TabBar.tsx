@@ -51,8 +51,8 @@ export function TabBar({ state, emitter, navigateToTab, insets }: BottomTabBarPr
       key="scan"
       accessibilityRole="button"
       accessibilityLabel="Pindai warna"
-      accessibilityHint="Membuka kamera"
-      onPress={() => router.push('/scanner')}
+      accessibilityHint="Membuka kamera untuk memotret benda"
+      onPress={() => router.push('/object-scan')}
       style={({ pressed }) => [styles.item, pressed && styles.pressed]}
     >
       <View style={styles.scanIcon}>

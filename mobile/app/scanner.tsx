@@ -41,7 +41,7 @@ export default function ScannerScreen() {
   const router = useRouter();
   const navigation = useNavigation();
   // ?target=a|b: measure for Color Compare and go back, instead of opening the result screen.
-  // ?switched=1: arrived from Live Scan, whose camera session is still closing (see CAMERA_HANDOVER_MS).
+  // ?switched=1: arrived from Pindai Objek, whose camera session is still closing (see CAMERA_HANDOVER_MS).
   const { target, switched } = useLocalSearchParams<{ target?: string; switched?: string }>();
   const { profile } = useProfile();
   const [permission, requestPermission] = useCameraPermissions();
@@ -186,7 +186,7 @@ export default function ScannerScreen() {
           <Ionicons name="close" size={26} color="#FFFFFF" />
         </Pressable>
         <Text style={styles.topTitle} accessibilityRole="header">
-          {photo ? 'Pilih area warna' : 'Pindai warna'}
+          {photo ? 'Pilih area warna' : 'Pindai presisi'}
         </Text>
         {!photo ? (
           <Pressable
@@ -202,7 +202,7 @@ export default function ScannerScreen() {
           <View style={styles.roundPlaceholder} />
         )}
       </View>
-      {!photo && !isCompareSlot(target) ? <ScanModeSwitch mode="focus" /> : null}
+      {!photo && !isCompareSlot(target) ? <ScanModeSwitch mode="precise" /> : null}
 
       <View style={styles.viewport} onLayout={onLayout}>
         {photo ? (

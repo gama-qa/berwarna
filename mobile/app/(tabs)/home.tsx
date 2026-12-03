@@ -75,8 +75,8 @@ export default function HomeScreen() {
           label="Pindai warna"
           icon="scan"
           variant="dark"
-          onPress={() => router.push('/scanner')}
-          accessibilityHint="Membuka kamera untuk memindai warna benda"
+          onPress={() => router.push('/object-scan')}
+          accessibilityHint="Membuka kamera untuk memotret satu benda, lalu AI menjelaskan warnanya"
         />
       </View>
 

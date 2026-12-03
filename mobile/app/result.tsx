@@ -5,6 +5,7 @@ import { ActivityIndicator, Animated, Image, Pressable, StyleSheet, Text, View, 
 
 import { Button } from '@/components/Button';
 import { useProfile } from '@/components/ProfileProvider';
+import { SurfaceEstimateCard } from '@/components/SurfaceEstimateCard';
 import { QualityBadge } from '@/components/QualityBadge';
 import { Screen } from '@/components/Screen';
 import { useReducedMotion } from '@/components/useReducedMotion';
@@ -69,7 +70,7 @@ export default function ResultScreen() {
       try {
         // Let the loading state render before the (synchronous) color math runs.
         await new Promise((resolve) => setTimeout(resolve, 16));
-        scan = await measureColor(photo, profile);
+        scan = await measureColor(photo, profile, true);
       } catch (error) {
         if (controller.signal.aborted) return;
         setScanState({
@@ -348,6 +349,8 @@ export default function ResultScreen() {
               </Text>
             </View>
           ) : null}
+
+          {scanState.kind === 'done' ? <SurfaceEstimateCard recognition={scanState.scan.recognition} /> : null}
 
           {dnaStatement ? (
             <View style={styles.dnaNote} accessible accessibilityLabel={`Catatan pribadimu. ${dnaStatement}`}>

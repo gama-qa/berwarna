@@ -413,15 +413,24 @@ class AIEngine:
             "messages": [{"role": "system", "content": system}, user],
         }
         async with self._lock:
-            response = await self._client.post("/api/chat", json=payload, timeout=self.settings.ollama_timeout_seconds)
+            content = await self._chat_content(payload)
+            if not content.strip():
+                # Reasoning builds (e.g. qwen3-vl:2b in Ollama) can spend the whole token budget thinking and return empty text
+                # even with think=false. Retry once with an empty think block already closed, which skips the reasoning.
+                payload["messages"] = [*payload["messages"], {"role": "assistant", "content": "<think>\n\n</think>\n\n"}]
+                content = await self._chat_content(payload)
+        if not content.strip():
+            raise ValueError("model returned no answer text")
+        return content
+
+    async def _chat_content(self, payload: dict) -> str:
+        response = await self._client.post("/api/chat", json=payload, timeout=self.settings.ollama_timeout_seconds)
         response.raise_for_status()
         try:
             content = response.json()["message"]["content"]
         except (KeyError, TypeError, ValueError) as exc:
             raise ValueError("unexpected Ollama response shape") from exc
-        if not isinstance(content, str) or not content.strip():
-            raise ValueError("model returned no answer text")
-        return content
+        return content if isinstance(content, str) else ""
 
     def _fallback(
         self, color: ColorResult, profile: ProfileType, *, reason: str, started: float

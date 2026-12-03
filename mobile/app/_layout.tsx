@@ -29,7 +29,7 @@ export default function RootLayout() {
         }}
       >
         <Stack.Screen name="scanner" options={{ animation: 'slide_from_bottom', contentStyle: { backgroundColor: colors.camera } }} />
-        <Stack.Screen name="live" options={{ animation: 'fade', contentStyle: { backgroundColor: colors.camera } }} />
+        <Stack.Screen name="object-scan" options={{ animation: 'fade', contentStyle: { backgroundColor: colors.camera } }} />
       </Stack>
       <AiSourceModal />
     </ProfileProvider>

@@ -104,9 +104,11 @@ def test_robust_statistics_ignore_small_specks(engine: ColorEngine) -> None:
     assert result.color_id == "hijau_olive"
 
 
-def test_dark_scene_is_poor_quality(engine: ColorEngine) -> None:
+def test_dark_scene_is_uncertain_not_poor(engine: ColorEngine) -> None:
+    # Phase 3I.2: dark pixels cannot prove bad light (a black object is valid), so the color is named but uncertain.
     result = engine.analyze_image(solid((6, 6, 6)), FULL)
-    assert result.quality.level == QualityLevel.poor
+    assert result.quality.level == QualityLevel.uncertain
+    assert result.family == "hitam"
     assert "too_dark" in {w.code for w in result.quality.warnings}
 
 
@@ -118,10 +120,28 @@ def test_black_object_in_bright_scene_is_not_flagged_dark(engine: ColorEngine) -
     assert "too_dark" not in {w.code for w in result.quality.warnings}
 
 
-def test_overexposed_region_is_poor_quality(engine: ColorEngine) -> None:
+def test_overexposed_region_is_uncertain_not_poor(engine: ColorEngine) -> None:
+    # White object and glare look identical when every channel is clipped, so this is uncertain, not unusable.
     result = engine.analyze_image(solid((255, 255, 255)), FULL)
-    assert result.quality.level == QualityLevel.poor
+    assert result.quality.level == QualityLevel.uncertain
     assert "overexposed_heavy" in {w.code for w in result.quality.warnings}
+
+
+def test_saturated_primary_is_not_overexposed(engine: ColorEngine) -> None:
+    # One clipped channel is a valid saturated color (Phase 3I.2, CA-01), not glare.
+    result = engine.analyze_image(solid((255, 0, 0)), FULL)
+    assert result.quality.level == QualityLevel.good
+    assert result.measured_rgb == (255, 0, 0)
+
+
+def test_two_colors_never_average_into_an_absent_color(engine: ColorEngine) -> None:
+    # 62.5% red / 37.5% blue: the baseline returned an absent purple with 'good' (CA-02).
+    image = Image.new("RGB", (160, 160), (185, 54, 48))
+    image.paste(Image.new("RGB", (160, 60), (35, 79, 197)), (0, 50))
+    result = engine.analyze_image(image, FULL)
+    assert result.measured_rgb == (185, 54, 48)
+    assert result.quality.level == QualityLevel.uncertain
+    assert "mixed_colors" in {w.code for w in result.quality.warnings}
 
 
 def test_mixed_colors_are_flagged(engine: ColorEngine) -> None:
@@ -188,3 +208,17 @@ def test_webp_supported(engine: ColorEngine) -> None:
     buffer = io.BytesIO()
     solid((30, 99, 208)).save(buffer, format="WEBP", lossless=True)
     assert engine.analyze_bytes(buffer.getvalue(), FULL).color_id == "biru"
+
+
+def test_transparent_pixels_become_white_with_and_without_icc_profile() -> None:
+    # CA-05: converting the ICC profile first used to drop the alpha channel, exposing the hidden color.
+    from PIL import ImageCms
+
+    rgba = Image.new("RGBA", (32, 32), (0xD0, 0x22, 0x33, 0))
+    plain = io.BytesIO()
+    rgba.save(plain, format="PNG")
+    tagged = io.BytesIO()
+    rgba.save(tagged, format="PNG", icc_profile=ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes())
+    for data in (plain.getvalue(), tagged.getvalue()):
+        decoded = decode_image(data, 4_000_000)
+        assert decoded.getpixel((5, 5)) == (255, 255, 255)

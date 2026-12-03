@@ -43,7 +43,8 @@ export const ROI_ANALYSIS_MAX_SIDE = 160;
 export const SCENE_ANALYSIS_MAX_SIDE = 256;
 export const SCENE_TOO_DARK_L = 15.0;
 export const SCENE_DIM_L = 28.0;
-const CLIP_CHANNEL_U8 = 253; // 253/255 on the 0..1 scale
+/** A pixel counts as blown out only when ALL channels are >= 253/255 (saturated red 255,0,0 is a valid color, not glare). */
+const CLIP_CHANNEL_U8 = 253;
 export const OVEREXPOSED_POOR_FRACTION = 0.6;
 export const OVEREXPOSED_UNCERTAIN_FRACTION = 0.25;
 export const SPREAD_UNCERTAIN = 18.0;
@@ -51,14 +52,22 @@ export const SPREAD_POOR = 30.0;
 export const MIN_ROI_SIDE_PX = 16;
 export const FAR_FROM_REFERENCE_DE = 20.0;
 const INLIER_PERCENTILE = 70.0;
+/** Phase 3I.2: inliers never extend further than this (Lab distance) from the dominant color, so a second color cannot be averaged in. */
+export const CLUSTER_RADIUS = 15.0;
+/** Share of the ROI close to the measured color: below these the ROI has no clear dominant color. */
+export const SUPPORT_UNCERTAIN = 0.75;
+export const SUPPORT_POOR = 0.6;
+/** Noisy but single-colored ROIs spread wider than CLUSTER_RADIUS; support is measured within this many spreads. */
+export const SUPPORT_SPREAD_FACTOR = 2.5;
 
 export const DEFAULT_ROI: RegionOfInterest = { x: 0.35, y: 0.35, width: 0.3, height: 0.3 };
 
 export const WARNING_MESSAGES: Record<string, string> = {
-  too_dark: 'Pencahayaan terlalu gelap. Coba pindai ulang di tempat yang lebih terang.',
-  dim: 'Pencahayaan agak redup, sehingga warna bisa tampak lebih gelap dari aslinya.',
+  too_dark:
+    'Area ini sangat gelap. Kalau bendanya memang hitam, hasilnya benar; kalau karena kurang cahaya, coba pindai ulang di tempat yang lebih terang.',
+  dim: 'Area ini cukup gelap, jadi warnanya bisa tampak lebih gelap dari aslinya. Coba di tempat yang lebih terang untuk memastikan.',
   overexposed_heavy:
-    'Area target terlalu terang atau memantulkan cahaya. Hindari pantulan lampu, lalu pindai ulang.',
+    'Area target sangat terang. Bisa jadi bendanya memang putih, bisa juga pantulan cahaya. Hindari pantulan lampu, lalu pindai ulang bila ragu.',
   overexposed: 'Sebagian area target memantulkan cahaya, jadi hasil warna mungkin kurang tepat.',
   mixed_colors_heavy:
     'Area target berisi banyak warna berbeda. Arahkan kotak bidik ke satu bagian warna saja, lalu pindai ulang.',
@@ -367,20 +376,30 @@ const RANK: Record<QualityLevel, number> = { good: 0, uncertain: 1, poor: 2 };
 
 export function assessQuality(input: {
   sceneLightness: number;
+  /** Mean lightness of the target area; defaults to the scene's. */
+  roiLightness?: number;
   overexposedFraction: number;
   colorSpread: number;
+  /** Share of the target area close to the measured color (1 = one clear color); defaults to 1. */
+  support?: number;
   roiPx: [number, number];
   nearestDelta: number;
 }): { warnings: QualityWarning[]; level: QualityLevel } {
   const codes: [string, QualityLevel][] = [];
-  if (input.sceneLightness < SCENE_TOO_DARK_L) codes.push(['too_dark', 'poor']);
-  else if (input.sceneLightness < SCENE_DIM_L) codes.push(['dim', 'uncertain']);
+  // Darkness is only a warning when BOTH the target and the scene are dark: a dark object in a lit scene is just
+  // a dark object, and a lit target in a dark scene is measured fine. Dark pixels alone cannot prove bad light,
+  // so this is never 'poor' (a black object must still be named).
+  const lit = Math.max(input.sceneLightness, input.roiLightness ?? input.sceneLightness);
+  if (lit < SCENE_TOO_DARK_L) codes.push(['too_dark', 'uncertain']);
+  else if (lit < SCENE_DIM_L) codes.push(['dim', 'uncertain']);
 
-  if (input.overexposedFraction > OVEREXPOSED_POOR_FRACTION) codes.push(['overexposed_heavy', 'poor']);
+  // All-channel clipping cannot tell a white object from glare, so heavy clipping is uncertain, not unusable.
+  if (input.overexposedFraction > OVEREXPOSED_POOR_FRACTION) codes.push(['overexposed_heavy', 'uncertain']);
   else if (input.overexposedFraction > OVEREXPOSED_UNCERTAIN_FRACTION) codes.push(['overexposed', 'uncertain']);
 
-  if (input.colorSpread > SPREAD_POOR) codes.push(['mixed_colors_heavy', 'poor']);
-  else if (input.colorSpread > SPREAD_UNCERTAIN) codes.push(['mixed_colors', 'uncertain']);
+  const support = input.support ?? 1;
+  if (input.colorSpread > SPREAD_POOR || support < SUPPORT_POOR) codes.push(['mixed_colors_heavy', 'poor']);
+  else if (input.colorSpread > SPREAD_UNCERTAIN || support < SUPPORT_UNCERTAIN) codes.push(['mixed_colors', 'uncertain']);
 
   if (Math.min(...input.roiPx) < MIN_ROI_SIDE_PX) codes.push(['small_region', 'uncertain']);
   if (input.nearestDelta > FAR_FROM_REFERENCE_DE) codes.push(['no_close_reference', 'uncertain']);
@@ -413,15 +432,18 @@ export function analyzeImage(image: RgbImage, palette: Palette, roiInput?: Regio
   const clipped = new Uint8Array(n);
   let clippedCount = 0;
   let darkCount = 0;
+  let roiLightSum = 0;
   for (let i = 0; i < n; i++) {
     const p = i * 3;
-    const max = Math.max(roiImage.data[p]!, roiImage.data[p + 1]!, roiImage.data[p + 2]!);
-    if (max >= CLIP_CHANNEL_U8) {
+    const min = Math.min(roiImage.data[p]!, roiImage.data[p + 1]!, roiImage.data[p + 2]!);
+    if (min >= CLIP_CHANNEL_U8) {
       clipped[i] = 1;
       clippedCount++;
     }
     if (roiLab[p]! < SCENE_TOO_DARK_L) darkCount++;
+    roiLightSum += roiLab[p]!;
   }
+  const roiLightness = roiLightSum / n;
   const overexposedFraction = clippedCount / n;
   const darkFraction = darkCount / n;
 
@@ -438,13 +460,26 @@ export function analyzeImage(image: RgbImage, palette: Palette, roiInput?: Regio
     for (let k = 0; k < m; k++) channel[k] = roiLab[sampleIdx[k]! * 3 + c]!;
     medianLab.push(median(channel));
   }
-  const distances = new Float64Array(m);
-  for (let k = 0; k < m; k++) {
-    const p = sampleIdx[k]! * 3;
-    distances[k] = Math.hypot(roiLab[p]! - medianLab[0]!, roiLab[p + 1]! - medianLab[1]!, roiLab[p + 2]! - medianLab[2]!);
+  const distancesTo = (center: ArrayLike<number>) => {
+    const d = new Float64Array(m);
+    for (let k = 0; k < m; k++) {
+      const p = sampleIdx[k]! * 3;
+      d[k] = Math.hypot(roiLab[p]! - center[0]!, roiLab[p + 1]! - center[1]!, roiLab[p + 2]! - center[2]!);
+    }
+    return d;
+  };
+  let distances = distancesTo(medianLab);
+  let colorSpread = median(distances);
+  let threshold = Math.min(percentile(distances, INLIER_PERCENTILE), CLUSTER_RADIUS);
+  if (!distances.some((d) => d <= threshold)) {
+    // The median fell between two colors: re-center on the real pixel closest to it, never on an invented mix.
+    let nearestK = 0;
+    for (let k = 1; k < m; k++) if (distances[k]! < distances[nearestK]!) nearestK = k;
+    const p = sampleIdx[nearestK]! * 3;
+    distances = distancesTo([roiLab[p]!, roiLab[p + 1]!, roiLab[p + 2]!]);
+    colorSpread = median(distances);
+    threshold = CLUSTER_RADIUS;
   }
-  const colorSpread = median(distances);
-  const threshold = percentile(distances, INLIER_PERCENTILE);
   let sumR = 0;
   let sumG = 0;
   let sumB = 0;
@@ -462,6 +497,11 @@ export function analyzeImage(image: RgbImage, palette: Palette, roiInput?: Regio
     Math.min(255, Math.max(0, roundHalfEven((v / inliers) * 255))),
   ) as [number, number, number];
   const measuredLab = rgbU8ToLab(measuredRgb[0], measuredRgb[1], measuredRgb[2]);
+  const nearMeasured = distancesTo(measuredLab);
+  const supportRadius = Math.max(CLUSTER_RADIUS, SUPPORT_SPREAD_FACTOR * colorSpread);
+  let supported = 0;
+  for (let k = 0; k < m; k++) if (nearMeasured[k]! <= supportRadius) supported++;
+  const support = supported / m;
 
   // CIEDE2000 nearest reference colors.
   const deltas = palette.colors.map((_, i) => deltaE2000(measuredLab, palette.lab.subarray(i * 3, i * 3 + 3)));
@@ -484,8 +524,10 @@ export function analyzeImage(image: RgbImage, palette: Palette, roiInput?: Regio
 
   const { warnings, level } = assessQuality({
     sceneLightness,
+    roiLightness,
     overexposedFraction,
     colorSpread,
+    support,
     roiPx,
     nearestDelta,
   });

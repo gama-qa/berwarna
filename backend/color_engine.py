@@ -34,6 +34,7 @@ SCENE_ANALYSIS_MAX_SIDE = 256
 # Quality thresholds (CIELAB L* is 0..100).
 SCENE_TOO_DARK_L = 15.0
 SCENE_DIM_L = 28.0
+# A pixel counts as blown out only when ALL channels are >= 253/255 (saturated red 255,0,0 is a valid color, not glare).
 CLIP_CHANNEL_VALUE = 253 / 255
 OVEREXPOSED_POOR_FRACTION = 0.60
 OVEREXPOSED_UNCERTAIN_FRACTION = 0.25
@@ -42,15 +43,28 @@ SPREAD_POOR = 30.0
 MIN_ROI_SIDE_PX = 16
 FAR_FROM_REFERENCE_DE = 20.0
 INLIER_PERCENTILE = 70.0
+# Phase 3I.2: inliers never extend further than this (Lab distance) from the dominant color, so a second color
+# cannot be averaged in. SUPPORT_* = share of the ROI close to the measured color.
+CLUSTER_RADIUS = 15.0
+SUPPORT_UNCERTAIN = 0.75
+SUPPORT_POOR = 0.6
+# Noisy but single-colored ROIs spread wider than CLUSTER_RADIUS; support is measured within this many spreads.
+SUPPORT_SPREAD_FACTOR = 2.5
 
 DEFAULT_ROI = RegionOfInterest(x=0.35, y=0.35, width=0.30, height=0.30)
 
 WARNING_MESSAGES: dict[str, str] = {
-    "too_dark": "Pencahayaan terlalu gelap. Coba pindai ulang di tempat yang lebih terang.",
-    "dim": "Pencahayaan agak redup, sehingga warna bisa tampak lebih gelap dari aslinya.",
+    "too_dark": (
+        "Area ini sangat gelap. Kalau bendanya memang hitam, hasilnya benar; "
+        "kalau karena kurang cahaya, coba pindai ulang di tempat yang lebih terang."
+    ),
+    "dim": (
+        "Area ini cukup gelap, jadi warnanya bisa tampak lebih gelap dari aslinya. "
+        "Coba di tempat yang lebih terang untuk memastikan."
+    ),
     "overexposed_heavy": (
-        "Area target terlalu terang atau memantulkan cahaya. "
-        "Hindari pantulan lampu, lalu pindai ulang."
+        "Area target sangat terang. Bisa jadi bendanya memang putih, bisa juga pantulan cahaya. "
+        "Hindari pantulan lampu, lalu pindai ulang bila ragu."
     ),
     "overexposed": "Sebagian area target memantulkan cahaya, jadi hasil warna mungkin kurang tepat.",
     "mixed_colors_heavy": (
@@ -119,6 +133,13 @@ def decode_image(data: bytes, max_pixels: int) -> Image.Image:
     icc_profile = image.info.get("icc_profile")
     if image.mode not in ("RGB", "RGBA", "L", "LA", "P"):
         image = image.convert("RGB")
+    # Flatten transparency onto white BEFORE the ICC conversion: converting first dropped the alpha channel and
+    # turned fully transparent pixels into their hidden color (Phase 3I.2, CA-05).
+    if image.mode in ("RGBA", "LA", "P"):
+        rgba = image.convert("RGBA")
+        background = Image.new("RGB", rgba.size, (255, 255, 255))
+        background.paste(rgba, mask=rgba.split()[-1])
+        image = background
     if icc_profile:
         try:
             source_profile = ImageCms.ImageCmsProfile(io.BytesIO(icc_profile))
@@ -128,12 +149,6 @@ def decode_image(data: bytes, max_pixels: int) -> Image.Image:
             ) or image
         except (ImageCms.PyCMSError, OSError, ValueError):
             pass  # Assume sRGB when the embedded profile cannot be applied.
-
-    if image.mode in ("RGBA", "LA", "P"):
-        rgba = image.convert("RGBA")
-        background = Image.new("RGB", rgba.size, (255, 255, 255))
-        background.paste(rgba, mask=rgba.split()[-1])
-        image = background
     return image.convert("RGB")
 
 
@@ -180,9 +195,10 @@ class ColorEngine:
         scene_rgb = _downsample_to_float(image, SCENE_ANALYSIS_MAX_SIDE).reshape(-1, 3)
         scene_lightness = float(rgb2lab(scene_rgb.reshape(1, -1, 3))[..., 0].mean())
 
-        clipped = roi_rgb.max(axis=1) >= CLIP_CHANNEL_VALUE
+        clipped = roi_rgb.min(axis=1) >= CLIP_CHANNEL_VALUE
         overexposed_fraction = float(clipped.mean())
         dark_fraction = float((roi_lab[:, 0] < SCENE_TOO_DARK_L).mean())
+        roi_lightness = float(roi_lab[:, 0].mean())
 
         # Exclude clipped highlights when enough real pixels remain.
         usable = ~clipped if (~clipped).mean() >= 0.30 else np.ones(len(roi_rgb), dtype=bool)
@@ -193,12 +209,20 @@ class ColorEngine:
         median_lab = np.median(sample_lab, axis=0)
         distances = np.linalg.norm(sample_lab - median_lab, axis=1)
         color_spread = float(np.median(distances))
-        threshold = float(np.percentile(distances, INLIER_PERCENTILE))
+        threshold = min(float(np.percentile(distances, INLIER_PERCENTILE)), CLUSTER_RADIUS)
+        if not (distances <= threshold).any():
+            # The median fell between two colors: re-center on the real pixel closest to it, never on an invented mix.
+            nearest_pixel = sample_lab[int(np.argmin(distances))]
+            distances = np.linalg.norm(sample_lab - nearest_pixel, axis=1)
+            color_spread = float(np.median(distances))
+            threshold = CLUSTER_RADIUS
         inliers = distances <= threshold
         representative = sample_rgb[inliers].mean(axis=0)
         measured_rgb = tuple(int(v) for v in np.clip(np.round(representative * 255), 0, 255))
         measured_lab = rgb2lab(np.array(measured_rgb, dtype=np.float64).reshape(1, 1, 3) / 255.0)
         measured_lab_flat = measured_lab.reshape(3)
+        support_radius = max(CLUSTER_RADIUS, SUPPORT_SPREAD_FACTOR * color_spread)
+        support = float((np.linalg.norm(sample_lab - measured_lab_flat, axis=1) <= support_radius).mean())
 
         # CIEDE2000 nearest reference colors.
         delta = deltaE_ciede2000(
@@ -225,8 +249,10 @@ class ColorEngine:
 
         warnings, level = self._assess_quality(
             scene_lightness=scene_lightness,
+            roi_lightness=roi_lightness,
             overexposed_fraction=overexposed_fraction,
             color_spread=color_spread,
+            support=support,
             roi_px=roi_px,
             nearest_delta=nearest_delta,
         )
@@ -262,21 +288,28 @@ class ColorEngine:
         color_spread: float,
         roi_px: tuple[int, int],
         nearest_delta: float,
+        roi_lightness: float | None = None,
+        support: float = 1.0,
     ) -> tuple[list[QualityWarning], QualityLevel]:
         codes: list[tuple[str, QualityLevel]] = []
-        if scene_lightness < SCENE_TOO_DARK_L:
-            codes.append(("too_dark", QualityLevel.poor))
-        elif scene_lightness < SCENE_DIM_L:
+        # Darkness is only a warning when BOTH the target and the scene are dark: a dark object in a lit scene is
+        # just a dark object, and a lit target in a dark scene is measured fine. Dark pixels alone cannot prove
+        # bad light, so this is never poor (a black object must still be named).
+        lit = max(scene_lightness, scene_lightness if roi_lightness is None else roi_lightness)
+        if lit < SCENE_TOO_DARK_L:
+            codes.append(("too_dark", QualityLevel.uncertain))
+        elif lit < SCENE_DIM_L:
             codes.append(("dim", QualityLevel.uncertain))
 
+        # All-channel clipping cannot tell a white object from glare, so heavy clipping is uncertain, not unusable.
         if overexposed_fraction > OVEREXPOSED_POOR_FRACTION:
-            codes.append(("overexposed_heavy", QualityLevel.poor))
+            codes.append(("overexposed_heavy", QualityLevel.uncertain))
         elif overexposed_fraction > OVEREXPOSED_UNCERTAIN_FRACTION:
             codes.append(("overexposed", QualityLevel.uncertain))
 
-        if color_spread > SPREAD_POOR:
+        if color_spread > SPREAD_POOR or support < SUPPORT_POOR:
             codes.append(("mixed_colors_heavy", QualityLevel.poor))
-        elif color_spread > SPREAD_UNCERTAIN:
+        elif color_spread > SPREAD_UNCERTAIN or support < SUPPORT_UNCERTAIN:
             codes.append(("mixed_colors", QualityLevel.uncertain))
 
         if min(roi_px) < MIN_ROI_SIDE_PX:

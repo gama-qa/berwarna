@@ -188,12 +188,16 @@ test('mixed colors in the reticle are reported as uncertain/poor, not as a confi
   assert.ok(result.quality.warnings.some((w) => w.code.startsWith('mixed_colors')));
 });
 
-test('low light is poor and overexposure is not good', () => {
+test('a dark patch is named but uncertain (never hidden), and blown-out white is not good', () => {
   const dark = measure(sampleYuvPatch(makeFrame({ at: () => [12, 14, 12] }), { left: 0, top: 0, right: 64, bottom: 48 }, LIVE_PATCH));
-  assert.equal(dark.quality.level, 'poor');
-  assert.match(liveWarning(dark) ?? '', /Pencahayaan kurang baik/);
-  const glare = measure(sampleYuvPatch(makeFrame({ at: () => [255, 255, 250] }), { left: 0, top: 0, right: 64, bottom: 48 }, LIVE_PATCH));
-  assert.notEqual(glare.quality.level, 'good');
+  assert.equal(dark.quality.level, 'uncertain');
+  assert.match(liveWarning(dark) ?? '', /sangat gelap/);
+  const blown = measure(sampleYuvPatch(makeFrame({ at: () => [255, 255, 255] }), { left: 0, top: 0, right: 64, bottom: 48 }, LIVE_PATCH));
+  assert.equal(blown.quality.level, 'uncertain');
+  assert.equal(blown.quality.warnings[0]?.code, 'overexposed_heavy');
+  // near-white that is not clipped in every channel is a valid bright color, not glare
+  const cream = measure(sampleYuvPatch(makeFrame({ at: () => [255, 255, 240] }), { left: 0, top: 0, right: 64, bottom: 48 }, LIVE_PATCH));
+  assert.equal(cream.quality.level, 'good');
 });
 
 test('the live patch measurement equals the Color Engine on the same RGB pixels (no second implementation)', () => {
@@ -270,7 +274,7 @@ test('stabilizer: poor quality clears the name and warns; recovery needs fresh r
   const poor = s.push(reading(A, 'poor'), 500);
   assert.equal(poor.state, 'poor');
   assert.equal(poor.result, null);
-  assert.match(poor.warning ?? '', /Pencahayaan kurang baik/);
+  assert.ok(poor.warning);
   assert.equal(s.push(reading(A), 625).state, 'unavailable');
   assert.equal(s.push(reading(A), 750).state, 'live');
 });

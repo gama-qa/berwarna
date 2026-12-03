@@ -1,0 +1,220 @@
+{
+ "version": "4-v1",
+ "note": "Synthetic drawings, hand-labelled before any run; diagnostic only.",
+ "scenes": [
+  {
+   "id": "red-car-brown-desk",
+   "split": "dev",
+   "truth": {
+    "object": "mobil mainan",
+    "primary": [
+     "merah"
+    ],
+    "secondary": [
+     "hitam",
+     "putih"
+    ],
+    "background": "cokelat",
+    "note": "owner's reported case",
+    "extra": [
+     "abu-abu"
+    ]
+   }
+  },
+  {
+   "id": "dark-car-light-floor",
+   "split": "dev",
+   "truth": {
+    "object": "mobil mainan",
+    "primary": [
+     "hitam",
+     "biru"
+    ],
+    "secondary": [],
+    "background": "krem",
+    "extra": [
+     "abu-abu"
+    ]
+   }
+  },
+  {
+   "id": "khaki-garment-folds",
+   "split": "dev",
+   "truth": {
+    "object": "baju",
+    "primary": [
+     "krem",
+     "cokelat"
+    ],
+    "secondary": [],
+    "background": "putih",
+    "note": "khaki, accept krem/cokelat family words",
+    "extra": []
+   }
+  },
+  {
+   "id": "striped-shirt",
+   "split": "dev",
+   "truth": {
+    "object": "baju",
+    "primary": [
+     "biru",
+     "putih"
+    ],
+    "secondary": [
+     "putih",
+     "biru"
+    ],
+    "background": "abu-abu",
+    "multicolor": true,
+    "extra": []
+   }
+  },
+  {
+   "id": "small-ball-on-table",
+   "split": "dev",
+   "truth": {
+    "object": "bola",
+    "primary": [
+     "biru"
+    ],
+    "secondary": [],
+    "background": "putih",
+    "extra": []
+   }
+  },
+  {
+   "id": "silver-can-dark",
+   "split": "dev",
+   "truth": {
+    "object": "kaleng",
+    "primary": [
+     "abu-abu"
+    ],
+    "secondary": [],
+    "background": "hitam",
+    "extra": [
+     "putih"
+    ]
+   }
+  },
+  {
+   "id": "green-bottle-blue-cloth",
+   "split": "held-out",
+   "truth": {
+    "object": "botol",
+    "primary": [
+     "hijau"
+    ],
+    "secondary": [],
+    "background": "biru",
+    "extra": []
+   }
+  },
+  {
+   "id": "gray-mug-beige",
+   "split": "held-out",
+   "truth": {
+    "object": "cangkir",
+    "primary": [
+     "abu-abu"
+    ],
+    "secondary": [],
+    "background": "krem",
+    "extra": []
+   }
+  },
+  {
+   "id": "yellow-banana-white",
+   "split": "held-out",
+   "truth": {
+    "object": "pisang",
+    "primary": [
+     "kuning"
+    ],
+    "secondary": [
+     "cokelat"
+    ],
+    "background": "putih",
+    "extra": [
+     "cokelat"
+    ]
+   }
+  },
+  {
+   "id": "purple-book-wood",
+   "split": "held-out",
+   "truth": {
+    "object": "buku",
+    "primary": [
+     "ungu"
+    ],
+    "secondary": [
+     "putih"
+    ],
+    "background": "cokelat",
+    "extra": [
+     "putih"
+    ]
+   }
+  },
+  {
+   "id": "white-mug-black",
+   "split": "held-out",
+   "truth": {
+    "object": "cangkir",
+    "primary": [
+     "putih"
+    ],
+    "secondary": [],
+    "background": "hitam",
+    "extra": []
+   }
+  },
+  {
+   "id": "red-bottle-green-grass",
+   "split": "held-out",
+   "truth": {
+    "object": "botol",
+    "primary": [
+     "merah"
+    ],
+    "secondary": [
+     "putih"
+    ],
+    "background": "hijau",
+    "extra": [
+     "putih"
+    ]
+   }
+  },
+  {
+   "id": "two-objects",
+   "split": "held-out",
+   "truth": {
+    "object": null,
+    "primary": [],
+    "secondary": [],
+    "background": "krem",
+    "ambiguous": true,
+    "extra": []
+   }
+  },
+  {
+   "id": "dark-noisy-red-car",
+   "split": "held-out",
+   "truth": {
+    "object": "mobil mainan",
+    "primary": [
+     "merah",
+     "cokelat",
+     "hitam"
+    ],
+    "secondary": [],
+    "background": "cokelat",
+    "lowQuality": true,
+    "extra": []
+   }
+  }
+ ]
+}

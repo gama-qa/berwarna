@@ -1,0 +1,1262 @@
+{
+  "beforeCommit": "c65d83c1d9af6b53b538f55998e299c6df199084",
+  "afterCommit": "c65d83c1d9af6b53b538f55998e299c6df199084",
+  "dataset": "3i1-v1",
+  "environment": {
+    "before": {
+      "os": "win32",
+      "release": "10.0.26200",
+      "arch": "x86_64",
+      "node": "v24.21.0",
+      "python": "3.12.10",
+      "pillow": "13.0.0",
+      "numpy": "2.5.5",
+      "scikitImage": "0.26.0",
+      "opencv": "5.1.0"
+    },
+    "after": {
+      "os": "win32",
+      "release": "10.0.26200",
+      "arch": "x86_64",
+      "node": "v24.21.0",
+      "python": "3.12.10",
+      "pillow": "13.0.0",
+      "numpy": "2.5.5",
+      "scikitImage": "0.26.0",
+      "opencv": "5.1.0"
+    }
+  },
+  "note": "Both runs use the unchanged Phase 3I.1 runner and manifest on the same machine; expected values were not edited.",
+  "metrics": [
+    {
+      "metric": "mobile: exact RGB (of 83)",
+      "before": 83,
+      "after": 83,
+      "difference": 0,
+      "relative": 0,
+      "samples": 83,
+      "note": ""
+    },
+    {
+      "metric": "mobile: mean abs RGB channel error",
+      "before": 0,
+      "after": 0,
+      "difference": 0,
+      "relative": null,
+      "samples": 249,
+      "note": ""
+    },
+    {
+      "metric": "mobile: max abs RGB channel error",
+      "before": 0,
+      "after": 0,
+      "difference": 0,
+      "relative": null,
+      "samples": 249,
+      "note": ""
+    },
+    {
+      "metric": "mobile: CIEDE2000 mean",
+      "before": 0,
+      "after": 0,
+      "difference": 0,
+      "relative": null,
+      "samples": 83,
+      "note": ""
+    },
+    {
+      "metric": "mobile: CIEDE2000 median",
+      "before": 0,
+      "after": 0,
+      "difference": 0,
+      "relative": null,
+      "samples": 83,
+      "note": ""
+    },
+    {
+      "metric": "mobile: CIEDE2000 p95",
+      "before": 0,
+      "after": 0,
+      "difference": 0,
+      "relative": null,
+      "samples": 83,
+      "note": ""
+    },
+    {
+      "metric": "mobile: family correct (of 67)",
+      "before": 67,
+      "after": 67,
+      "difference": 0,
+      "relative": 0,
+      "samples": 67,
+      "note": "before quality filtering"
+    },
+    {
+      "metric": "mobile: accepted name (of 83)",
+      "before": 80,
+      "after": 80,
+      "difference": 0,
+      "relative": 0,
+      "samples": 83,
+      "note": "before quality filtering"
+    },
+    {
+      "metric": "mobile: quality good",
+      "before": 65,
+      "after": 72,
+      "difference": 7,
+      "relative": 0.1077,
+      "samples": 83,
+      "note": ""
+    },
+    {
+      "metric": "mobile: quality uncertain",
+      "before": 6,
+      "after": 11,
+      "difference": 5,
+      "relative": 0.8333,
+      "samples": 83,
+      "note": ""
+    },
+    {
+      "metric": "mobile: quality poor (hidden in Live)",
+      "before": 12,
+      "after": 0,
+      "difference": -12,
+      "relative": -1,
+      "samples": 83,
+      "note": "every solid is a valid flat color"
+    },
+    {
+      "metric": "mobile: processing median ms (host)",
+      "before": 0.5901,
+      "after": 1.2075,
+      "difference": 0.6174,
+      "relative": 1.0463,
+      "samples": 83,
+      "note": "function call only, not device FPS"
+    },
+    {
+      "metric": "mobile: processing p95 ms (host)",
+      "before": 1.3006,
+      "after": 2.2512,
+      "difference": 0.9506,
+      "relative": 0.7309,
+      "samples": 83,
+      "note": ""
+    },
+    {
+      "metric": "backend: exact RGB (of 83)",
+      "before": 83,
+      "after": 83,
+      "difference": 0,
+      "relative": 0,
+      "samples": 83,
+      "note": ""
+    },
+    {
+      "metric": "backend: mean abs RGB channel error",
+      "before": 0,
+      "after": 0,
+      "difference": 0,
+      "relative": null,
+      "samples": 249,
+      "note": ""
+    },
+    {
+      "metric": "backend: max abs RGB channel error",
+      "before": 0,
+      "after": 0,
+      "difference": 0,
+      "relative": null,
+      "samples": 249,
+      "note": ""
+    },
+    {
+      "metric": "backend: CIEDE2000 mean",
+      "before": 0,
+      "after": 0,
+      "difference": 0,
+      "relative": null,
+      "samples": 83,
+      "note": ""
+    },
+    {
+      "metric": "backend: CIEDE2000 median",
+      "before": 0,
+      "after": 0,
+      "difference": 0,
+      "relative": null,
+      "samples": 83,
+      "note": ""
+    },
+    {
+      "metric": "backend: CIEDE2000 p95",
+      "before": 0,
+      "after": 0,
+      "difference": 0,
+      "relative": null,
+      "samples": 83,
+      "note": ""
+    },
+    {
+      "metric": "backend: family correct (of 67)",
+      "before": 67,
+      "after": 67,
+      "difference": 0,
+      "relative": 0,
+      "samples": 67,
+      "note": "before quality filtering"
+    },
+    {
+      "metric": "backend: accepted name (of 83)",
+      "before": 80,
+      "after": 80,
+      "difference": 0,
+      "relative": 0,
+      "samples": 83,
+      "note": "before quality filtering"
+    },
+    {
+      "metric": "backend: quality good",
+      "before": 65,
+      "after": 72,
+      "difference": 7,
+      "relative": 0.1077,
+      "samples": 83,
+      "note": ""
+    },
+    {
+      "metric": "backend: quality uncertain",
+      "before": 6,
+      "after": 11,
+      "difference": 5,
+      "relative": 0.8333,
+      "samples": 83,
+      "note": ""
+    },
+    {
+      "metric": "backend: quality poor (hidden in Live)",
+      "before": 12,
+      "after": 0,
+      "difference": -12,
+      "relative": -1,
+      "samples": 83,
+      "note": "every solid is a valid flat color"
+    },
+    {
+      "metric": "backend: processing median ms (host)",
+      "before": 1.2326,
+      "after": 2.6481,
+      "difference": 1.4155,
+      "relative": 1.1484,
+      "samples": 83,
+      "note": "function call only, not device FPS"
+    },
+    {
+      "metric": "backend: processing p95 ms (host)",
+      "before": 1.465,
+      "after": 3.0754,
+      "difference": 1.6104,
+      "relative": 1.0992,
+      "samples": 83,
+      "note": ""
+    },
+    {
+      "metric": "liveSingle: exact RGB (of 83)",
+      "before": 24,
+      "after": 24,
+      "difference": 0,
+      "relative": 0,
+      "samples": 83,
+      "note": ""
+    },
+    {
+      "metric": "liveSingle: mean abs RGB channel error",
+      "before": 0.281124,
+      "after": 0.281124,
+      "difference": 0,
+      "relative": 0,
+      "samples": 249,
+      "note": ""
+    },
+    {
+      "metric": "liveSingle: max abs RGB channel error",
+      "before": 1,
+      "after": 1,
+      "difference": 0,
+      "relative": 0,
+      "samples": 249,
+      "note": ""
+    },
+    {
+      "metric": "liveSingle: CIEDE2000 mean",
+      "before": 0.24457,
+      "after": 0.24457,
+      "difference": 0,
+      "relative": 0,
+      "samples": 83,
+      "note": ""
+    },
+    {
+      "metric": "liveSingle: CIEDE2000 median",
+      "before": 0.235147,
+      "after": 0.235147,
+      "difference": 0,
+      "relative": 0,
+      "samples": 83,
+      "note": ""
+    },
+    {
+      "metric": "liveSingle: CIEDE2000 p95",
+      "before": 0.595685,
+      "after": 0.595685,
+      "difference": 0,
+      "relative": 0,
+      "samples": 83,
+      "note": ""
+    },
+    {
+      "metric": "liveSingle: family correct (of 67)",
+      "before": 67,
+      "after": 67,
+      "difference": 0,
+      "relative": 0,
+      "samples": 67,
+      "note": "before quality filtering"
+    },
+    {
+      "metric": "liveSingle: accepted name (of 83)",
+      "before": 80,
+      "after": 80,
+      "difference": 0,
+      "relative": 0,
+      "samples": 83,
+      "note": "before quality filtering"
+    },
+    {
+      "metric": "liveSingle: quality good",
+      "before": 65,
+      "after": 72,
+      "difference": 7,
+      "relative": 0.1077,
+      "samples": 83,
+      "note": ""
+    },
+    {
+      "metric": "liveSingle: quality uncertain",
+      "before": 6,
+      "after": 11,
+      "difference": 5,
+      "relative": 0.8333,
+      "samples": 83,
+      "note": ""
+    },
+    {
+      "metric": "liveSingle: quality poor (hidden in Live)",
+      "before": 12,
+      "after": 0,
+      "difference": -12,
+      "relative": -1,
+      "samples": 83,
+      "note": "every solid is a valid flat color"
+    },
+    {
+      "metric": "liveSingle: processing median ms (host)",
+      "before": 0.1404,
+      "after": 0.3164,
+      "difference": 0.176,
+      "relative": 1.2536,
+      "samples": 83,
+      "note": "function call only, not device FPS"
+    },
+    {
+      "metric": "liveSingle: processing p95 ms (host)",
+      "before": 0.3214,
+      "after": 0.6633,
+      "difference": 0.3419,
+      "relative": 1.0638,
+      "samples": 83,
+      "note": ""
+    },
+    {
+      "metric": "Live Single: families delivered (not suppressed)",
+      "before": 57,
+      "after": 67,
+      "difference": 10,
+      "relative": 0.1754,
+      "samples": 67,
+      "note": ""
+    },
+    {
+      "metric": "Live Single: names delivered (not suppressed)",
+      "before": 69,
+      "after": 80,
+      "difference": 11,
+      "relative": 0.1594,
+      "samples": 83,
+      "note": ""
+    },
+    {
+      "metric": "mobile vs backend identical: rgb (of 107)",
+      "before": 106,
+      "after": 106,
+      "difference": 0,
+      "relative": 0,
+      "samples": 107,
+      "note": ""
+    },
+    {
+      "metric": "mobile vs backend identical: hex (of 107)",
+      "before": 106,
+      "after": 106,
+      "difference": 0,
+      "relative": 0,
+      "samples": 107,
+      "note": ""
+    },
+    {
+      "metric": "mobile vs backend identical: lab (of 107)",
+      "before": 106,
+      "after": 106,
+      "difference": 0,
+      "relative": 0,
+      "samples": 107,
+      "note": ""
+    },
+    {
+      "metric": "mobile vs backend identical: family (of 107)",
+      "before": 107,
+      "after": 107,
+      "difference": 0,
+      "relative": 0,
+      "samples": 107,
+      "note": ""
+    },
+    {
+      "metric": "mobile vs backend identical: label (of 107)",
+      "before": 107,
+      "after": 106,
+      "difference": -1,
+      "relative": -0.0093,
+      "samples": 107,
+      "note": "one exact 50/50 tie (neutral-shadow): both engines poor/uncertain, representative arbitrary"
+    },
+    {
+      "metric": "mobile vs backend identical: quality (of 107)",
+      "before": 107,
+      "after": 107,
+      "difference": 0,
+      "relative": 0,
+      "samples": 107,
+      "note": ""
+    },
+    {
+      "metric": "mobile vs backend identical: warnings (of 107)",
+      "before": 107,
+      "after": 107,
+      "difference": 0,
+      "relative": 0,
+      "samples": 107,
+      "note": ""
+    },
+    {
+      "metric": "mobile vs backend identical: nearestDeltaE (of 107)",
+      "before": 106,
+      "after": 106,
+      "difference": 0,
+      "relative": 0,
+      "samples": 107,
+      "note": ""
+    },
+    {
+      "metric": "probes with an expected color: matched (of 16)",
+      "before": 12,
+      "after": 14,
+      "difference": 2,
+      "relative": 0.1667,
+      "samples": 16,
+      "note": ""
+    },
+    {
+      "metric": "probes with an expected quality: matched (of 3)",
+      "before": 2,
+      "after": 3,
+      "difference": 1,
+      "relative": 0.5,
+      "samples": 3,
+      "note": ""
+    },
+    {
+      "metric": "spatial live: targets found (of 18)",
+      "before": 15,
+      "after": 15,
+      "difference": 0,
+      "relative": 0,
+      "samples": 18,
+      "note": ""
+    },
+    {
+      "metric": "spatial live: extra candidates",
+      "before": 3,
+      "after": 3,
+      "difference": 0,
+      "relative": 0,
+      "samples": 8,
+      "note": ""
+    },
+    {
+      "metric": "spatial snapshot: targets found (of 18)",
+      "before": 15,
+      "after": 15,
+      "difference": 0,
+      "relative": 0,
+      "samples": 18,
+      "note": ""
+    },
+    {
+      "metric": "spatial snapshot: extra candidates",
+      "before": 4,
+      "after": 4,
+      "difference": 0,
+      "relative": 0,
+      "samples": 8,
+      "note": ""
+    },
+    {
+      "metric": "ROI geometry controls passed (cover/contain/reticle/affine)",
+      "before": 18,
+      "after": 18,
+      "difference": 0,
+      "relative": 0,
+      "samples": 18,
+      "note": "unchanged by design (no geometry code changed)"
+    },
+    {
+      "metric": "stability: same-name jitter, swatch RGB vs Lab mismatch max (ΔE00)",
+      "before": 3.629,
+      "after": 0.0044,
+      "difference": -3.6246,
+      "relative": -0.9988,
+      "samples": 7,
+      "note": ""
+    },
+    {
+      "metric": "stability: static scene label changes",
+      "before": 0,
+      "after": 0,
+      "difference": 0,
+      "relative": null,
+      "samples": 12,
+      "note": ""
+    },
+    {
+      "metric": "stability: abrupt switch label changes",
+      "before": 1,
+      "after": 1,
+      "difference": 0,
+      "relative": 0,
+      "samples": 7,
+      "note": ""
+    },
+    {
+      "metric": "stability: ms from first new reading to new label (125 ms cadence)",
+      "before": 250,
+      "after": 250,
+      "difference": 0,
+      "relative": 0,
+      "samples": 1,
+      "note": "responsiveness must not get worse"
+    },
+    {
+      "metric": "stability: alternating colors, last state is uncertain (1 = yes)",
+      "before": 0,
+      "after": 1,
+      "difference": 1,
+      "relative": null,
+      "samples": 10,
+      "note": ""
+    },
+    {
+      "metric": "stability: expired region track revived (1 = stale color reused)",
+      "before": 1,
+      "after": 0,
+      "difference": -1,
+      "relative": -1,
+      "samples": 1,
+      "note": ""
+    }
+  ],
+  "probes": [
+    {
+      "id": "cover-top-left",
+      "expectedHex": "#B93630",
+      "expectedQuality": null,
+      "before": {
+        "hex": "#B93630",
+        "quality": "good",
+        "warnings": [],
+        "spread": 0
+      },
+      "after": {
+        "hex": "#B93630",
+        "quality": "good",
+        "warnings": [],
+        "spread": 0
+      },
+      "backendAfter": {
+        "hex": "#B93630",
+        "quality": "good"
+      },
+      "hexPassBefore": true,
+      "hexPassAfter": true,
+      "qualityPassBefore": null,
+      "qualityPassAfter": null,
+      "changed": false
+    },
+    {
+      "id": "cover-bottom-right",
+      "expectedHex": "#D8AF38",
+      "expectedQuality": null,
+      "before": {
+        "hex": "#D8AF38",
+        "quality": "good",
+        "warnings": [],
+        "spread": 0
+      },
+      "after": {
+        "hex": "#D8AF38",
+        "quality": "good",
+        "warnings": [],
+        "spread": 0
+      },
+      "backendAfter": {
+        "hex": "#D8AF38",
+        "quality": "good"
+      },
+      "hexPassBefore": true,
+      "hexPassAfter": true,
+      "qualityPassBefore": null,
+      "qualityPassAfter": null,
+      "changed": false
+    },
+    {
+      "id": "contain-bottom-left",
+      "expectedHex": "#234FC5",
+      "expectedQuality": null,
+      "before": {
+        "hex": "#234FC5",
+        "quality": "good",
+        "warnings": [],
+        "spread": 0
+      },
+      "after": {
+        "hex": "#234FC5",
+        "quality": "good",
+        "warnings": [],
+        "spread": 0
+      },
+      "backendAfter": {
+        "hex": "#234FC5",
+        "quality": "good"
+      },
+      "hexPassBefore": true,
+      "hexPassAfter": true,
+      "qualityPassBefore": null,
+      "qualityPassAfter": null,
+      "changed": false
+    },
+    {
+      "id": "contain-tap-letterbox",
+      "expectedHex": "#2D914D",
+      "expectedQuality": null,
+      "before": {
+        "hex": "#2D914D",
+        "quality": "good",
+        "warnings": [],
+        "spread": 0
+      },
+      "after": {
+        "hex": "#2D914D",
+        "quality": "good",
+        "warnings": [],
+        "spread": 0
+      },
+      "backendAfter": {
+        "hex": "#2D914D",
+        "quality": "good"
+      },
+      "hexPassBefore": true,
+      "hexPassAfter": true,
+      "qualityPassBefore": null,
+      "qualityPassAfter": null,
+      "changed": false
+    },
+    {
+      "id": "contain-rotated-top-left",
+      "expectedHex": "#234FC5",
+      "expectedQuality": null,
+      "before": {
+        "hex": "#234FC5",
+        "quality": "good",
+        "warnings": [],
+        "spread": 0
+      },
+      "after": {
+        "hex": "#234FC5",
+        "quality": "good",
+        "warnings": [],
+        "spread": 0
+      },
+      "backendAfter": {
+        "hex": "#234FC5",
+        "quality": "good"
+      },
+      "hexPassBefore": true,
+      "hexPassAfter": true,
+      "qualityPassBefore": null,
+      "qualityPassAfter": null,
+      "changed": false
+    },
+    {
+      "id": "contain-exif6-top-left",
+      "expectedHex": "#234FC5",
+      "expectedQuality": null,
+      "before": {
+        "hex": "#234FC5",
+        "quality": "good",
+        "warnings": [],
+        "spread": 0
+      },
+      "after": {
+        "hex": "#234FC5",
+        "quality": "good",
+        "warnings": [],
+        "spread": 0
+      },
+      "backendAfter": {
+        "hex": "#234FC5",
+        "quality": "good"
+      },
+      "hexPassBefore": true,
+      "hexPassAfter": true,
+      "qualityPassBefore": null,
+      "qualityPassAfter": null,
+      "changed": false
+    },
+    {
+      "id": "contain-resized-bottom-left",
+      "expectedHex": "#234FC5",
+      "expectedQuality": null,
+      "before": {
+        "hex": "#234FC5",
+        "quality": "good",
+        "warnings": [],
+        "spread": 0
+      },
+      "after": {
+        "hex": "#234FC5",
+        "quality": "good",
+        "warnings": [],
+        "spread": 0
+      },
+      "backendAfter": {
+        "hex": "#234FC5",
+        "quality": "good"
+      },
+      "hexPassBefore": true,
+      "hexPassAfter": true,
+      "qualityPassBefore": null,
+      "qualityPassAfter": null,
+      "changed": false
+    },
+    {
+      "id": "transparent-without-icc",
+      "expectedHex": "#FFFFFF",
+      "expectedQuality": null,
+      "before": {
+        "hex": "#FFFFFF",
+        "quality": "poor",
+        "warnings": [
+          "overexposed_heavy"
+        ],
+        "spread": 0
+      },
+      "after": {
+        "hex": "#FFFFFF",
+        "quality": "uncertain",
+        "warnings": [
+          "overexposed_heavy"
+        ],
+        "spread": 0
+      },
+      "backendAfter": {
+        "hex": "#FFFFFF",
+        "quality": "uncertain"
+      },
+      "hexPassBefore": true,
+      "hexPassAfter": true,
+      "qualityPassBefore": null,
+      "qualityPassAfter": null,
+      "changed": true
+    },
+    {
+      "id": "transparent-with-srgb-icc",
+      "expectedHex": "#FFFFFF",
+      "expectedQuality": null,
+      "before": {
+        "hex": "#D02233",
+        "quality": "good",
+        "warnings": [],
+        "spread": 0
+      },
+      "after": {
+        "hex": "#FFFFFF",
+        "quality": "uncertain",
+        "warnings": [
+          "overexposed_heavy"
+        ],
+        "spread": 0
+      },
+      "backendAfter": {
+        "hex": "#FFFFFF",
+        "quality": "uncertain"
+      },
+      "hexPassBefore": false,
+      "hexPassAfter": true,
+      "qualityPassBefore": null,
+      "qualityPassAfter": null,
+      "changed": true
+    },
+    {
+      "id": "equal-split",
+      "expectedHex": null,
+      "expectedQuality": "poor",
+      "before": {
+        "hex": "#6E427B",
+        "quality": "poor",
+        "warnings": [
+          "mixed_colors_heavy"
+        ],
+        "spread": 51.24
+      },
+      "after": {
+        "hex": "#B93630",
+        "quality": "poor",
+        "warnings": [
+          "mixed_colors_heavy"
+        ],
+        "spread": 51.24
+      },
+      "backendAfter": {
+        "hex": "#B93630",
+        "quality": "poor"
+      },
+      "hexPassBefore": null,
+      "hexPassAfter": null,
+      "qualityPassBefore": true,
+      "qualityPassAfter": true,
+      "changed": true
+    },
+    {
+      "id": "small-patch-tight",
+      "expectedHex": "#C53937",
+      "expectedQuality": "uncertain",
+      "before": {
+        "hex": "#C53937",
+        "quality": "uncertain",
+        "warnings": [
+          "small_region"
+        ],
+        "spread": 0
+      },
+      "after": {
+        "hex": "#C53937",
+        "quality": "uncertain",
+        "warnings": [
+          "small_region"
+        ],
+        "spread": 0
+      },
+      "backendAfter": {
+        "hex": "#C53937",
+        "quality": "uncertain"
+      },
+      "hexPassBefore": true,
+      "hexPassAfter": true,
+      "qualityPassBefore": true,
+      "qualityPassAfter": true,
+      "changed": false
+    },
+    {
+      "id": "small-patch-in-center",
+      "expectedHex": "#C53937",
+      "expectedQuality": null,
+      "before": {
+        "hex": "#2649B4",
+        "quality": "good",
+        "warnings": [],
+        "spread": 0
+      },
+      "after": {
+        "hex": "#2649B4",
+        "quality": "good",
+        "warnings": [],
+        "spread": 0
+      },
+      "backendAfter": {
+        "hex": "#2649B4",
+        "quality": "good"
+      },
+      "hexPassBefore": false,
+      "hexPassAfter": false,
+      "qualityPassBefore": null,
+      "qualityPassAfter": null,
+      "changed": false
+    },
+    {
+      "id": "isolated-foreground",
+      "expectedHex": "#357E49",
+      "expectedQuality": null,
+      "before": {
+        "hex": "#357E49",
+        "quality": "good",
+        "warnings": [],
+        "spread": 0
+      },
+      "after": {
+        "hex": "#357E49",
+        "quality": "good",
+        "warnings": [],
+        "spread": 0
+      },
+      "backendAfter": {
+        "hex": "#357E49",
+        "quality": "good"
+      },
+      "hexPassBefore": true,
+      "hexPassAfter": true,
+      "qualityPassBefore": null,
+      "qualityPassAfter": null,
+      "changed": false
+    },
+    {
+      "id": "large-roi-background",
+      "expectedHex": "#357E49",
+      "expectedQuality": null,
+      "before": {
+        "hex": "#998E86",
+        "quality": "good",
+        "warnings": [],
+        "spread": 0
+      },
+      "after": {
+        "hex": "#998E86",
+        "quality": "good",
+        "warnings": [],
+        "spread": 0
+      },
+      "backendAfter": {
+        "hex": "#998E86",
+        "quality": "good"
+      },
+      "hexPassBefore": false,
+      "hexPassAfter": false,
+      "qualityPassBefore": null,
+      "qualityPassAfter": null,
+      "changed": false
+    },
+    {
+      "id": "lit-foreground-dark-scene",
+      "expectedHex": "#D54545",
+      "expectedQuality": "good",
+      "before": {
+        "hex": "#D54545",
+        "quality": "poor",
+        "warnings": [
+          "too_dark"
+        ],
+        "spread": 0
+      },
+      "after": {
+        "hex": "#D54545",
+        "quality": "good",
+        "warnings": [],
+        "spread": 0
+      },
+      "backendAfter": {
+        "hex": "#D54545",
+        "quality": "good"
+      },
+      "hexPassBefore": true,
+      "hexPassAfter": true,
+      "qualityPassBefore": false,
+      "qualityPassAfter": true,
+      "changed": true
+    },
+    {
+      "id": "glare-with-unclipped-pixels",
+      "expectedHex": "#3E6A8F",
+      "expectedQuality": null,
+      "before": {
+        "hex": "#3E6A8F",
+        "quality": "uncertain",
+        "warnings": [
+          "overexposed"
+        ],
+        "spread": 0
+      },
+      "after": {
+        "hex": "#3E6A8F",
+        "quality": "uncertain",
+        "warnings": [
+          "overexposed"
+        ],
+        "spread": 0
+      },
+      "backendAfter": {
+        "hex": "#3E6A8F",
+        "quality": "uncertain"
+      },
+      "hexPassBefore": true,
+      "hexPassAfter": true,
+      "qualityPassBefore": null,
+      "qualityPassAfter": null,
+      "changed": false
+    },
+    {
+      "id": "clipped-red-majority",
+      "expectedHex": "#FF0000",
+      "expectedQuality": null,
+      "before": {
+        "hex": "#777777",
+        "quality": "poor",
+        "warnings": [
+          "overexposed_heavy"
+        ],
+        "spread": 0
+      },
+      "after": {
+        "hex": "#FF0000",
+        "quality": "uncertain",
+        "warnings": [
+          "mixed_colors"
+        ],
+        "spread": 0
+      },
+      "backendAfter": {
+        "hex": "#FF0000",
+        "quality": "uncertain"
+      },
+      "hexPassBefore": false,
+      "hexPassAfter": true,
+      "qualityPassBefore": null,
+      "qualityPassAfter": null,
+      "changed": true
+    },
+    {
+      "id": "synthetic-brightness-ramp",
+      "expectedHex": null,
+      "expectedQuality": null,
+      "before": {
+        "hex": "#808080",
+        "quality": "good",
+        "warnings": [],
+        "spread": 17.92
+      },
+      "after": {
+        "hex": "#7F7F7F",
+        "quality": "good",
+        "warnings": [],
+        "spread": 17.92
+      },
+      "backendAfter": {
+        "hex": "#7F7F7F",
+        "quality": "good"
+      },
+      "hexPassBefore": null,
+      "hexPassAfter": null,
+      "qualityPassBefore": null,
+      "qualityPassAfter": null,
+      "changed": true
+    },
+    {
+      "id": "hard-shadow",
+      "expectedHex": null,
+      "expectedQuality": null,
+      "before": {
+        "hex": "#842E2A",
+        "quality": "uncertain",
+        "warnings": [
+          "mixed_colors"
+        ],
+        "spread": 19.46
+      },
+      "after": {
+        "hex": "#B63C37",
+        "quality": "uncertain",
+        "warnings": [
+          "mixed_colors"
+        ],
+        "spread": 19.46
+      },
+      "backendAfter": {
+        "hex": "#B63C37",
+        "quality": "uncertain"
+      },
+      "hexPassBefore": null,
+      "hexPassAfter": null,
+      "qualityPassBefore": null,
+      "qualityPassAfter": null,
+      "changed": true
+    },
+    {
+      "id": "resampling-stress",
+      "expectedHex": null,
+      "expectedQuality": null,
+      "before": {
+        "hex": "#808180",
+        "quality": "poor",
+        "warnings": [
+          "mixed_colors_heavy"
+        ],
+        "spread": 36.6
+      },
+      "after": {
+        "hex": "#83807F",
+        "quality": "poor",
+        "warnings": [
+          "mixed_colors_heavy"
+        ],
+        "spread": 36.6
+      },
+      "backendAfter": {
+        "hex": "#83807F",
+        "quality": "poor"
+      },
+      "hexPassBefore": null,
+      "hexPassAfter": null,
+      "qualityPassBefore": null,
+      "qualityPassAfter": null,
+      "changed": true
+    },
+    {
+      "id": "three-regions",
+      "expectedHex": null,
+      "expectedQuality": null,
+      "before": {
+        "hex": "#595F66",
+        "quality": "poor",
+        "warnings": [
+          "mixed_colors_heavy"
+        ],
+        "spread": 65.18
+      },
+      "after": {
+        "hex": "#BA3A34",
+        "quality": "poor",
+        "warnings": [
+          "mixed_colors_heavy"
+        ],
+        "spread": 92.09
+      },
+      "backendAfter": {
+        "hex": "#BA3A34",
+        "quality": "poor"
+      },
+      "hexPassBefore": null,
+      "hexPassAfter": null,
+      "qualityPassBefore": null,
+      "qualityPassAfter": null,
+      "changed": true
+    },
+    {
+      "id": "neutral-shadow",
+      "expectedHex": null,
+      "expectedQuality": null,
+      "before": {
+        "hex": "#7E7E7E",
+        "quality": "uncertain",
+        "warnings": [
+          "mixed_colors"
+        ],
+        "spread": 29.04
+      },
+      "after": {
+        "hex": "#C7C7C7",
+        "quality": "uncertain",
+        "warnings": [
+          "mixed_colors"
+        ],
+        "spread": 29.04
+      },
+      "backendAfter": {
+        "hex": "#353535",
+        "quality": "uncertain"
+      },
+      "hexPassBefore": null,
+      "hexPassAfter": null,
+      "qualityPassBefore": null,
+      "qualityPassAfter": null,
+      "changed": true
+    },
+    {
+      "id": "duplicate-regions",
+      "expectedHex": null,
+      "expectedQuality": null,
+      "before": {
+        "hex": "#813F68",
+        "quality": "good",
+        "warnings": [],
+        "spread": 0
+      },
+      "after": {
+        "hex": "#B93630",
+        "quality": "uncertain",
+        "warnings": [
+          "mixed_colors"
+        ],
+        "spread": 0
+      },
+      "backendAfter": {
+        "hex": "#B93630",
+        "quality": "uncertain"
+      },
+      "hexPassBefore": null,
+      "hexPassAfter": null,
+      "qualityPassBefore": null,
+      "qualityPassAfter": null,
+      "changed": true
+    },
+    {
+      "id": "grid-boundary-1px",
+      "expectedHex": null,
+      "expectedQuality": null,
+      "before": {
+        "hex": "#6E437B",
+        "quality": "uncertain",
+        "warnings": [
+          "mixed_colors"
+        ],
+        "spread": 20.72
+      },
+      "after": {
+        "hex": "#234FC5",
+        "quality": "poor",
+        "warnings": [
+          "mixed_colors_heavy"
+        ],
+        "spread": 20.68
+      },
+      "backendAfter": {
+        "hex": "#234FC5",
+        "quality": "poor"
+      },
+      "hexPassBefore": null,
+      "hexPassAfter": null,
+      "qualityPassBefore": null,
+      "qualityPassAfter": null,
+      "changed": true
+    }
+  ]
+}

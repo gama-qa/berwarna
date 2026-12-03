@@ -68,4 +68,6 @@ export const RUNTIME = {
   liveInsightTokens: 300,
   followUpTokens: 150,
   liveTimeoutMs: 100_000,
+  /** Pindai Objek (Phase 3I.4): one object answer per capture. */
+  objectTokens: 500,
 } as const;

@@ -1,0 +1,242 @@
+{
+  "dataset": "3i3-v1",
+  "split": "held-out",
+  "model": "qwen3-vl:2b",
+  "endpoint": "http://127.0.0.1:8000",
+  "asked": 8,
+  "counts": {
+    "invalid": 8
+  },
+  "latencyMs": {
+    "median": 77662,
+    "max": 78004
+  },
+  "results": [
+    {
+      "id": "cream-shirt__cast_cool",
+      "surface": "cream-shirt",
+      "variant": "cast_cool",
+      "bStatus": "uncertain",
+      "candidates": [
+        "krem",
+        "putih_tulang"
+      ],
+      "truthInCandidates": true,
+      "raw": "",
+      "rejected": "invalid_json",
+      "assessment": null,
+      "effect": "unchanged",
+      "before": {
+        "family": null,
+        "name": null
+      },
+      "after": {
+        "family": null,
+        "name": null
+      },
+      "pickedOk": null,
+      "verdict": "invalid",
+      "ms": 78004,
+      "http": 200,
+      "error": null
+    },
+    {
+      "id": "white-shirt__exposure_055",
+      "surface": "white-shirt",
+      "variant": "exposure_055",
+      "bStatus": "uncertain",
+      "candidates": [
+        "abu_abu_muda",
+        "putih",
+        "putih_tulang"
+      ],
+      "truthInCandidates": true,
+      "raw": "",
+      "rejected": "invalid_json",
+      "assessment": null,
+      "effect": "unchanged",
+      "before": {
+        "family": null,
+        "name": null
+      },
+      "after": {
+        "family": null,
+        "name": null
+      },
+      "pickedOk": null,
+      "verdict": "invalid",
+      "ms": 77840,
+      "http": 200,
+      "error": null
+    },
+    {
+      "id": "white-shirt__exposure_075",
+      "surface": "white-shirt",
+      "variant": "exposure_075",
+      "bStatus": "uncertain",
+      "candidates": [
+        "abu_abu_muda",
+        "putih",
+        "putih_tulang"
+      ],
+      "truthInCandidates": true,
+      "raw": "",
+      "rejected": "invalid_json",
+      "assessment": null,
+      "effect": "unchanged",
+      "before": {
+        "family": null,
+        "name": null
+      },
+      "after": {
+        "family": null,
+        "name": null
+      },
+      "pickedOk": null,
+      "verdict": "invalid",
+      "ms": 77391,
+      "http": 200,
+      "error": null
+    },
+    {
+      "id": "tan-bag__exposure_055",
+      "surface": "tan-bag",
+      "variant": "exposure_055",
+      "bStatus": "uncertain",
+      "candidates": [
+        "cokelat_muda",
+        "cokelat_camel"
+      ],
+      "truthInCandidates": true,
+      "raw": "",
+      "rejected": "invalid_json",
+      "assessment": null,
+      "effect": "unchanged",
+      "before": {
+        "family": true,
+        "name": null
+      },
+      "after": {
+        "family": true,
+        "name": null
+      },
+      "pickedOk": null,
+      "verdict": "invalid",
+      "ms": 77662,
+      "http": 200,
+      "error": null
+    },
+    {
+      "id": "denim__exposure_055",
+      "surface": "denim",
+      "variant": "exposure_055",
+      "bStatus": "uncertain",
+      "candidates": [
+        "biru_tua",
+        "biru_denim"
+      ],
+      "truthInCandidates": true,
+      "raw": "",
+      "rejected": "invalid_json",
+      "assessment": null,
+      "effect": "unchanged",
+      "before": {
+        "family": true,
+        "name": null
+      },
+      "after": {
+        "family": true,
+        "name": null
+      },
+      "pickedOk": null,
+      "verdict": "invalid",
+      "ms": 77182,
+      "http": 200,
+      "error": null
+    },
+    {
+      "id": "light-brown__exposure_055",
+      "surface": "light-brown",
+      "variant": "exposure_055",
+      "bStatus": "uncertain",
+      "candidates": [
+        "cokelat",
+        "cokelat_muda"
+      ],
+      "truthInCandidates": true,
+      "raw": "",
+      "rejected": "invalid_json",
+      "assessment": null,
+      "effect": "unchanged",
+      "before": {
+        "family": true,
+        "name": null
+      },
+      "after": {
+        "family": true,
+        "name": null
+      },
+      "pickedOk": null,
+      "verdict": "invalid",
+      "ms": 77307,
+      "http": 200,
+      "error": null
+    },
+    {
+      "id": "light-brown__exposure_075",
+      "surface": "light-brown",
+      "variant": "exposure_075",
+      "bStatus": "uncertain",
+      "candidates": [
+        "cokelat_karamel",
+        "cokelat_muda"
+      ],
+      "truthInCandidates": true,
+      "raw": "",
+      "rejected": "invalid_json",
+      "assessment": null,
+      "effect": "unchanged",
+      "before": {
+        "family": true,
+        "name": null
+      },
+      "after": {
+        "family": true,
+        "name": null
+      },
+      "pickedOk": null,
+      "verdict": "invalid",
+      "ms": 77952,
+      "http": 200,
+      "error": null
+    },
+    {
+      "id": "royal-blue__exposure_055",
+      "surface": "royal-blue",
+      "variant": "exposure_055",
+      "bStatus": "uncertain",
+      "candidates": [
+        "biru_tua",
+        "biru"
+      ],
+      "truthInCandidates": true,
+      "raw": "",
+      "rejected": "invalid_json",
+      "assessment": null,
+      "effect": "unchanged",
+      "before": {
+        "family": true,
+        "name": null
+      },
+      "after": {
+        "family": true,
+        "name": null
+      },
+      "pickedOk": null,
+      "verdict": "invalid",
+      "ms": 77144,
+      "http": 200,
+      "error": null
+    }
+  ]
+}

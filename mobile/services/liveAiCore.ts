@@ -32,6 +32,8 @@ export interface SceneRegion {
   /** Normalized to the snapshot (= the preview view), origin top-left. */
   bounds?: Bounds;
   anchor?: { x: number; y: number };
+  /** Multi mode only: the segmentation mask (grid cells of this region), for callers that need real coverage, not just bounds. */
+  mask?: { cols: number; rows: number; cells: number[] };
 }
 
 /** Block-average an RGB image into cols x rows cells (flat, row-major), the grid Live Scan segments. */
@@ -87,6 +89,7 @@ export function measureScene(img: RgbImage, mode: ScannerMode, palette: Palette,
     result: measureRegion(grid, region, palette),
     bounds: region.bounds,
     anchor: region.centroid,
+    mask: { cols: GRID_COLS, rows, cells: region.cells },
   }));
 }
 

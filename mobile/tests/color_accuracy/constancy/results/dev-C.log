@@ -1,0 +1,13 @@
+(node:22112) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/User/Documents/Gama%20SQA/my-project/berwarna/mobile/tests/color_accuracy/constancy/qwen.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\User\Documents\Gama SQA\my-project\berwarna\mobile\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+khaki-cloth__exposure_055          invalid            - 68734ms invalid_json http=200  raw=
+khaki-cloth__exposure_075          invalid            - 65115ms invalid_json http=200  raw=
+cream-wall__cast_cool              invalid            - 78877ms invalid_json http=200  raw=
+sage-towel__exposure_055           invalid            - 79580ms invalid_json http=200  raw=
+white-paper__exposure_055          invalid            - 78849ms invalid_json http=200  raw=
+white-paper__exposure_075          invalid            - 78422ms invalid_json http=200  raw=
+khaki-cloth__cast_cool             invalid            - 77700ms invalid_json http=200  raw=
+beige-sofa__exposure_055           invalid            - 77377ms invalid_json http=200  raw=
+{"split":"dev","model":"qwen3-vl:2b","asked":8,"counts":{"invalid":8}}

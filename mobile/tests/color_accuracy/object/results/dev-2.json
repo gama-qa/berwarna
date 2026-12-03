@@ -1,0 +1,419 @@
+{
+  "dataset": "4-v1",
+  "split": "dev",
+  "model": "qwen3-vl:2b",
+  "endpoint": "http://127.0.0.1:8000",
+  "rows": [
+    {
+      "id": "red-car-brown-desk",
+      "truth": {
+        "object": "mobil mainan",
+        "primary": [
+          "merah"
+        ],
+        "secondary": [
+          "hitam",
+          "putih"
+        ],
+        "background": "cokelat",
+        "note": "owner's reported case"
+      },
+      "P": {
+        "primary": "Abu-abu",
+        "primaryFamily": "abu-abu",
+        "quality": "poor",
+        "warnings": [
+          "mixed_colors_heavy"
+        ],
+        "primaryCorrect": false,
+        "backgroundConfusion": false
+      },
+      "Q": {
+        "valid": true,
+        "rejected": null,
+        "ms": 44244,
+        "primary": "Merah",
+        "primaryFamily": "merah",
+        "status": "supported",
+        "needsRescan": false,
+        "secondary": [
+          "Putih",
+          "Abu-abu"
+        ],
+        "object": "Kendaraan",
+        "explanation": "Kendaraan berwarna merah dengan garis putih dan ban abu-abu.",
+        "primaryCorrect": true,
+        "abstained": false,
+        "backgroundConfusion": false,
+        "secondaryRecall": 0.5,
+        "raw": "{\n  \"estimatedObjectName\": \"Kendaraan\",\n  \"primaryColor\": {\n    \"label\": \"Merah\",\n    \"alias\": null\n  },\n  \"secondaryColors\": [\n    \"Putih\",\n    \"Abu-abu\"\n  ],\n  \"appearanceFactors\": [\n    \"background\"\n  ],\n  \"conciseExplanation\": \"Kendaraan berwarna merah dengan garis putih dan ban abu-abu.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}"
+      },
+      "H": {
+        "valid": true,
+        "rejected": null,
+        "ms": 47583,
+        "primary": "Merah",
+        "primaryFamily": "merah",
+        "status": "uncertain",
+        "needsRescan": true,
+        "secondary": [
+          "Krem",
+          "Hitam",
+          "Abu-abu"
+        ],
+        "object": "Kendaraan",
+        "explanation": "Benda yang dimaksud adalah sebuah mobil dengan warna utama merah. Warna utama yang paling tampak adalah merah, dengan detail seperti garis putih dan ban hitam yang lebih terlihat.",
+        "primaryCorrect": true,
+        "abstained": true,
+        "backgroundConfusion": false,
+        "secondaryRecall": 0.5,
+        "raw": "{\n  \"estimatedObjectName\": \"Kendaraan\",\n  \"primaryColor\": {\n    \"label\": \"Merah\",\n    \"alias\": null\n  },\n  \"secondaryColors\": [\n    \"Krem\",\n    \"Hitam\",\n    \"Abu-abu\"\n  ],\n  \"appearanceFactors\": [\n    \"shadow\",\n    \"background\"\n  ],\n  \"conciseExplanation\": \"Benda yang dimaksud adalah sebuah mobil dengan warna utama merah. Warna utama yang paling tampak adalah merah, dengan detail seperti garis putih dan ban hitam yang lebih terlihat.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}",
+        "conflict": true,
+        "notes": [
+          "Bagian yang memenuhi kotak bidik terukur cokelat, berbeda dari perkiraan AI (merah)."
+        ],
+        "measured": [
+          "s1:Cokelat:good",
+          "s2:Merah:good"
+        ]
+      }
+    },
+    {
+      "id": "dark-car-light-floor",
+      "truth": {
+        "object": "mobil mainan",
+        "primary": [
+          "hitam",
+          "biru"
+        ],
+        "secondary": [],
+        "background": "krem"
+      },
+      "P": {
+        "primary": "Hitam",
+        "primaryFamily": "hitam",
+        "quality": "uncertain",
+        "warnings": [
+          "mixed_colors"
+        ],
+        "primaryCorrect": true,
+        "backgroundConfusion": false
+      },
+      "Q": {
+        "valid": true,
+        "rejected": null,
+        "ms": 56997,
+        "primary": "Hitam",
+        "primaryFamily": "hitam",
+        "status": "supported",
+        "needsRescan": false,
+        "secondary": [
+          "Abu-abu",
+          "Krem"
+        ],
+        "object": "Kendaraan",
+        "explanation": "Kendaraan dengan warna utama hitam, memiliki detail abu-abu pada jendela dan roda.",
+        "primaryCorrect": true,
+        "abstained": false,
+        "backgroundConfusion": false,
+        "secondaryRecall": null,
+        "raw": "{\n  \"estimatedObjectName\": \"Kendaraan\",\n  \"primaryColor\": {\n    \"label\": \"Hitam\",\n    \"alias\": null\n  },\n  \"secondaryColors\": [\n    \"Abu-abu\",\n    \"Krem\"\n  ],\n  \"appearanceFactors\": [\n    \"background\",\n    \"low_light\",\n    \"low_light\"\n  ],\n  \"conciseExplanation\": \"Kendaraan dengan warna utama hitam, memiliki detail abu-abu pada jendela dan roda.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}"
+      },
+      "H": {
+        "valid": true,
+        "rejected": null,
+        "ms": 45523,
+        "primary": "Hitam",
+        "primaryFamily": "hitam",
+        "status": "supported",
+        "needsRescan": false,
+        "secondary": [
+          "Abu-abu",
+          "Krem"
+        ],
+        "object": "Kendaraan",
+        "explanation": "Benda yang dimaksud adalah sebuah kendaraan dengan warna utama hitam, dan bagian yang paling tampak adalah bagian bodi kendaraan.",
+        "primaryCorrect": true,
+        "abstained": false,
+        "backgroundConfusion": false,
+        "secondaryRecall": null,
+        "raw": "{\n  \"estimatedObjectName\": \"Kendaraan\",\n  \"primaryColor\": {\n    \"label\": \"Hitam\",\n    \"alias\": null\n  },\n  \"secondaryColors\": [\n    \"Abu-abu\",\n    \"Krem\"\n  ],\n  \"appearanceFactors\": [\n    \"shadow\",\n    \"background\"\n  ],\n  \"conciseExplanation\": \"Benda yang dimaksud adalah sebuah kendaraan dengan warna utama hitam, dan bagian yang paling tampak adalah bagian bodi kendaraan.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}",
+        "conflict": false,
+        "notes": [],
+        "measured": [
+          "s1:Krem:good",
+          "s2:Abu-abu arang:uncertain"
+        ]
+      }
+    },
+    {
+      "id": "khaki-garment-folds",
+      "truth": {
+        "object": "baju",
+        "primary": [
+          "krem",
+          "cokelat"
+        ],
+        "secondary": [],
+        "background": "putih",
+        "note": "khaki, accept krem/cokelat family words"
+      },
+      "P": {
+        "primary": "Cokelat camel",
+        "primaryFamily": "cokelat",
+        "quality": "good",
+        "warnings": [],
+        "primaryCorrect": true,
+        "backgroundConfusion": false
+      },
+      "Q": {
+        "valid": true,
+        "rejected": null,
+        "ms": 54106,
+        "primary": "Kuning",
+        "primaryFamily": "kuning",
+        "status": "supported",
+        "needsRescan": false,
+        "secondary": [],
+        "object": "T-shirt",
+        "explanation": "T-shirt berwarna kuning muda yang terlihat pada bagian bawahnya, dengan tekstur yang menggambarkan warna utamanya.",
+        "primaryCorrect": false,
+        "abstained": false,
+        "backgroundConfusion": false,
+        "secondaryRecall": null,
+        "raw": "{\n  \"estimatedObjectName\": \"T-shirt\",\n  \"primaryColor\": {\n    \"label\": \"Kuning\",\n    \"alias\": \"kuning muda\"\n  },\n  \"secondaryColors\": [\n    \"kuning muda\",\n    \"kuning muda\"\n  ],\n  \"appearanceFactors\": [\n    \"multiple_parts\"\n  ],\n  \"conciseExplanation\": \"T-shirt berwarna kuning muda yang terlihat pada bagian bawahnya, dengan tekstur yang menggambarkan warna utamanya.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}"
+      },
+      "H": {
+        "valid": true,
+        "rejected": null,
+        "ms": 46221,
+        "primary": "Cokelat",
+        "primaryFamily": "cokelat",
+        "status": "uncertain",
+        "needsRescan": true,
+        "secondary": [],
+        "object": "T-shirt",
+        "explanation": "Benda yang dimaksud adalah T-shirt dengan warna utama cokelat. Warna utama ini terlihat pada bagian benda yang paling tampak, yaitu bagian tubuh T-shirt.",
+        "primaryCorrect": true,
+        "abstained": true,
+        "backgroundConfusion": false,
+        "secondaryRecall": null,
+        "raw": "{\n  \"estimatedObjectName\": \"T-shirt\",\n  \"primaryColor\": {\n    \"label\": \"Cokelat\",\n    \"alias\": null\n  },\n  \"secondaryColors\": [\n    \"Cokelat\",\n    \"Cokelat\",\n    \"Cokelat\"\n  ],\n  \"appearanceFactors\": [\n    \"shadow\",\n    \"shadow\"\n  ],\n  \"conciseExplanation\": \"Benda yang dimaksud adalah T-shirt dengan warna utama cokelat. Warna utama ini terlihat pada bagian benda yang paling tampak, yaitu bagian tubuh T-shirt.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}",
+        "conflict": true,
+        "notes": [
+          "Bagian yang memenuhi kotak bidik terukur putih, berbeda dari perkiraan AI (cokelat)."
+        ],
+        "measured": [
+          "s1:Putih:good",
+          "s2:Cokelat camel:good"
+        ]
+      }
+    },
+    {
+      "id": "striped-shirt",
+      "truth": {
+        "object": "baju",
+        "primary": [
+          "biru",
+          "putih"
+        ],
+        "secondary": [
+          "putih",
+          "biru"
+        ],
+        "background": "abu-abu",
+        "multicolor": true
+      },
+      "P": {
+        "primary": "Biru denim",
+        "primaryFamily": "biru",
+        "quality": "poor",
+        "warnings": [
+          "mixed_colors_heavy"
+        ],
+        "primaryCorrect": true,
+        "backgroundConfusion": false
+      },
+      "Q": {
+        "valid": true,
+        "rejected": null,
+        "ms": 53268,
+        "primary": "Biru",
+        "primaryFamily": "biru",
+        "status": "supported",
+        "needsRescan": false,
+        "secondary": [
+          "Putih"
+        ],
+        "object": "T-shirt",
+        "explanation": "T-shirt dengan pola garis vertikal biru dan putih, warna utama dominan adalah biru dan putih.",
+        "primaryCorrect": true,
+        "abstained": false,
+        "backgroundConfusion": false,
+        "secondaryRecall": 1,
+        "raw": "{\n  \"estimatedObjectName\": \"T-shirt\",\n  \"primaryColor\": {\n    \"label\": \"Biru\",\n    \"alias\": null\n  },\n  \"secondaryColors\": [\n    \"Putih\"\n  ],\n  \"appearanceFactors\": [\n    \"background\"\n  ],\n  \"conciseExplanation\": \"T-shirt dengan pola garis vertikal biru dan putih, warna utama dominan adalah biru dan putih.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}"
+      },
+      "H": {
+        "valid": true,
+        "rejected": null,
+        "ms": 43707,
+        "primary": "Biru",
+        "primaryFamily": "biru",
+        "status": "supported",
+        "needsRescan": false,
+        "secondary": [
+          "Putih",
+          "Abu-abu"
+        ],
+        "object": "T-shirt",
+        "explanation": "T-shirt dengan garis vertikal biru dan putih. Warna utama adalah biru tua, dengan detail putih dan abu-abu.",
+        "primaryCorrect": true,
+        "abstained": false,
+        "backgroundConfusion": false,
+        "secondaryRecall": 1,
+        "raw": "{\n  \"estimatedObjectName\": \"T-shirt\",\n  \"primaryColor\": {\n    \"label\": \"Biru\",\n    \"alias\": \"Biru tua\"\n  },\n  \"secondaryColors\": [\n    \"Putih\",\n    \"Abu-abu\"\n  ],\n  \"appearanceFactors\": [\n    \"shadow\",\n    \"background\"\n  ],\n  \"conciseExplanation\": \"T-shirt dengan garis vertikal biru dan putih. Warna utama adalah biru tua, dengan detail putih dan abu-abu.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}",
+        "conflict": false,
+        "notes": [],
+        "measured": [
+          "s1:Abu-abu:good",
+          "s2:Biru denim:good",
+          "s3:Biru denim:good"
+        ]
+      }
+    },
+    {
+      "id": "small-ball-on-table",
+      "truth": {
+        "object": "bola",
+        "primary": [
+          "biru"
+        ],
+        "secondary": [],
+        "background": "putih"
+      },
+      "P": {
+        "primary": "Putih tulang",
+        "primaryFamily": "putih",
+        "quality": "good",
+        "warnings": [],
+        "primaryCorrect": false,
+        "backgroundConfusion": true
+      },
+      "Q": {
+        "valid": true,
+        "rejected": null,
+        "ms": 55708,
+        "primary": "Biru",
+        "primaryFamily": "biru",
+        "status": "supported",
+        "needsRescan": false,
+        "secondary": [
+          "Hijau muda",
+          "Krem"
+        ],
+        "object": "Bola",
+        "explanation": "Bola berwarna biru yang terlihat jelas dengan warna utama biru, tidak ada detail tambahan seperti pola atau warna lain yang menonjol.",
+        "primaryCorrect": true,
+        "abstained": false,
+        "backgroundConfusion": false,
+        "secondaryRecall": null,
+        "raw": "{\n  \"estimatedObjectName\": \"Bola\",\n  \"primaryColor\": {\n    \"label\": \"Biru\",\n    \"alias\": null\n  },\n  \"secondaryColors\": [\n    \"Hijau muda\",\n    \"Krem\"\n  ],\n  \"appearanceFactors\": [\n    \"shadow\",\n    \"reflection\"\n  ],\n  \"conciseExplanation\": \"Bola berwarna biru yang terlihat jelas dengan warna utama biru, tidak ada detail tambahan seperti pola atau warna lain yang menonjol.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}"
+      },
+      "H": {
+        "valid": true,
+        "rejected": null,
+        "ms": 42443,
+        "primary": "Biru",
+        "primaryFamily": "biru",
+        "status": "uncertain",
+        "needsRescan": true,
+        "secondary": [
+          "Kuning",
+          "Hijau",
+          "Abu-abu"
+        ],
+        "object": "Bola",
+        "explanation": "Bola berwarna biru tua dengan latar putih, tidak ada detail tambahan yang jelas.",
+        "primaryCorrect": true,
+        "abstained": true,
+        "backgroundConfusion": false,
+        "secondaryRecall": null,
+        "raw": "{\n  \"estimatedObjectName\": \"Bola\",\n  \"primaryColor\": {\n    \"label\": \"Biru\",\n    \"alias\": \"Biru tua\"\n  },\n  \"secondaryColors\": [\n    \"Kuning\",\n    \"Hijau\",\n    \"Abu-abu\"\n  ],\n  \"appearanceFactors\": [\n    \"shadow\",\n    \"shadow\"\n  ],\n  \"conciseExplanation\": \"Bola berwarna biru tua dengan latar putih, tidak ada detail tambahan yang jelas.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}",
+        "conflict": true,
+        "notes": [
+          "Bagian yang memenuhi kotak bidik terukur putih tulang, berbeda dari perkiraan AI (biru)."
+        ],
+        "measured": [
+          "s1:Putih tulang:good"
+        ]
+      }
+    },
+    {
+      "id": "silver-can-dark",
+      "truth": {
+        "object": "kaleng",
+        "primary": [
+          "abu-abu"
+        ],
+        "secondary": [],
+        "background": "hitam"
+      },
+      "P": {
+        "primary": "Abu-abu tua",
+        "primaryFamily": "abu-abu",
+        "quality": "uncertain",
+        "warnings": [
+          "mixed_colors"
+        ],
+        "primaryCorrect": true,
+        "backgroundConfusion": false
+      },
+      "Q": {
+        "valid": true,
+        "rejected": null,
+        "ms": 55427,
+        "primary": "abu-abu",
+        "primaryFamily": "abu-abu",
+        "status": "supported",
+        "needsRescan": false,
+        "secondary": [
+          "putih",
+          "kuning",
+          "hijau"
+        ],
+        "object": "Bola",
+        "explanation": "Bola berwarna abu-abu dengan sedikit refleksi putih pada permukaannya, terlihat jelas pada bagian tengah.",
+        "primaryCorrect": true,
+        "abstained": false,
+        "backgroundConfusion": false,
+        "secondaryRecall": null,
+        "raw": "{\n  \"estimatedObjectName\": \"Bola\",\n  \"primaryColor\": {\n    \"label\": \"abu-abu\",\n    \"alias\": null\n  },\n  \"secondaryColors\": [\n    \"putih\",\n    \"kuning\",\n    \"hijau\"\n  ],\n  \"appearanceFactors\": [\n    \"background\",\n    \"low_light\",\n    \"shadow\"\n  ],\n  \"conciseExplanation\": \"Bola berwarna abu-abu dengan sedikit refleksi putih pada permukaannya, terlihat jelas pada bagian tengah.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}"
+      },
+      "H": {
+        "valid": true,
+        "rejected": null,
+        "ms": 44398,
+        "primary": "Abu-abu",
+        "primaryFamily": "abu-abu",
+        "status": "supported",
+        "needsRescan": false,
+        "secondary": [
+          "Hitam"
+        ],
+        "object": "Bola",
+        "explanation": "Benda berwarna abu-abu dengan sedikit refleksi cahaya, warna utama adalah abu-abu tua.",
+        "primaryCorrect": true,
+        "abstained": false,
+        "backgroundConfusion": false,
+        "secondaryRecall": null,
+        "raw": "{\n  \"estimatedObjectName\": \"Bola\",\n  \"primaryColor\": {\n    \"label\": \"Abu-abu\",\n    \"alias\": null\n  },\n  \"secondaryColors\": [\n    \"Hitam\",\n    \"Abu-abu tua\"\n  ],\n  \"appearanceFactors\": [\n    \"shadow\",\n    \"low_light\"\n  ],\n  \"conciseExplanation\": \"Benda berwarna abu-abu dengan sedikit refleksi cahaya, warna utama adalah abu-abu tua.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}",
+        "conflict": false,
+        "notes": [],
+        "measured": [
+          "s1:Hitam:uncertain",
+          "s2:Abu-abu tua:uncertain"
+        ]
+      }
+    }
+  ]
+}

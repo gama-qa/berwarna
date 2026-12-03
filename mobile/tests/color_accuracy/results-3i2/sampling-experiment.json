@@ -1,0 +1,2469 @@
+{
+  "N": 1600,
+  "summary": [
+    {
+      "method": "A baseline",
+      "absentColorCases": 3,
+      "meanErrMajority": 0.3,
+      "maxErrMajority": 6.29,
+      "maxErrUniformNoise": 0,
+      "wrongMajority": [
+        "mix-62.5/37.5 (red/blue/red)"
+      ]
+    },
+    {
+      "method": "B cap10",
+      "absentColorCases": 0,
+      "meanErrMajority": 0.01,
+      "maxErrMajority": 0.2,
+      "maxErrUniformNoise": 0,
+      "wrongMajority": []
+    },
+    {
+      "method": "B cap15",
+      "absentColorCases": 0,
+      "meanErrMajority": 0.01,
+      "maxErrMajority": 0.2,
+      "maxErrUniformNoise": 0,
+      "wrongMajority": []
+    },
+    {
+      "method": "B cap20",
+      "absentColorCases": 0,
+      "meanErrMajority": 0.01,
+      "maxErrMajority": 0.2,
+      "maxErrUniformNoise": 0,
+      "wrongMajority": []
+    },
+    {
+      "method": "C R10",
+      "absentColorCases": 0,
+      "meanErrMajority": 0.21,
+      "maxErrMajority": 4.57,
+      "maxErrUniformNoise": 0.21,
+      "wrongMajority": []
+    },
+    {
+      "method": "C R15",
+      "absentColorCases": 0,
+      "meanErrMajority": 0.05,
+      "maxErrMajority": 1.57,
+      "maxErrUniformNoise": 0.21,
+      "wrongMajority": []
+    },
+    {
+      "method": "C R20",
+      "absentColorCases": 0,
+      "meanErrMajority": 0.01,
+      "maxErrMajority": 0.21,
+      "maxErrUniformNoise": 0.21,
+      "wrongMajority": []
+    }
+  ],
+  "rows": [
+    {
+      "id": "red-noise0",
+      "group": "uniform noise σ=0",
+      "majority": [
+        197,
+        31,
+        48
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#C51F30",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap10": {
+          "hex": "#C51F30",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap15": {
+          "hex": "#C51F30",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap20": {
+          "hex": "#C51F30",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R10": {
+          "hex": "#C51F30",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R15": {
+          "hex": "#C51F30",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R20": {
+          "hex": "#C51F30",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        }
+      }
+    },
+    {
+      "id": "navy-noise0",
+      "group": "uniform noise σ=0",
+      "majority": [
+        25,
+        40,
+        72
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#192848",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap10": {
+          "hex": "#192848",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap15": {
+          "hex": "#192848",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap20": {
+          "hex": "#192848",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R10": {
+          "hex": "#192848",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R15": {
+          "hex": "#192848",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R20": {
+          "hex": "#192848",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        }
+      }
+    },
+    {
+      "id": "olive-noise0",
+      "group": "uniform noise σ=0",
+      "majority": [
+        110,
+        117,
+        40
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#6E7528",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap10": {
+          "hex": "#6E7528",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap15": {
+          "hex": "#6E7528",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap20": {
+          "hex": "#6E7528",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R10": {
+          "hex": "#6E7528",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R15": {
+          "hex": "#6E7528",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R20": {
+          "hex": "#6E7528",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        }
+      }
+    },
+    {
+      "id": "orange-noise0",
+      "group": "uniform noise σ=0",
+      "majority": [
+        249,
+        140,
+        40
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#F98C28",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap10": {
+          "hex": "#F98C28",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap15": {
+          "hex": "#F98C28",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap20": {
+          "hex": "#F98C28",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R10": {
+          "hex": "#F98C28",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R15": {
+          "hex": "#F98C28",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R20": {
+          "hex": "#F98C28",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        }
+      }
+    },
+    {
+      "id": "gray-noise0",
+      "group": "uniform noise σ=0",
+      "majority": [
+        128,
+        128,
+        128
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#808080",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap10": {
+          "hex": "#808080",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap15": {
+          "hex": "#808080",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap20": {
+          "hex": "#808080",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R10": {
+          "hex": "#808080",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R15": {
+          "hex": "#808080",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R20": {
+          "hex": "#808080",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        }
+      }
+    },
+    {
+      "id": "white-noise0",
+      "group": "uniform noise σ=0",
+      "majority": [
+        240,
+        240,
+        236
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#F0F0EC",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap10": {
+          "hex": "#F0F0EC",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap15": {
+          "hex": "#F0F0EC",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap20": {
+          "hex": "#F0F0EC",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R10": {
+          "hex": "#F0F0EC",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R15": {
+          "hex": "#F0F0EC",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R20": {
+          "hex": "#F0F0EC",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        }
+      }
+    },
+    {
+      "id": "black-noise0",
+      "group": "uniform noise σ=0",
+      "majority": [
+        18,
+        18,
+        18
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#121212",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap10": {
+          "hex": "#121212",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap15": {
+          "hex": "#121212",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap20": {
+          "hex": "#121212",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R10": {
+          "hex": "#121212",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R15": {
+          "hex": "#121212",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R20": {
+          "hex": "#121212",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        }
+      }
+    },
+    {
+      "id": "teal-noise0",
+      "group": "uniform noise σ=0",
+      "majority": [
+        30,
+        140,
+        150
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#1E8C96",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap10": {
+          "hex": "#1E8C96",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap15": {
+          "hex": "#1E8C96",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "B cap20": {
+          "hex": "#1E8C96",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R10": {
+          "hex": "#1E8C96",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R15": {
+          "hex": "#1E8C96",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        },
+        "C R20": {
+          "hex": "#1E8C96",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 0
+        }
+      }
+    },
+    {
+      "id": "red-noise3",
+      "group": "uniform noise σ=3",
+      "majority": [
+        197,
+        31,
+        48
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#C51F30",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 1.87
+        },
+        "B cap10": {
+          "hex": "#C51F30",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 1.87
+        },
+        "B cap15": {
+          "hex": "#C51F30",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 1.87
+        },
+        "B cap20": {
+          "hex": "#C51F30",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 1.87
+        },
+        "C R10": {
+          "hex": "#C51F30",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 1.87
+        },
+        "C R15": {
+          "hex": "#C51F30",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 1.87
+        },
+        "C R20": {
+          "hex": "#C51F30",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 1.87
+        }
+      }
+    },
+    {
+      "id": "navy-noise3",
+      "group": "uniform noise σ=3",
+      "majority": [
+        25,
+        40,
+        72
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#192848",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 2.7
+        },
+        "B cap10": {
+          "hex": "#192848",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.701,
+          "spread": 2.7
+        },
+        "B cap15": {
+          "hex": "#192848",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.701,
+          "spread": 2.7
+        },
+        "B cap20": {
+          "hex": "#192848",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.701,
+          "spread": 2.7
+        },
+        "C R10": {
+          "hex": "#192848",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.995,
+          "spread": 2.69
+        },
+        "C R15": {
+          "hex": "#192848",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 2.69
+        },
+        "C R20": {
+          "hex": "#192848",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 2.69
+        }
+      }
+    },
+    {
+      "id": "olive-noise3",
+      "group": "uniform noise σ=3",
+      "majority": [
+        110,
+        117,
+        40
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#6E7528",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 2.37
+        },
+        "B cap10": {
+          "hex": "#6E7528",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 2.37
+        },
+        "B cap15": {
+          "hex": "#6E7528",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 2.37
+        },
+        "B cap20": {
+          "hex": "#6E7528",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 2.37
+        },
+        "C R10": {
+          "hex": "#6E7528",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 2.38
+        },
+        "C R15": {
+          "hex": "#6E7528",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 2.38
+        },
+        "C R20": {
+          "hex": "#6E7528",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 2.38
+        }
+      }
+    },
+    {
+      "id": "orange-noise3",
+      "group": "uniform noise σ=3",
+      "majority": [
+        249,
+        140,
+        40
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#F98C28",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 1.96
+        },
+        "B cap10": {
+          "hex": "#F98C28",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 1.96
+        },
+        "B cap15": {
+          "hex": "#F98C28",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 1.96
+        },
+        "B cap20": {
+          "hex": "#F98C28",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 1.96
+        },
+        "C R10": {
+          "hex": "#F98C28",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 1.98
+        },
+        "C R15": {
+          "hex": "#F98C28",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 1.98
+        },
+        "C R20": {
+          "hex": "#F98C28",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 1.98
+        }
+      }
+    },
+    {
+      "id": "gray-noise3",
+      "group": "uniform noise σ=3",
+      "majority": [
+        128,
+        128,
+        128
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#808080",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 2.47
+        },
+        "B cap10": {
+          "hex": "#808080",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 2.47
+        },
+        "B cap15": {
+          "hex": "#808080",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 2.47
+        },
+        "B cap20": {
+          "hex": "#808080",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 2.47
+        },
+        "C R10": {
+          "hex": "#808080",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.999,
+          "spread": 2.47
+        },
+        "C R15": {
+          "hex": "#808080",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 2.46
+        },
+        "C R20": {
+          "hex": "#808080",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 2.46
+        }
+      }
+    },
+    {
+      "id": "white-noise3",
+      "group": "uniform noise σ=3",
+      "majority": [
+        240,
+        240,
+        236
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#F0F0EC",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 2.21
+        },
+        "B cap10": {
+          "hex": "#F0F0EC",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 2.21
+        },
+        "B cap15": {
+          "hex": "#F0F0EC",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 2.21
+        },
+        "B cap20": {
+          "hex": "#F0F0EC",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 2.21
+        },
+        "C R10": {
+          "hex": "#F0F0EC",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 2.2
+        },
+        "C R15": {
+          "hex": "#F0F0EC",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 2.2
+        },
+        "C R20": {
+          "hex": "#F0F0EC",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 2.2
+        }
+      }
+    },
+    {
+      "id": "black-noise3",
+      "group": "uniform noise σ=3",
+      "majority": [
+        18,
+        18,
+        18
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#121212",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 2.56
+        },
+        "B cap10": {
+          "hex": "#121212",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 2.56
+        },
+        "B cap15": {
+          "hex": "#121212",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 2.56
+        },
+        "B cap20": {
+          "hex": "#121212",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 2.56
+        },
+        "C R10": {
+          "hex": "#121212",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.999,
+          "spread": 2.54
+        },
+        "C R15": {
+          "hex": "#121212",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 2.54
+        },
+        "C R20": {
+          "hex": "#121212",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 2.54
+        }
+      }
+    },
+    {
+      "id": "teal-noise3",
+      "group": "uniform noise σ=3",
+      "majority": [
+        30,
+        140,
+        150
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#1E8C96",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 2.1
+        },
+        "B cap10": {
+          "hex": "#1E8C96",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 2.1
+        },
+        "B cap15": {
+          "hex": "#1E8C96",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 2.1
+        },
+        "B cap20": {
+          "hex": "#1E8C96",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 2.1
+        },
+        "C R10": {
+          "hex": "#1E8C96",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.999,
+          "spread": 2.1
+        },
+        "C R15": {
+          "hex": "#1E8C96",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 2.1
+        },
+        "C R20": {
+          "hex": "#1E8C96",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 2.1
+        }
+      }
+    },
+    {
+      "id": "red-noise6",
+      "group": "uniform noise σ=6",
+      "majority": [
+        197,
+        31,
+        48
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#C51F30",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 3.58
+        },
+        "B cap10": {
+          "hex": "#C51F30",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 3.58
+        },
+        "B cap15": {
+          "hex": "#C51F30",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 3.58
+        },
+        "B cap20": {
+          "hex": "#C51F30",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 3.58
+        },
+        "C R10": {
+          "hex": "#C51F30",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.986,
+          "spread": 3.58
+        },
+        "C R15": {
+          "hex": "#C51F30",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 3.59
+        },
+        "C R20": {
+          "hex": "#C51F30",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 3.59
+        }
+      }
+    },
+    {
+      "id": "navy-noise6",
+      "group": "uniform noise σ=6",
+      "majority": [
+        25,
+        40,
+        72
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#192848",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 5.11
+        },
+        "B cap10": {
+          "hex": "#192848",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 5.11
+        },
+        "B cap15": {
+          "hex": "#192848",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 5.11
+        },
+        "B cap20": {
+          "hex": "#192848",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 5.11
+        },
+        "C R10": {
+          "hex": "#192848",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.856,
+          "spread": 5.11
+        },
+        "C R15": {
+          "hex": "#192848",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.969,
+          "spread": 5.09
+        },
+        "C R20": {
+          "hex": "#192848",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.997,
+          "spread": 5.08
+        }
+      }
+    },
+    {
+      "id": "olive-noise6",
+      "group": "uniform noise σ=6",
+      "majority": [
+        110,
+        117,
+        40
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#6E7528",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 4.51
+        },
+        "B cap10": {
+          "hex": "#6E7528",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 4.51
+        },
+        "B cap15": {
+          "hex": "#6E7528",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 4.51
+        },
+        "B cap20": {
+          "hex": "#6E7528",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 4.51
+        },
+        "C R10": {
+          "hex": "#6E7528",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.948,
+          "spread": 4.51
+        },
+        "C R15": {
+          "hex": "#6E7528",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.998,
+          "spread": 4.51
+        },
+        "C R20": {
+          "hex": "#6E7528",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 4.52
+        }
+      }
+    },
+    {
+      "id": "orange-noise6",
+      "group": "uniform noise σ=6",
+      "majority": [
+        249,
+        140,
+        40
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#F98C28",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 3.75
+        },
+        "B cap10": {
+          "hex": "#F98C28",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 3.75
+        },
+        "B cap15": {
+          "hex": "#F98C28",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 3.75
+        },
+        "B cap20": {
+          "hex": "#F98C28",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 3.75
+        },
+        "C R10": {
+          "hex": "#F88C28",
+          "errMajority": 0.21,
+          "nearestTruth": 0.21,
+          "absent": false,
+          "share": 0.987,
+          "spread": 3.73
+        },
+        "C R15": {
+          "hex": "#F88C28",
+          "errMajority": 0.21,
+          "nearestTruth": 0.21,
+          "absent": false,
+          "share": 1,
+          "spread": 3.73
+        },
+        "C R20": {
+          "hex": "#F88C28",
+          "errMajority": 0.21,
+          "nearestTruth": 0.21,
+          "absent": false,
+          "share": 1,
+          "spread": 3.73
+        }
+      }
+    },
+    {
+      "id": "gray-noise6",
+      "group": "uniform noise σ=6",
+      "majority": [
+        128,
+        128,
+        128
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#808080",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 4.73
+        },
+        "B cap10": {
+          "hex": "#808080",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 4.73
+        },
+        "B cap15": {
+          "hex": "#808080",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 4.73
+        },
+        "B cap20": {
+          "hex": "#808080",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 4.73
+        },
+        "C R10": {
+          "hex": "#808080",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.927,
+          "spread": 4.74
+        },
+        "C R15": {
+          "hex": "#808080",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.994,
+          "spread": 4.73
+        },
+        "C R20": {
+          "hex": "#808080",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 4.73
+        }
+      }
+    },
+    {
+      "id": "white-noise6",
+      "group": "uniform noise σ=6",
+      "majority": [
+        240,
+        240,
+        236
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#F0F0EC",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 4.22
+        },
+        "B cap10": {
+          "hex": "#F0F0EC",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 4.22
+        },
+        "B cap15": {
+          "hex": "#F0F0EC",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 4.22
+        },
+        "B cap20": {
+          "hex": "#F0F0EC",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 4.22
+        },
+        "C R10": {
+          "hex": "#F0F0EC",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.953,
+          "spread": 4.22
+        },
+        "C R15": {
+          "hex": "#F0F0EC",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.999,
+          "spread": 4.23
+        },
+        "C R20": {
+          "hex": "#F0F0EC",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 4.22
+        }
+      }
+    },
+    {
+      "id": "black-noise6",
+      "group": "uniform noise σ=6",
+      "majority": [
+        18,
+        18,
+        18
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#121212",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 4.84
+        },
+        "B cap10": {
+          "hex": "#121212",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 4.84
+        },
+        "B cap15": {
+          "hex": "#121212",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 4.84
+        },
+        "B cap20": {
+          "hex": "#121212",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 4.84
+        },
+        "C R10": {
+          "hex": "#121212",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.906,
+          "spread": 4.83
+        },
+        "C R15": {
+          "hex": "#121212",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.987,
+          "spread": 4.85
+        },
+        "C R20": {
+          "hex": "#121212",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.999,
+          "spread": 4.86
+        }
+      }
+    },
+    {
+      "id": "teal-noise6",
+      "group": "uniform noise σ=6",
+      "majority": [
+        30,
+        140,
+        150
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#1E8C96",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 4.04
+        },
+        "B cap10": {
+          "hex": "#1E8C96",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 4.04
+        },
+        "B cap15": {
+          "hex": "#1E8C96",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 4.04
+        },
+        "B cap20": {
+          "hex": "#1E8C96",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 4.04
+        },
+        "C R10": {
+          "hex": "#1E8C96",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.922,
+          "spread": 4.03
+        },
+        "C R15": {
+          "hex": "#1E8C96",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.991,
+          "spread": 4.02
+        },
+        "C R20": {
+          "hex": "#1E8C96",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.999,
+          "spread": 4.03
+        }
+      }
+    },
+    {
+      "id": "mix-95/5 small contamination",
+      "group": "mixed with a majority",
+      "majority": [
+        185,
+        54,
+        48
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 1.49
+        },
+        "B cap10": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.702,
+          "spread": 1.49
+        },
+        "B cap15": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.702,
+          "spread": 1.49
+        },
+        "B cap20": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.702,
+          "spread": 1.49
+        },
+        "C R10": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.95,
+          "spread": 1.47
+        },
+        "C R15": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.95,
+          "spread": 1.47
+        },
+        "C R20": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.95,
+          "spread": 1.47
+        }
+      }
+    },
+    {
+      "id": "mix-85/15 background contamination",
+      "group": "mixed with a majority",
+      "majority": [
+        185,
+        54,
+        48
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 1.7
+        },
+        "B cap10": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 1.7
+        },
+        "B cap15": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 1.7
+        },
+        "B cap20": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 1.7
+        },
+        "C R10": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.85,
+          "spread": 1.64
+        },
+        "C R15": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.85,
+          "spread": 1.64
+        },
+        "C R20": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.85,
+          "spread": 1.64
+        }
+      }
+    },
+    {
+      "id": "mix-70/30",
+      "group": "mixed with a majority",
+      "majority": [
+        185,
+        54,
+        48
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 2.31
+        },
+        "B cap10": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 2.31
+        },
+        "B cap15": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 2.31
+        },
+        "B cap20": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 2.31
+        },
+        "C R10": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 1.92
+        },
+        "C R15": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 1.92
+        },
+        "C R20": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 1.92
+        }
+      }
+    },
+    {
+      "id": "mix-62.5/37.5 (red/blue/red)",
+      "group": "mixed with a majority",
+      "majority": [
+        185,
+        54,
+        48
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#A93940",
+          "errMajority": 6.29,
+          "nearestTruth": 6.29,
+          "absent": true,
+          "share": 1,
+          "spread": 2.91
+        },
+        "B cap10": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.625,
+          "spread": 2.91
+        },
+        "B cap15": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.625,
+          "spread": 2.91
+        },
+        "B cap20": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.625,
+          "spread": 2.91
+        },
+        "C R10": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.625,
+          "spread": 2.24
+        },
+        "C R15": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.625,
+          "spread": 2.24
+        },
+        "C R20": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.625,
+          "spread": 2.24
+        }
+      }
+    },
+    {
+      "id": "mix-50/50",
+      "group": "no majority",
+      "majority": null,
+      "methods": {
+        "A baseline": {
+          "hex": "#734275",
+          "errMajority": null,
+          "nearestTruth": 21.89,
+          "absent": true,
+          "share": 1,
+          "spread": 51.37
+        },
+        "B cap10": {
+          "hex": "#B93630",
+          "errMajority": null,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.5,
+          "spread": 52.42
+        },
+        "B cap15": {
+          "hex": "#B93630",
+          "errMajority": null,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.5,
+          "spread": 52.42
+        },
+        "B cap20": {
+          "hex": "#B93630",
+          "errMajority": null,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.5,
+          "spread": 52.42
+        },
+        "C R10": {
+          "hex": "#B93630",
+          "errMajority": null,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.5,
+          "spread": 52.42
+        },
+        "C R15": {
+          "hex": "#B93630",
+          "errMajority": null,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.5,
+          "spread": 52.42
+        },
+        "C R20": {
+          "hex": "#B93630",
+          "errMajority": null,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.5,
+          "spread": 52.42
+        }
+      }
+    },
+    {
+      "id": "mix-thirds",
+      "group": "no majority",
+      "majority": null,
+      "methods": {
+        "A baseline": {
+          "hex": "#6F6345",
+          "errMajority": null,
+          "nearestTruth": 25.78,
+          "absent": true,
+          "share": 1,
+          "spread": 74.31
+        },
+        "B cap10": {
+          "hex": "#B93630",
+          "errMajority": null,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.333,
+          "spread": 94.65
+        },
+        "B cap15": {
+          "hex": "#B93630",
+          "errMajority": null,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.333,
+          "spread": 94.65
+        },
+        "B cap20": {
+          "hex": "#B93630",
+          "errMajority": null,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.333,
+          "spread": 94.65
+        },
+        "C R10": {
+          "hex": "#B93630",
+          "errMajority": null,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.333,
+          "spread": 97
+        },
+        "C R15": {
+          "hex": "#B93630",
+          "errMajority": null,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.333,
+          "spread": 97
+        },
+        "C R20": {
+          "hex": "#B93630",
+          "errMajority": null,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.333,
+          "spread": 97
+        }
+      }
+    },
+    {
+      "id": "shading-10",
+      "group": "shading on one surface",
+      "majority": [
+        185,
+        54,
+        48
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#BA3630",
+          "errMajority": 0.2,
+          "nearestTruth": 0.2,
+          "absent": false,
+          "share": 1,
+          "spread": 3.77
+        },
+        "B cap10": {
+          "hex": "#BA3630",
+          "errMajority": 0.2,
+          "nearestTruth": 0.2,
+          "absent": false,
+          "share": 0.7,
+          "spread": 3.77
+        },
+        "B cap15": {
+          "hex": "#BA3630",
+          "errMajority": 0.2,
+          "nearestTruth": 0.2,
+          "absent": false,
+          "share": 0.7,
+          "spread": 3.77
+        },
+        "B cap20": {
+          "hex": "#BA3630",
+          "errMajority": 0.2,
+          "nearestTruth": 0.2,
+          "absent": false,
+          "share": 0.7,
+          "spread": 3.77
+        },
+        "C R10": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 3.75
+        },
+        "C R15": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 3.75
+        },
+        "C R20": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 3.75
+        }
+      }
+    },
+    {
+      "id": "shading-20",
+      "group": "shading on one surface",
+      "majority": [
+        185,
+        54,
+        48
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 7.02
+        },
+        "B cap10": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 7.02
+        },
+        "B cap15": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 7.02
+        },
+        "B cap20": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 7.02
+        },
+        "C R10": {
+          "hex": "#C33932",
+          "errMajority": 2.28,
+          "nearestTruth": 2.28,
+          "absent": false,
+          "share": 0.718,
+          "spread": 6.99
+        },
+        "C R15": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.997,
+          "spread": 7.06
+        },
+        "C R20": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 7.02
+        }
+      }
+    },
+    {
+      "id": "shading-30",
+      "group": "shading on one surface",
+      "majority": [
+        185,
+        54,
+        48
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#BA3630",
+          "errMajority": 0.2,
+          "nearestTruth": 0.2,
+          "absent": false,
+          "share": 1,
+          "spread": 10.36
+        },
+        "B cap10": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.481,
+          "spread": 10.36
+        },
+        "B cap15": {
+          "hex": "#BA3630",
+          "errMajority": 0.2,
+          "nearestTruth": 0.2,
+          "absent": false,
+          "share": 0.7,
+          "spread": 10.36
+        },
+        "B cap20": {
+          "hex": "#BA3630",
+          "errMajority": 0.2,
+          "nearestTruth": 0.2,
+          "absent": false,
+          "share": 0.7,
+          "spread": 10.36
+        },
+        "C R10": {
+          "hex": "#CD3C35",
+          "errMajority": 4.57,
+          "nearestTruth": 4.57,
+          "absent": false,
+          "share": 0.496,
+          "spread": 10.05
+        },
+        "C R15": {
+          "hex": "#C03832",
+          "errMajority": 1.57,
+          "nearestTruth": 1.57,
+          "absent": false,
+          "share": 0.729,
+          "spread": 10.39
+        },
+        "C R20": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.958,
+          "spread": 10.37
+        }
+      }
+    },
+    {
+      "id": "highlight-10pct",
+      "group": "highlight / shadow",
+      "majority": [
+        185,
+        54,
+        48
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 1.59
+        },
+        "B cap10": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.701,
+          "spread": 1.59
+        },
+        "B cap15": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.701,
+          "spread": 1.59
+        },
+        "B cap20": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.701,
+          "spread": 1.59
+        },
+        "C R10": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.9,
+          "spread": 1.56
+        },
+        "C R15": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.9,
+          "spread": 1.56
+        },
+        "C R20": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.9,
+          "spread": 1.56
+        }
+      }
+    },
+    {
+      "id": "shadow-15pct",
+      "group": "highlight / shadow",
+      "majority": [
+        185,
+        54,
+        48
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 1,
+          "spread": 1.68
+        },
+        "B cap10": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 1.68
+        },
+        "B cap15": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 1.68
+        },
+        "B cap20": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.7,
+          "spread": 1.68
+        },
+        "C R10": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.85,
+          "spread": 1.65
+        },
+        "C R15": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.85,
+          "spread": 1.65
+        },
+        "C R20": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.85,
+          "spread": 1.65
+        }
+      }
+    },
+    {
+      "id": "shadow-40pct",
+      "group": "highlight / shadow",
+      "majority": [
+        185,
+        54,
+        48
+      ],
+      "methods": {
+        "A baseline": {
+          "hex": "#A9302B",
+          "errMajority": 3.64,
+          "nearestTruth": 3.64,
+          "absent": false,
+          "share": 1,
+          "spread": 3.07
+        },
+        "B cap10": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.6,
+          "spread": 3.07
+        },
+        "B cap15": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.6,
+          "spread": 3.07
+        },
+        "B cap20": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.6,
+          "spread": 3.07
+        },
+        "C R10": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.6,
+          "spread": 2.31
+        },
+        "C R15": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.6,
+          "spread": 2.31
+        },
+        "C R20": {
+          "hex": "#B93630",
+          "errMajority": 0,
+          "nearestTruth": 0,
+          "absent": false,
+          "share": 0.6,
+          "spread": 2.31
+        }
+      }
+    }
+  ]
+}

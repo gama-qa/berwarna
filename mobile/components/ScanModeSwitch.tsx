@@ -4,22 +4,22 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors, MIN_TOUCH, radius, spacing, type } from '@/constants/theme';
 
-export type ScanMode = 'live' | 'focus';
+export type ScanMode = 'object' | 'precise';
 
 const MODES = [
-  { mode: 'live', label: 'Live Scan', short: 'Live', icon: 'radio-outline', hint: 'Warna langsung terbaca saat kamera bergerak' },
-  { mode: 'focus', label: 'Focus Scan', short: 'Fokus', icon: 'camera-outline', hint: 'Ambil foto, lalu pilih area dan lihat penjelasan AI' },
+  { mode: 'object', label: 'Pindai Objek', short: 'Objek', icon: 'sparkles-outline', hint: 'Foto satu benda, AI menjelaskan warna utamanya' },
+  { mode: 'precise', label: 'Pindai Presisi', short: 'Presisi', icon: 'locate-outline', hint: 'Ambil foto, pilih area, lalu ukur warnanya' },
 ] as const;
 
 /**
- * Switches between the two scanners. `replace` (not push) so only one camera screen exists at a time;
+ * Switches between the two scanners (Pindai Objek: AI explains one object; Pindai Presisi: measures a chosen area). `replace` (not push) so only one camera screen exists at a time;
  * each screen releases its camera when it loses focus. State is shown by icon + text + a filled pill.
  */
 export function ScanModeSwitch({ mode, compact = false }: { mode: ScanMode; compact?: boolean }) {
   const router = useRouter();
   const go = (next: ScanMode) => {
     if (next === mode) return;
-    if (next === 'live') router.replace('/live');
+    if (next === 'object') router.replace('/object-scan');
     else router.replace({ pathname: '/scanner', params: { switched: '1' } });
   };
   return (

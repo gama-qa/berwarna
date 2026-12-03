@@ -52,6 +52,8 @@ export interface ScanResponse {
   scan_id: string;
   profile_type: ProfileType;
   color: ColorResult;
+  /** Phase 3I.3: surface-color estimate next to the measurement; only for camera photos (never for gallery/Inspector pixels). */
+  recognition?: import('../services/colorIdentity').ColorRecognition;
 }
 
 export interface ExplainResponse {

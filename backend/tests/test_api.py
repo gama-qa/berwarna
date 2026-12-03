@@ -234,7 +234,7 @@ def test_explain_model_missing_falls_back() -> None:
 def test_explain_poor_quality_recommends_rescan(offline_client: TestClient) -> None:
     dark = image_bytes(solid((5, 5, 5), (200, 200)))
     body = post_image(offline_client, "/v1/ai/explain", data=dark).json()
-    assert body["color"]["quality"]["level"] == "poor"
+    assert body["color"]["quality"]["level"] in ("uncertain", "poor")
     assert body["recommendation"]
 
 
@@ -309,3 +309,21 @@ def test_complete_maps_ollama_failures() -> None:
     for handler, code in cases:
         for client in make_client(handler):
             assert client.post("/v1/ai/complete", data=_complete_form()).json()["error"]["code"] == code
+
+
+def test_complete_retries_once_with_a_closed_think_block_when_a_reasoning_model_returns_nothing() -> None:
+    calls: list[list[dict]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/api/chat":
+            messages = json.loads(request.content)["messages"]
+            calls.append(messages)
+            content = "" if len(calls) == 1 else '{"ok":true}'
+            return httpx.Response(200, json={"message": {"role": "assistant", "content": content, "thinking": "..."}})
+        return ollama_handler("")(request)
+
+    for client in make_client(handler):
+        calls.clear()
+        body = client.post("/v1/ai/complete", data=_complete_form()).json()
+        assert body["content"] == '{"ok":true}'
+        assert len(calls) == 2 and calls[1][-1] == {"role": "assistant", "content": "<think>\n\n</think>\n\n"}

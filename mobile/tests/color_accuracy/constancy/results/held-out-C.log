@@ -1,0 +1,9 @@
+cream-shirt__cast_cool             invalid            - 78004ms invalid_json http=200  raw=
+white-shirt__exposure_055          invalid            - 77840ms invalid_json http=200  raw=
+white-shirt__exposure_075          invalid            - 77391ms invalid_json http=200  raw=
+tan-bag__exposure_055              invalid            - 77662ms invalid_json http=200  raw=
+denim__exposure_055                invalid            - 77182ms invalid_json http=200  raw=
+light-brown__exposure_055          invalid            - 77307ms invalid_json http=200  raw=
+light-brown__exposure_075          invalid            - 77952ms invalid_json http=200  raw=
+royal-blue__exposure_055           invalid            - 77144ms invalid_json http=200  raw=
+{"split":"held-out","model":"qwen3-vl:2b","asked":8,"counts":{"invalid":8}}

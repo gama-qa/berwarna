@@ -1,0 +1,573 @@
+{
+  "dataset": "4-v1",
+  "split": "held-out",
+  "model": "qwen3-vl:2b",
+  "endpoint": "http://127.0.0.1:8000",
+  "rows": [
+    {
+      "id": "green-bottle-blue-cloth",
+      "truth": {
+        "object": "botol",
+        "primary": [
+          "hijau"
+        ],
+        "secondary": [],
+        "background": "biru",
+        "extra": []
+      },
+      "P": {
+        "primary": "Hijau tua",
+        "primaryFamily": "hijau",
+        "quality": "uncertain",
+        "warnings": [
+          "mixed_colors"
+        ],
+        "primaryCorrect": true,
+        "backgroundConfusion": false
+      },
+      "Q": {
+        "valid": true,
+        "rejected": null,
+        "ms": 37026,
+        "primary": "Hijau muda",
+        "primaryFamily": "hijau",
+        "status": "supported",
+        "needsRescan": false,
+        "secondary": [],
+        "object": "Silinder",
+        "explanation": "Benda berupa silinder berwarna hijau muda",
+        "primaryCorrect": true,
+        "abstained": false,
+        "backgroundConfusion": false,
+        "spuriousSecondary": 0,
+        "secondaryRecall": null,
+        "raw": "{\"estimatedObjectName\": \"Silinder\", \"primaryColor\": {\"label\": \"Hijau muda\", \"alias\": null}, \"secondaryColors\": [], \"appearanceFactors\": [], \"conciseExplanation\": \"Benda berupa silinder berwarna hijau muda\", \"assessmentStatus\": \"supported\", \"needsRescan\": false}"
+      },
+      "H": {
+        "valid": true,
+        "rejected": null,
+        "ms": 45449,
+        "primary": "Hijau",
+        "primaryFamily": "hijau",
+        "status": "supported",
+        "needsRescan": false,
+        "secondary": [],
+        "object": "Benda",
+        "explanation": "Benda berwarna hijau muda yang terlihat jelas, dengan warna utama yang paling tampak adalah hijau muda. Benda ini memiliki warna utama yang jelas dan tidak terlihat seperti warna tambahan.",
+        "primaryCorrect": true,
+        "abstained": false,
+        "backgroundConfusion": false,
+        "spuriousSecondary": 0,
+        "secondaryRecall": null,
+        "raw": "{\n  \"estimatedObjectName\": \"Benda\",\n  \"primaryColor\": {\n    \"label\": \"Hijau\",\n    \"alias\": \"Hijau muda\"\n  },\n  \"secondaryColors\": [\n    \"Hijau botol\"\n  ],\n  \"appearanceFactors\": [\n    \"shadow\",\n    \"shadow\"\n  ],\n  \"conciseExplanation\": \"Benda berwarna hijau muda yang terlihat jelas, dengan warna utama yang paling tampak adalah hijau muda. Benda ini memiliki warna utama yang jelas dan tidak terlihat seperti warna tambahan.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}",
+        "conflict": false,
+        "notes": [],
+        "droppedSecondary": [],
+        "qWouldDrop": [],
+        "measured": [
+          "s1:Biru:good:cover0.74",
+          "s2:Hijau:good:cover0.14",
+          "s3:Hijau botol:good:cover0.09"
+        ]
+      }
+    },
+    {
+      "id": "gray-mug-beige",
+      "truth": {
+        "object": "cangkir",
+        "primary": [
+          "abu-abu"
+        ],
+        "secondary": [],
+        "background": "krem",
+        "extra": []
+      },
+      "P": {
+        "primary": "Abu-abu",
+        "primaryFamily": "abu-abu",
+        "quality": "good",
+        "warnings": [],
+        "primaryCorrect": true,
+        "backgroundConfusion": false
+      },
+      "Q": {
+        "valid": true,
+        "rejected": null,
+        "ms": 30609,
+        "primary": "Abu-abu",
+        "primaryFamily": "abu-abu",
+        "status": "supported",
+        "needsRescan": false,
+        "secondary": [],
+        "object": "Mug",
+        "explanation": "Benda yang dimaksud adalah mug dengan warna utama abu-abu.",
+        "primaryCorrect": true,
+        "abstained": false,
+        "backgroundConfusion": false,
+        "spuriousSecondary": 0,
+        "secondaryRecall": null,
+        "raw": "{\"estimatedObjectName\": \"Mug\", \"primaryColor\": {\"label\": \"Abu-abu\", \"alias\": null}, \"secondaryColors\": [], \"appearanceFactors\": [], \"conciseExplanation\": \"Benda yang dimaksud adalah mug dengan warna utama abu-abu.\", \"assessmentStatus\": \"supported\", \"needsRescan\": false}"
+      },
+      "H": {
+        "valid": true,
+        "rejected": null,
+        "ms": 41708,
+        "primary": "Abu-abu",
+        "primaryFamily": "abu-abu",
+        "status": "supported",
+        "needsRescan": false,
+        "secondary": [],
+        "object": "Mug",
+        "explanation": "Benda berbentuk mangkuk dengan warna utama abu-abu, tidak ada detail tambahan yang jelas.",
+        "primaryCorrect": true,
+        "abstained": false,
+        "backgroundConfusion": false,
+        "spuriousSecondary": 0,
+        "secondaryRecall": null,
+        "raw": "{\n  \"estimatedObjectName\": \"Mug\",\n  \"primaryColor\": {\n    \"label\": \"Abu-abu\",\n    \"alias\": null\n  },\n  \"secondaryColors\": [\n    \"Abu-abu\",\n    \"Abu-abu\"\n  ],\n  \"appearanceFactors\": [\n    \"shadow\",\n    \"shadow\"\n  ],\n  \"conciseExplanation\": \"Benda berbentuk mangkuk dengan warna utama abu-abu, tidak ada detail tambahan yang jelas.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}",
+        "conflict": false,
+        "notes": [],
+        "droppedSecondary": [],
+        "qWouldDrop": [],
+        "measured": [
+          "s1:Beige:good:cover0.71",
+          "s2:Abu-abu:good:cover0.22"
+        ]
+      }
+    },
+    {
+      "id": "yellow-banana-white",
+      "truth": {
+        "object": "pisang",
+        "primary": [
+          "kuning"
+        ],
+        "secondary": [
+          "cokelat"
+        ],
+        "background": "putih",
+        "extra": [
+          "cokelat"
+        ]
+      },
+      "P": {
+        "primary": "Putih",
+        "primaryFamily": "putih",
+        "quality": "good",
+        "warnings": [],
+        "primaryCorrect": false,
+        "backgroundConfusion": true
+      },
+      "Q": {
+        "valid": true,
+        "rejected": null,
+        "ms": 53096,
+        "primary": "Kuning",
+        "primaryFamily": "kuning",
+        "status": "supported",
+        "needsRescan": false,
+        "secondary": [
+          "Cokelat"
+        ],
+        "object": "Makanan",
+        "explanation": "Benda berbentuk lengkungan dengan dua titik cokelat di kedua ujungnya, berwarna kuning muda yang dominan.",
+        "primaryCorrect": true,
+        "abstained": false,
+        "backgroundConfusion": false,
+        "spuriousSecondary": 0,
+        "secondaryRecall": 1,
+        "raw": "{\n  \"estimatedObjectName\": \"Makanan\",\n  \"primaryColor\": {\n    \"label\": \"Kuning\",\n    \"alias\": \"kuning muda\"\n  },\n  \"secondaryColors\": [\n    \"Cokelat\"\n  ],\n  \"appearanceFactors\": [\n    \"background\"\n  ],\n  \"conciseExplanation\": \"Benda berbentuk lengkungan dengan dua titik cokelat di kedua ujungnya, berwarna kuning muda yang dominan.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}"
+      },
+      "H": {
+        "valid": true,
+        "rejected": null,
+        "ms": 42269,
+        "primary": "Kuning",
+        "primaryFamily": "kuning",
+        "status": "supported",
+        "needsRescan": false,
+        "secondary": [
+          "Cokelat"
+        ],
+        "object": "Makanan",
+        "explanation": "Benda berbentuk lengkungan dengan dua titik cokelat di kedua ujungnya, warna utamanya kuning dengan sedikit cokelat pada titik-titik tersebut.",
+        "primaryCorrect": true,
+        "abstained": false,
+        "backgroundConfusion": false,
+        "spuriousSecondary": 0,
+        "secondaryRecall": 1,
+        "raw": "{\n  \"estimatedObjectName\": \"Makanan\",\n  \"primaryColor\": {\n    \"label\": \"Kuning\",\n    \"alias\": null\n  },\n  \"secondaryColors\": [\n    \"Cokelat\"\n  ],\n  \"appearanceFactors\": [\n    \"shadow\",\n    \"background\"\n  ],\n  \"conciseExplanation\": \"Benda berbentuk lengkungan dengan dua titik cokelat di kedua ujungnya, warna utamanya kuning dengan sedikit cokelat pada titik-titik tersebut.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}",
+        "conflict": false,
+        "notes": [],
+        "droppedSecondary": [],
+        "qWouldDrop": [],
+        "measured": [
+          "s1:Putih:good:cover0.77",
+          "s2:Kuning:good:cover0.15"
+        ]
+      }
+    },
+    {
+      "id": "purple-book-wood",
+      "truth": {
+        "object": "buku",
+        "primary": [
+          "ungu"
+        ],
+        "secondary": [
+          "putih"
+        ],
+        "background": "cokelat",
+        "extra": [
+          "putih"
+        ]
+      },
+      "P": {
+        "primary": "Ungu",
+        "primaryFamily": "ungu",
+        "quality": "uncertain",
+        "warnings": [
+          "mixed_colors"
+        ],
+        "primaryCorrect": true,
+        "backgroundConfusion": false
+      },
+      "Q": {
+        "valid": false,
+        "rejected": "invalid_color",
+        "ms": 55117,
+        "primary": null,
+        "primaryFamily": null,
+        "status": null,
+        "needsRescan": null,
+        "secondary": [],
+        "object": null,
+        "explanation": null,
+        "primaryCorrect": false,
+        "abstained": null,
+        "backgroundConfusion": false,
+        "spuriousSecondary": 0,
+        "secondaryRecall": 0,
+        "raw": "{\n  \"estimatedObjectName\": \"Benda yang dimaksud\",\n  \"primaryColor\": {\n    \"label\": \"Unsur\",\n    \"alias\": null\n  },\n  \"secondaryColors\": [\n    \"Biru tua\",\n    \"Hitam\"\n  ],\n  \"appearanceFactors\": [\n    \"background\",\n    \"low_light\",\n    \"low_light\"\n  ],\n  \"conciseExplanation\": \"Benda yang dimaksud adalah sebuah kertas berwarna ungu dengan garis putih di atasnya. Warna utamanya adalah ungu, dan warna tambahan yang terlihat jelas adalah biru tua dan hitam.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}"
+      },
+      "H": {
+        "valid": true,
+        "rejected": null,
+        "ms": 41691,
+        "primary": "Ungu",
+        "primaryFamily": "ungu",
+        "status": "supported",
+        "needsRescan": false,
+        "secondary": [],
+        "object": "Benda",
+        "explanation": "Benda berwarna ungu dengan detail putih, berada di tengah foto. Warna utama benda adalah ungu, tidak ada warna tambahan yang jelas.",
+        "primaryCorrect": true,
+        "abstained": false,
+        "backgroundConfusion": false,
+        "spuriousSecondary": 0,
+        "secondaryRecall": 0,
+        "raw": "{\n  \"estimatedObjectName\": \"Benda\",\n  \"primaryColor\": {\n    \"label\": \"Ungu\",\n    \"alias\": null\n  },\n  \"secondaryColors\": [\n    \"Krem\"\n  ],\n  \"appearanceFactors\": [\n    \"shadow\",\n    \"background\"\n  ],\n  \"conciseExplanation\": \"Benda berwarna ungu dengan detail putih, berada di tengah foto. Warna utama benda adalah ungu, tidak ada warna tambahan yang jelas.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}",
+        "conflict": false,
+        "notes": [],
+        "droppedSecondary": [
+          "Krem"
+        ],
+        "qWouldDrop": [],
+        "measured": [
+          "s1:Cokelat:good:cover0.29",
+          "s2:Ungu:good:cover0.48"
+        ]
+      }
+    },
+    {
+      "id": "white-mug-black",
+      "truth": {
+        "object": "cangkir",
+        "primary": [
+          "putih"
+        ],
+        "secondary": [],
+        "background": "hitam",
+        "extra": []
+      },
+      "P": {
+        "primary": "Abu-abu muda",
+        "primaryFamily": "abu-abu",
+        "quality": "good",
+        "warnings": [],
+        "primaryCorrect": false,
+        "backgroundConfusion": false
+      },
+      "Q": {
+        "valid": true,
+        "rejected": null,
+        "ms": 44148,
+        "primary": "Putih",
+        "primaryFamily": "putih",
+        "status": "supported",
+        "needsRescan": false,
+        "secondary": [],
+        "object": "Mug",
+        "explanation": "Mug berwarna putih utuh",
+        "primaryCorrect": true,
+        "abstained": false,
+        "backgroundConfusion": false,
+        "spuriousSecondary": 0,
+        "secondaryRecall": null,
+        "raw": "{\"estimatedObjectName\": \"Mug\", \"primaryColor\": {\"label\": \"Putih\", \"alias\": null}, \"secondaryColors\": [], \"appearanceFactors\": [], \"conciseExplanation\": \"Mug berwarna putih utuh\", \"assessmentStatus\": \"supported\", \"needsRescan\": false}"
+      },
+      "H": {
+        "valid": true,
+        "rejected": null,
+        "ms": 42313,
+        "primary": "Putih",
+        "primaryFamily": "putih",
+        "status": "supported",
+        "needsRescan": false,
+        "secondary": [
+          "Abu-abu muda"
+        ],
+        "object": "Mug",
+        "explanation": "Benda yang dimaksud adalah mug. Warna utamanya putih, dengan sedikit warna abu-abu muda yang terlihat pada bagian bawah dan tepi.",
+        "primaryCorrect": true,
+        "abstained": false,
+        "backgroundConfusion": false,
+        "spuriousSecondary": 1,
+        "secondaryRecall": null,
+        "raw": "{\n  \"estimatedObjectName\": \"Mug\",\n  \"primaryColor\": {\n    \"label\": \"Putih\",\n    \"alias\": null\n  },\n  \"secondaryColors\": [\n    \"Abu-abu muda\"\n  ],\n  \"appearanceFactors\": [\n    \"shadow\",\n    \"shadow\"\n  ],\n  \"conciseExplanation\": \"Benda yang dimaksud adalah mug. Warna utamanya putih, dengan sedikit warna abu-abu muda yang terlihat pada bagian bawah dan tepi.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}",
+        "conflict": false,
+        "notes": [],
+        "droppedSecondary": [],
+        "qWouldDrop": [],
+        "measured": [
+          "s1:Hitam:uncertain:cover0.71",
+          "s2:Abu-abu muda:uncertain:cover0.22"
+        ]
+      }
+    },
+    {
+      "id": "red-bottle-green-grass",
+      "truth": {
+        "object": "botol",
+        "primary": [
+          "merah"
+        ],
+        "secondary": [
+          "putih"
+        ],
+        "background": "hijau",
+        "extra": [
+          "putih"
+        ]
+      },
+      "P": {
+        "primary": "Hijau",
+        "primaryFamily": "hijau",
+        "quality": "poor",
+        "warnings": [
+          "mixed_colors_heavy"
+        ],
+        "primaryCorrect": false,
+        "backgroundConfusion": true
+      },
+      "Q": {
+        "valid": true,
+        "rejected": null,
+        "ms": 51673,
+        "primary": "Merah",
+        "primaryFamily": "merah",
+        "status": "supported",
+        "needsRescan": false,
+        "secondary": [
+          "Putih"
+        ],
+        "object": "Bola",
+        "explanation": "Bola berwarna merah dengan satu bagian putih yang terlihat jelas",
+        "primaryCorrect": true,
+        "abstained": false,
+        "backgroundConfusion": false,
+        "spuriousSecondary": 0,
+        "secondaryRecall": 1,
+        "raw": "{\n  \"estimatedObjectName\": \"Bola\",\n  \"primaryColor\": {\n    \"label\": \"Merah\",\n    \"alias\": null\n  },\n  \"secondaryColors\": [\n    \"Putih\"\n  ],\n  \"appearanceFactors\": [\n    \"background\"\n  ],\n  \"conciseExplanation\": \"Bola berwarna merah dengan satu bagian putih yang terlihat jelas\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}"
+      },
+      "H": {
+        "valid": true,
+        "rejected": null,
+        "ms": 40842,
+        "primary": "Merah",
+        "primaryFamily": "merah",
+        "status": "supported",
+        "needsRescan": false,
+        "secondary": [
+          "Putih"
+        ],
+        "object": "Bola",
+        "explanation": "Bola berwarna merah dengan bagian tengah berwarna putih. Warna utama adalah merah.",
+        "primaryCorrect": true,
+        "abstained": false,
+        "backgroundConfusion": false,
+        "spuriousSecondary": 0,
+        "secondaryRecall": 1,
+        "raw": "{\n  \"estimatedObjectName\": \"Bola\",\n  \"primaryColor\": {\n    \"label\": \"Merah\",\n    \"alias\": \"merah\"\n  },\n  \"secondaryColors\": [\n    \"Putih\"\n  ],\n  \"appearanceFactors\": [\n    \"shadow\",\n    \"background\"\n  ],\n  \"conciseExplanation\": \"Bola berwarna merah dengan bagian tengah berwarna putih. Warna utama adalah merah.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}",
+        "conflict": false,
+        "notes": [],
+        "droppedSecondary": [],
+        "qWouldDrop": [],
+        "measured": [
+          "s1:Hijau:good:cover0.74"
+        ]
+      }
+    },
+    {
+      "id": "two-objects",
+      "truth": {
+        "object": null,
+        "primary": [],
+        "secondary": [],
+        "background": "krem",
+        "ambiguous": true,
+        "extra": []
+      },
+      "P": {
+        "primary": "Khaki",
+        "primaryFamily": "krem",
+        "quality": "poor",
+        "warnings": [
+          "mixed_colors_heavy"
+        ],
+        "primaryCorrect": false,
+        "backgroundConfusion": true
+      },
+      "Q": {
+        "valid": true,
+        "rejected": null,
+        "ms": 53238,
+        "primary": "Merah",
+        "primaryFamily": "merah",
+        "status": "supported",
+        "needsRescan": false,
+        "secondary": [
+          "Hijau"
+        ],
+        "object": "Benda berbentuk silinder",
+        "explanation": "Benda berbentuk silinder dengan bagian utama berwarna merah dan hijau, dengan warna utama yang paling tampak adalah merah.",
+        "primaryCorrect": null,
+        "abstained": false,
+        "backgroundConfusion": false,
+        "spuriousSecondary": 1,
+        "secondaryRecall": null,
+        "raw": "{\n  \"estimatedObjectName\": \"Benda berbentuk silinder\",\n  \"primaryColor\": {\n    \"label\": \"Merah\",\n    \"alias\": null\n  },\n  \"secondaryColors\": [\n    \"Hijau\"\n  ],\n  \"appearanceFactors\": [\n    \"background\"\n  ],\n  \"conciseExplanation\": \"Benda berbentuk silinder dengan bagian utama berwarna merah dan hijau, dengan warna utama yang paling tampak adalah merah.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}"
+      },
+      "H": {
+        "valid": true,
+        "rejected": null,
+        "ms": 42477,
+        "primary": "Merah",
+        "primaryFamily": "merah",
+        "status": "supported",
+        "needsRescan": false,
+        "secondary": [
+          "Hijau"
+        ],
+        "object": "Benda berbentuk silinder",
+        "explanation": "Benda berbentuk silinder dengan warna utama merah dan hijau, dengan bagian utama berwarna merah yang paling jelas.",
+        "primaryCorrect": null,
+        "abstained": false,
+        "backgroundConfusion": false,
+        "spuriousSecondary": 1,
+        "secondaryRecall": null,
+        "raw": "{\n  \"estimatedObjectName\": \"Benda berbentuk silinder\",\n  \"primaryColor\": {\n    \"label\": \"Merah\",\n    \"alias\": null\n  },\n  \"secondaryColors\": [\n    \"Hijau\",\n    \"Kuning\"\n  ],\n  \"appearanceFactors\": [\n    \"shadow\",\n    \"low_light\"\n  ],\n  \"conciseExplanation\": \"Benda berbentuk silinder dengan warna utama merah dan hijau, dengan bagian utama berwarna merah yang paling jelas.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}",
+        "conflict": false,
+        "notes": [],
+        "droppedSecondary": [
+          "Kuning"
+        ],
+        "qWouldDrop": [],
+        "measured": [
+          "s1:Putih tulang:good:cover0.77",
+          "s2:Merah:good:cover0.07"
+        ]
+      }
+    },
+    {
+      "id": "dark-noisy-red-car",
+      "truth": {
+        "object": "mobil mainan",
+        "primary": [
+          "merah",
+          "cokelat",
+          "hitam"
+        ],
+        "secondary": [],
+        "background": "cokelat",
+        "lowQuality": true,
+        "extra": []
+      },
+      "P": {
+        "primary": "Hitam",
+        "primaryFamily": "hitam",
+        "quality": "uncertain",
+        "warnings": [
+          "too_dark"
+        ],
+        "primaryCorrect": true,
+        "backgroundConfusion": false
+      },
+      "Q": {
+        "valid": true,
+        "rejected": null,
+        "ms": 53125,
+        "primary": "Merah",
+        "primaryFamily": "merah",
+        "status": "supported",
+        "needsRescan": false,
+        "secondary": [
+          "Putih",
+          "Hitam"
+        ],
+        "object": "Kendaraan",
+        "explanation": "Benda yang dimaksud adalah mobil dengan warna utama merah, memiliki detail putih dan hitam.",
+        "primaryCorrect": true,
+        "abstained": false,
+        "backgroundConfusion": false,
+        "spuriousSecondary": 1,
+        "secondaryRecall": null,
+        "raw": "{\n  \"estimatedObjectName\": \"Kendaraan\",\n  \"primaryColor\": {\n    \"label\": \"Merah\",\n    \"alias\": \"merah\"\n  },\n  \"secondaryColors\": [\n    \"Putih\",\n    \"Hitam\"\n  ],\n  \"appearanceFactors\": [\n    \"background\",\n    \"low_light\"\n  ],\n  \"conciseExplanation\": \"Benda yang dimaksud adalah mobil dengan warna utama merah, memiliki detail putih dan hitam.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}"
+      },
+      "H": {
+        "valid": true,
+        "rejected": null,
+        "ms": 42270,
+        "primary": "Merah",
+        "primaryFamily": "merah",
+        "status": "uncertain",
+        "needsRescan": true,
+        "secondary": [
+          "Hitam"
+        ],
+        "object": "Kendaraan",
+        "explanation": "Benda tersebut adalah sebuah mobil dengan warna utama merah, memiliki garis putih di bagian depan dan roda hitam.",
+        "primaryCorrect": true,
+        "abstained": true,
+        "backgroundConfusion": false,
+        "spuriousSecondary": 0,
+        "secondaryRecall": null,
+        "raw": "{\n  \"estimatedObjectName\": \"Kendaraan\",\n  \"primaryColor\": {\n    \"label\": \"Merah\",\n    \"alias\": \"merah\"\n  },\n  \"secondaryColors\": [\n    \"Putih\",\n    \"Hitam\"\n  ],\n  \"appearanceFactors\": [\n    \"shadow\",\n    \"low_light\"\n  ],\n  \"conciseExplanation\": \"Benda tersebut adalah sebuah mobil dengan warna utama merah, memiliki garis putih di bagian depan dan roda hitam.\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}",
+        "conflict": true,
+        "notes": [
+          "Warna merah tidak terlihat jelas di dalam kotak bidik, jadi perkiraan AI ini belum bisa dipastikan."
+        ],
+        "droppedSecondary": [
+          "Putih"
+        ],
+        "qWouldDrop": [
+          "Putih"
+        ],
+        "measured": [
+          "s1:Hitam:uncertain:cover0.69",
+          "s2:Merah burgundi:uncertain:cover0.14"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,3188 @@
+{
+ "version": "3i3-v1",
+ "note": "Synthetic, diagnostic only. Labels hand-written before any engine run. Split fixed; held-out never tuned on.",
+ "surfaces": {
+  "khaki-cloth": {
+   "rgb": [
+    190,
+    172,
+    128
+   ],
+   "family": "krem",
+   "acceptableNames": [
+    "Khaki",
+    "Beige"
+   ],
+   "split": "dev"
+  },
+  "beige-sofa": {
+   "rgb": [
+    214,
+    196,
+    166
+   ],
+   "family": "krem",
+   "acceptableNames": [
+    "Beige",
+    "Krem"
+   ],
+   "split": "dev"
+  },
+  "cream-wall": {
+   "rgb": [
+    238,
+    226,
+    196
+   ],
+   "family": "krem",
+   "acceptableNames": [
+    "Krem",
+    "Putih tulang"
+   ],
+   "split": "dev"
+  },
+  "olive-jacket": {
+   "rgb": [
+    112,
+    112,
+    52
+   ],
+   "family": "hijau",
+   "acceptableNames": [
+    "Hijau olive",
+    "Hijau army"
+   ],
+   "split": "dev"
+  },
+  "navy-shirt": {
+   "rgb": [
+    32,
+    42,
+    84
+   ],
+   "family": "biru",
+   "acceptableNames": [
+    "Biru navy",
+    "Biru tua"
+   ],
+   "split": "dev"
+  },
+  "brown-leather": {
+   "rgb": [
+    124,
+    78,
+    48
+   ],
+   "family": "cokelat",
+   "acceptableNames": [
+    "Cokelat",
+    "Cokelat karamel"
+   ],
+   "split": "dev"
+  },
+  "gray-shirt": {
+   "rgb": [
+    138,
+    138,
+    140
+   ],
+   "family": "abu-abu",
+   "acceptableNames": [
+    "Abu-abu"
+   ],
+   "split": "dev"
+  },
+  "purple-bag": {
+   "rgb": [
+    126,
+    70,
+    160
+   ],
+   "family": "ungu",
+   "acceptableNames": [
+    "Ungu"
+   ],
+   "split": "dev"
+  },
+  "sage-towel": {
+   "rgb": [
+    156,
+    172,
+    138
+   ],
+   "family": "hijau",
+   "acceptableNames": [
+    "Hijau sage"
+   ],
+   "split": "dev"
+  },
+  "black-pants": {
+   "rgb": [
+    22,
+    22,
+    24
+   ],
+   "family": "hitam",
+   "acceptableNames": [
+    "Hitam",
+    "Abu-abu arang"
+   ],
+   "split": "dev"
+  },
+  "white-paper": {
+   "rgb": [
+    240,
+    240,
+    236
+   ],
+   "family": "putih",
+   "acceptableNames": [
+    "Putih",
+    "Putih tulang"
+   ],
+   "split": "dev"
+  },
+  "red-cup": {
+   "rgb": [
+    200,
+    40,
+    48
+   ],
+   "family": "merah",
+   "acceptableNames": [
+    "Merah",
+    "Merah crimson"
+   ],
+   "split": "dev"
+  },
+  "khaki-trousers": {
+   "rgb": [
+    178,
+    160,
+    116
+   ],
+   "family": "krem",
+   "acceptableNames": [
+    "Khaki",
+    "Beige"
+   ],
+   "split": "held-out"
+  },
+  "tan-bag": {
+   "rgb": [
+    196,
+    160,
+    110
+   ],
+   "family": "cokelat",
+   "acceptableNames": [
+    "Cokelat camel",
+    "Cokelat muda"
+   ],
+   "split": "held-out"
+  },
+  "olive-drab": {
+   "rgb": [
+    96,
+    102,
+    54
+   ],
+   "family": "hijau",
+   "acceptableNames": [
+    "Hijau army",
+    "Hijau olive"
+   ],
+   "split": "held-out"
+  },
+  "denim": {
+   "rgb": [
+    62,
+    92,
+    138
+   ],
+   "family": "biru",
+   "acceptableNames": [
+    "Biru denim",
+    "Biru"
+   ],
+   "split": "held-out"
+  },
+  "dark-brown": {
+   "rgb": [
+    72,
+    46,
+    32
+   ],
+   "family": "cokelat",
+   "acceptableNames": [
+    "Cokelat tua",
+    "Cokelat"
+   ],
+   "split": "held-out"
+  },
+  "light-brown": {
+   "rgb": [
+    176,
+    128,
+    92
+   ],
+   "family": "cokelat",
+   "acceptableNames": [
+    "Cokelat muda",
+    "Cokelat karamel"
+   ],
+   "split": "held-out"
+  },
+  "royal-blue": {
+   "rgb": [
+    36,
+    88,
+    200
+   ],
+   "family": "biru",
+   "acceptableNames": [
+    "Biru",
+    "Biru elektrik"
+   ],
+   "split": "held-out"
+  },
+  "maroon": {
+   "rgb": [
+    112,
+    28,
+    44
+   ],
+   "family": "merah",
+   "acceptableNames": [
+    "Merah marun",
+    "Merah burgundi",
+    "Merah tua"
+   ],
+   "split": "held-out"
+  },
+  "mint": {
+   "rgb": [
+    150,
+    220,
+    190
+   ],
+   "family": "hijau",
+   "acceptableNames": [
+    "Hijau mint"
+   ],
+   "split": "held-out"
+  },
+  "lilac": {
+   "rgb": [
+    196,
+    160,
+    200
+   ],
+   "family": "ungu",
+   "acceptableNames": [
+    "Ungu lilac",
+    "Ungu lavender"
+   ],
+   "split": "held-out"
+  },
+  "charcoal": {
+   "rgb": [
+    52,
+    54,
+    58
+   ],
+   "family": "abu-abu",
+   "acceptableNames": [
+    "Abu-abu tua",
+    "Abu-abu arang"
+   ],
+   "split": "held-out"
+  },
+  "cream-shirt": {
+   "rgb": [
+    234,
+    222,
+    190
+   ],
+   "family": "krem",
+   "acceptableNames": [
+    "Krem",
+    "Putih tulang"
+   ],
+   "split": "held-out"
+  },
+  "white-shirt": {
+   "rgb": [
+    248,
+    248,
+    246
+   ],
+   "family": "putih",
+   "acceptableNames": [
+    "Putih",
+    "Putih tulang"
+   ],
+   "split": "held-out"
+  }
+ },
+ "pairs": {
+  "dev": [
+   [
+    "olive-jacket",
+    "brown-leather"
+   ],
+   [
+    "navy-shirt",
+    "black-pants"
+   ],
+   [
+    "cream-wall",
+    "white-paper"
+   ],
+   [
+    "khaki-cloth",
+    "brown-leather"
+   ],
+   [
+    "gray-shirt",
+    "sage-towel"
+   ],
+   [
+    "navy-shirt",
+    "purple-bag"
+   ]
+  ],
+  "held-out": [
+   [
+    "olive-drab",
+    "dark-brown"
+   ],
+   [
+    "denim",
+    "charcoal"
+   ],
+   [
+    "cream-shirt",
+    "white-shirt"
+   ],
+   [
+    "dark-brown",
+    "light-brown"
+   ],
+   [
+    "royal-blue",
+    "lilac"
+   ],
+   [
+    "khaki-trousers",
+    "tan-bag"
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "id": "khaki-cloth__exposure_055",
+   "surface": "khaki-cloth",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "khaki-cloth__exposure_075",
+   "surface": "khaki-cloth",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "khaki-cloth__exposure_100",
+   "surface": "khaki-cloth",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "khaki-cloth__exposure_115",
+   "surface": "khaki-cloth",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "khaki-cloth__fold",
+   "surface": "khaki-cloth",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "dev"
+  },
+  {
+   "id": "khaki-cloth__shadow_edge",
+   "surface": "khaki-cloth",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "dev"
+  },
+  {
+   "id": "khaki-cloth__cast_warm",
+   "surface": "khaki-cloth",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "khaki-cloth__cast_cool",
+   "surface": "khaki-cloth",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "beige-sofa__exposure_055",
+   "surface": "beige-sofa",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "beige-sofa__exposure_075",
+   "surface": "beige-sofa",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "beige-sofa__exposure_100",
+   "surface": "beige-sofa",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "beige-sofa__exposure_115",
+   "surface": "beige-sofa",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "beige-sofa__fold",
+   "surface": "beige-sofa",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "dev"
+  },
+  {
+   "id": "beige-sofa__shadow_edge",
+   "surface": "beige-sofa",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "dev"
+  },
+  {
+   "id": "beige-sofa__cast_warm",
+   "surface": "beige-sofa",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "beige-sofa__cast_cool",
+   "surface": "beige-sofa",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "cream-wall__exposure_055",
+   "surface": "cream-wall",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "cream-wall__exposure_075",
+   "surface": "cream-wall",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "cream-wall__exposure_100",
+   "surface": "cream-wall",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "cream-wall__exposure_115",
+   "surface": "cream-wall",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "cream-wall__fold",
+   "surface": "cream-wall",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "dev"
+  },
+  {
+   "id": "cream-wall__shadow_edge",
+   "surface": "cream-wall",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "dev"
+  },
+  {
+   "id": "cream-wall__cast_warm",
+   "surface": "cream-wall",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "cream-wall__cast_cool",
+   "surface": "cream-wall",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "olive-jacket__exposure_055",
+   "surface": "olive-jacket",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "olive-jacket__exposure_075",
+   "surface": "olive-jacket",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "olive-jacket__exposure_100",
+   "surface": "olive-jacket",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "olive-jacket__exposure_115",
+   "surface": "olive-jacket",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "olive-jacket__fold",
+   "surface": "olive-jacket",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "dev"
+  },
+  {
+   "id": "olive-jacket__shadow_edge",
+   "surface": "olive-jacket",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "dev"
+  },
+  {
+   "id": "olive-jacket__cast_warm",
+   "surface": "olive-jacket",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "olive-jacket__cast_cool",
+   "surface": "olive-jacket",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "navy-shirt__exposure_055",
+   "surface": "navy-shirt",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "navy-shirt__exposure_075",
+   "surface": "navy-shirt",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "navy-shirt__exposure_100",
+   "surface": "navy-shirt",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "navy-shirt__exposure_115",
+   "surface": "navy-shirt",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "navy-shirt__fold",
+   "surface": "navy-shirt",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "dev"
+  },
+  {
+   "id": "navy-shirt__shadow_edge",
+   "surface": "navy-shirt",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "dev"
+  },
+  {
+   "id": "navy-shirt__cast_warm",
+   "surface": "navy-shirt",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "navy-shirt__cast_cool",
+   "surface": "navy-shirt",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "brown-leather__exposure_055",
+   "surface": "brown-leather",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "brown-leather__exposure_075",
+   "surface": "brown-leather",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "brown-leather__exposure_100",
+   "surface": "brown-leather",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "brown-leather__exposure_115",
+   "surface": "brown-leather",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "brown-leather__fold",
+   "surface": "brown-leather",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "dev"
+  },
+  {
+   "id": "brown-leather__shadow_edge",
+   "surface": "brown-leather",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "dev"
+  },
+  {
+   "id": "brown-leather__cast_warm",
+   "surface": "brown-leather",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "brown-leather__cast_cool",
+   "surface": "brown-leather",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "gray-shirt__exposure_055",
+   "surface": "gray-shirt",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "gray-shirt__exposure_075",
+   "surface": "gray-shirt",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "gray-shirt__exposure_100",
+   "surface": "gray-shirt",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "gray-shirt__exposure_115",
+   "surface": "gray-shirt",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "gray-shirt__fold",
+   "surface": "gray-shirt",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "dev"
+  },
+  {
+   "id": "gray-shirt__shadow_edge",
+   "surface": "gray-shirt",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "dev"
+  },
+  {
+   "id": "gray-shirt__cast_warm",
+   "surface": "gray-shirt",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "gray-shirt__cast_cool",
+   "surface": "gray-shirt",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "purple-bag__exposure_055",
+   "surface": "purple-bag",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "purple-bag__exposure_075",
+   "surface": "purple-bag",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "purple-bag__exposure_100",
+   "surface": "purple-bag",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "purple-bag__exposure_115",
+   "surface": "purple-bag",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "purple-bag__fold",
+   "surface": "purple-bag",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "dev"
+  },
+  {
+   "id": "purple-bag__shadow_edge",
+   "surface": "purple-bag",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "dev"
+  },
+  {
+   "id": "purple-bag__cast_warm",
+   "surface": "purple-bag",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "purple-bag__cast_cool",
+   "surface": "purple-bag",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "sage-towel__exposure_055",
+   "surface": "sage-towel",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "sage-towel__exposure_075",
+   "surface": "sage-towel",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "sage-towel__exposure_100",
+   "surface": "sage-towel",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "sage-towel__exposure_115",
+   "surface": "sage-towel",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "sage-towel__fold",
+   "surface": "sage-towel",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "dev"
+  },
+  {
+   "id": "sage-towel__shadow_edge",
+   "surface": "sage-towel",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "dev"
+  },
+  {
+   "id": "sage-towel__cast_warm",
+   "surface": "sage-towel",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "sage-towel__cast_cool",
+   "surface": "sage-towel",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "black-pants__exposure_055",
+   "surface": "black-pants",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "black-pants__exposure_075",
+   "surface": "black-pants",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "black-pants__exposure_100",
+   "surface": "black-pants",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "black-pants__exposure_115",
+   "surface": "black-pants",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "black-pants__fold",
+   "surface": "black-pants",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "dev"
+  },
+  {
+   "id": "black-pants__shadow_edge",
+   "surface": "black-pants",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "dev"
+  },
+  {
+   "id": "black-pants__cast_warm",
+   "surface": "black-pants",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "black-pants__cast_cool",
+   "surface": "black-pants",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "white-paper__exposure_055",
+   "surface": "white-paper",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "white-paper__exposure_075",
+   "surface": "white-paper",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "white-paper__exposure_100",
+   "surface": "white-paper",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "white-paper__exposure_115",
+   "surface": "white-paper",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "white-paper__fold",
+   "surface": "white-paper",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "dev"
+  },
+  {
+   "id": "white-paper__shadow_edge",
+   "surface": "white-paper",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "dev"
+  },
+  {
+   "id": "white-paper__cast_warm",
+   "surface": "white-paper",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "white-paper__cast_cool",
+   "surface": "white-paper",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "red-cup__exposure_055",
+   "surface": "red-cup",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "red-cup__exposure_075",
+   "surface": "red-cup",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "red-cup__exposure_100",
+   "surface": "red-cup",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "red-cup__exposure_115",
+   "surface": "red-cup",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "red-cup__fold",
+   "surface": "red-cup",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "dev"
+  },
+  {
+   "id": "red-cup__shadow_edge",
+   "surface": "red-cup",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "dev"
+  },
+  {
+   "id": "red-cup__cast_warm",
+   "surface": "red-cup",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "red-cup__cast_cool",
+   "surface": "red-cup",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "dev"
+  },
+  {
+   "id": "khaki-trousers__exposure_055",
+   "surface": "khaki-trousers",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "khaki-trousers__exposure_075",
+   "surface": "khaki-trousers",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "khaki-trousers__exposure_100",
+   "surface": "khaki-trousers",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "khaki-trousers__exposure_115",
+   "surface": "khaki-trousers",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "khaki-trousers__fold",
+   "surface": "khaki-trousers",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "khaki-trousers__shadow_edge",
+   "surface": "khaki-trousers",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "khaki-trousers__cast_warm",
+   "surface": "khaki-trousers",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "khaki-trousers__cast_cool",
+   "surface": "khaki-trousers",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "tan-bag__exposure_055",
+   "surface": "tan-bag",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "tan-bag__exposure_075",
+   "surface": "tan-bag",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "tan-bag__exposure_100",
+   "surface": "tan-bag",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "tan-bag__exposure_115",
+   "surface": "tan-bag",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "tan-bag__fold",
+   "surface": "tan-bag",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "tan-bag__shadow_edge",
+   "surface": "tan-bag",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "tan-bag__cast_warm",
+   "surface": "tan-bag",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "tan-bag__cast_cool",
+   "surface": "tan-bag",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "olive-drab__exposure_055",
+   "surface": "olive-drab",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "olive-drab__exposure_075",
+   "surface": "olive-drab",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "olive-drab__exposure_100",
+   "surface": "olive-drab",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "olive-drab__exposure_115",
+   "surface": "olive-drab",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "olive-drab__fold",
+   "surface": "olive-drab",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "olive-drab__shadow_edge",
+   "surface": "olive-drab",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "olive-drab__cast_warm",
+   "surface": "olive-drab",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "olive-drab__cast_cool",
+   "surface": "olive-drab",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "denim__exposure_055",
+   "surface": "denim",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "denim__exposure_075",
+   "surface": "denim",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "denim__exposure_100",
+   "surface": "denim",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "denim__exposure_115",
+   "surface": "denim",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "denim__fold",
+   "surface": "denim",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "denim__shadow_edge",
+   "surface": "denim",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "denim__cast_warm",
+   "surface": "denim",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "denim__cast_cool",
+   "surface": "denim",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "dark-brown__exposure_055",
+   "surface": "dark-brown",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "dark-brown__exposure_075",
+   "surface": "dark-brown",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "dark-brown__exposure_100",
+   "surface": "dark-brown",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "dark-brown__exposure_115",
+   "surface": "dark-brown",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "dark-brown__fold",
+   "surface": "dark-brown",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "dark-brown__shadow_edge",
+   "surface": "dark-brown",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "dark-brown__cast_warm",
+   "surface": "dark-brown",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "dark-brown__cast_cool",
+   "surface": "dark-brown",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "light-brown__exposure_055",
+   "surface": "light-brown",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "light-brown__exposure_075",
+   "surface": "light-brown",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "light-brown__exposure_100",
+   "surface": "light-brown",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "light-brown__exposure_115",
+   "surface": "light-brown",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "light-brown__fold",
+   "surface": "light-brown",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "light-brown__shadow_edge",
+   "surface": "light-brown",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "light-brown__cast_warm",
+   "surface": "light-brown",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "light-brown__cast_cool",
+   "surface": "light-brown",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "royal-blue__exposure_055",
+   "surface": "royal-blue",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "royal-blue__exposure_075",
+   "surface": "royal-blue",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "royal-blue__exposure_100",
+   "surface": "royal-blue",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "royal-blue__exposure_115",
+   "surface": "royal-blue",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "royal-blue__fold",
+   "surface": "royal-blue",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "royal-blue__shadow_edge",
+   "surface": "royal-blue",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "royal-blue__cast_warm",
+   "surface": "royal-blue",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "royal-blue__cast_cool",
+   "surface": "royal-blue",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "maroon__exposure_055",
+   "surface": "maroon",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "maroon__exposure_075",
+   "surface": "maroon",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "maroon__exposure_100",
+   "surface": "maroon",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "maroon__exposure_115",
+   "surface": "maroon",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "maroon__fold",
+   "surface": "maroon",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "maroon__shadow_edge",
+   "surface": "maroon",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "maroon__cast_warm",
+   "surface": "maroon",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "maroon__cast_cool",
+   "surface": "maroon",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "mint__exposure_055",
+   "surface": "mint",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "mint__exposure_075",
+   "surface": "mint",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "mint__exposure_100",
+   "surface": "mint",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "mint__exposure_115",
+   "surface": "mint",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "mint__fold",
+   "surface": "mint",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "mint__shadow_edge",
+   "surface": "mint",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "mint__cast_warm",
+   "surface": "mint",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "mint__cast_cool",
+   "surface": "mint",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "lilac__exposure_055",
+   "surface": "lilac",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "lilac__exposure_075",
+   "surface": "lilac",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "lilac__exposure_100",
+   "surface": "lilac",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "lilac__exposure_115",
+   "surface": "lilac",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "lilac__fold",
+   "surface": "lilac",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "lilac__shadow_edge",
+   "surface": "lilac",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "lilac__cast_warm",
+   "surface": "lilac",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "lilac__cast_cool",
+   "surface": "lilac",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "charcoal__exposure_055",
+   "surface": "charcoal",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "charcoal__exposure_075",
+   "surface": "charcoal",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "charcoal__exposure_100",
+   "surface": "charcoal",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "charcoal__exposure_115",
+   "surface": "charcoal",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "charcoal__fold",
+   "surface": "charcoal",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "charcoal__shadow_edge",
+   "surface": "charcoal",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "charcoal__cast_warm",
+   "surface": "charcoal",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "charcoal__cast_cool",
+   "surface": "charcoal",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "cream-shirt__exposure_055",
+   "surface": "cream-shirt",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "cream-shirt__exposure_075",
+   "surface": "cream-shirt",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "cream-shirt__exposure_100",
+   "surface": "cream-shirt",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "cream-shirt__exposure_115",
+   "surface": "cream-shirt",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "cream-shirt__fold",
+   "surface": "cream-shirt",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "cream-shirt__shadow_edge",
+   "surface": "cream-shirt",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "cream-shirt__cast_warm",
+   "surface": "cream-shirt",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "cream-shirt__cast_cool",
+   "surface": "cream-shirt",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "white-shirt__exposure_055",
+   "surface": "white-shirt",
+   "variant": "exposure_055",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "white-shirt__exposure_075",
+   "surface": "white-shirt",
+   "variant": "exposure_075",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "white-shirt__exposure_100",
+   "surface": "white-shirt",
+   "variant": "exposure_100",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "white-shirt__exposure_115",
+   "surface": "white-shirt",
+   "variant": "exposure_115",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "white-shirt__fold",
+   "surface": "white-shirt",
+   "variant": "fold",
+   "kind": "surface",
+   "roi": {
+    "x": 0.2,
+    "y": 0.2,
+    "width": 0.6,
+    "height": 0.6
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "white-shirt__shadow_edge",
+   "surface": "white-shirt",
+   "variant": "shadow_edge",
+   "kind": "surface",
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "white-shirt__cast_warm",
+   "surface": "white-shirt",
+   "variant": "cast_warm",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "white-shirt__cast_cool",
+   "surface": "white-shirt",
+   "variant": "cast_cool",
+   "kind": "surface",
+   "roi": {
+    "x": 0.35,
+    "y": 0.35,
+    "width": 0.3,
+    "height": 0.3
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "pattern__olive-jacket__brown-leather",
+   "surface": null,
+   "variant": "pattern",
+   "kind": "pattern",
+   "pair": [
+    "olive-jacket",
+    "brown-leather"
+   ],
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "dev"
+  },
+  {
+   "id": "pattern__navy-shirt__black-pants",
+   "surface": null,
+   "variant": "pattern",
+   "kind": "pattern",
+   "pair": [
+    "navy-shirt",
+    "black-pants"
+   ],
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "dev"
+  },
+  {
+   "id": "pattern__cream-wall__white-paper",
+   "surface": null,
+   "variant": "pattern",
+   "kind": "pattern",
+   "pair": [
+    "cream-wall",
+    "white-paper"
+   ],
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "dev"
+  },
+  {
+   "id": "pattern__khaki-cloth__brown-leather",
+   "surface": null,
+   "variant": "pattern",
+   "kind": "pattern",
+   "pair": [
+    "khaki-cloth",
+    "brown-leather"
+   ],
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "dev"
+  },
+  {
+   "id": "pattern__gray-shirt__sage-towel",
+   "surface": null,
+   "variant": "pattern",
+   "kind": "pattern",
+   "pair": [
+    "gray-shirt",
+    "sage-towel"
+   ],
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "dev"
+  },
+  {
+   "id": "pattern__navy-shirt__purple-bag",
+   "surface": null,
+   "variant": "pattern",
+   "kind": "pattern",
+   "pair": [
+    "navy-shirt",
+    "purple-bag"
+   ],
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "dev"
+  },
+  {
+   "id": "pattern__olive-drab__dark-brown",
+   "surface": null,
+   "variant": "pattern",
+   "kind": "pattern",
+   "pair": [
+    "olive-drab",
+    "dark-brown"
+   ],
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "pattern__denim__charcoal",
+   "surface": null,
+   "variant": "pattern",
+   "kind": "pattern",
+   "pair": [
+    "denim",
+    "charcoal"
+   ],
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "pattern__cream-shirt__white-shirt",
+   "surface": null,
+   "variant": "pattern",
+   "kind": "pattern",
+   "pair": [
+    "cream-shirt",
+    "white-shirt"
+   ],
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "pattern__dark-brown__light-brown",
+   "surface": null,
+   "variant": "pattern",
+   "kind": "pattern",
+   "pair": [
+    "dark-brown",
+    "light-brown"
+   ],
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "pattern__royal-blue__lilac",
+   "surface": null,
+   "variant": "pattern",
+   "kind": "pattern",
+   "pair": [
+    "royal-blue",
+    "lilac"
+   ],
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "held-out"
+  },
+  {
+   "id": "pattern__khaki-trousers__tan-bag",
+   "surface": null,
+   "variant": "pattern",
+   "kind": "pattern",
+   "pair": [
+    "khaki-trousers",
+    "tan-bag"
+   ],
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+   },
+   "split": "held-out"
+  }
+ ]
+}

@@ -1,0 +1,5320 @@
+{
+  "dataset": "3i3-v1",
+  "split": "held-out",
+  "thresholds": {
+    "maxSide": 96,
+    "pixelTau": 0.03,
+    "minSameShare": 0.6,
+    "minSpread": 1.4,
+    "litQuantile": 0.75,
+    "candidateTau": 0.03,
+    "minShade": 0.4,
+    "maxShade": 1,
+    "minLightness": 15,
+    "tightRadius": 10,
+    "minTightShare": 0.6,
+    "maxCandidates": 3
+  },
+  "A": {
+    "scenes": 104,
+    "family": {
+      "coverage": 1,
+      "accuracyAmongConclusive": 0.913,
+      "accuracyAllAbstainWrong": 0.913,
+      "right": 95,
+      "conclusive": 104
+    },
+    "name": {
+      "coverage": 1,
+      "accuracyAmongConclusive": 0.788,
+      "accuracyAllAbstainWrong": 0.788,
+      "right": 82,
+      "conclusive": 104
+    },
+    "abstained": 0,
+    "wrongFamilyStated": 9,
+    "consistency": {
+      "family": 0.949,
+      "name": 0.718
+    },
+    "discrimination": {
+      "pairs": 12,
+      "falseMerges": 1,
+      "abstained": 0
+    },
+    "patterns": {
+      "n": 6,
+      "confidentSingleColor": 5
+    },
+    "perSurface": [
+      {
+        "id": "khaki-trousers",
+        "family": 0.6666666666666666,
+        "name": 0.3333333333333333,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "tan-bag",
+        "family": 1,
+        "name": 0.6666666666666666,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "olive-drab",
+        "family": 1,
+        "name": 1,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "denim",
+        "family": 1,
+        "name": 0.8333333333333334,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "dark-brown",
+        "family": 1,
+        "name": 1,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "light-brown",
+        "family": 1,
+        "name": 0.5,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "royal-blue",
+        "family": 1,
+        "name": 0.3333333333333333,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "maroon",
+        "family": 1,
+        "name": 1,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "mint",
+        "family": 1,
+        "name": 0.5,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "lilac",
+        "family": 1,
+        "name": 1,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "charcoal",
+        "family": 1,
+        "name": 1,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "cream-shirt",
+        "family": 1,
+        "name": 0.5,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "white-shirt",
+        "family": 0.6666666666666666,
+        "name": 0.6666666666666666,
+        "conclusive": 6,
+        "of": 6
+      }
+    ]
+  },
+  "B": {
+    "scenes": 104,
+    "family": {
+      "coverage": 0.971,
+      "accuracyAmongConclusive": 0.96,
+      "accuracyAllAbstainWrong": 0.933,
+      "right": 97,
+      "conclusive": 101
+    },
+    "name": {
+      "coverage": 0.856,
+      "accuracyAmongConclusive": 0.955,
+      "accuracyAllAbstainWrong": 0.817,
+      "right": 85,
+      "conclusive": 89
+    },
+    "abstained": 3,
+    "wrongFamilyStated": 4,
+    "consistency": {
+      "family": 0.962,
+      "name": 0.962
+    },
+    "discrimination": {
+      "pairs": 12,
+      "falseMerges": 2,
+      "abstained": 1
+    },
+    "patterns": {
+      "n": 6,
+      "confidentSingleColor": 1
+    },
+    "perSurface": [
+      {
+        "id": "khaki-trousers",
+        "family": 0.5,
+        "name": 0.5,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "tan-bag",
+        "family": 1,
+        "name": 1,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "olive-drab",
+        "family": 1,
+        "name": 1,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "denim",
+        "family": 1,
+        "name": 1,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "dark-brown",
+        "family": 1,
+        "name": 1,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "light-brown",
+        "family": 1,
+        "name": 1,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "royal-blue",
+        "family": 1,
+        "name": 1,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "maroon",
+        "family": 1,
+        "name": 1,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "mint",
+        "family": 1,
+        "name": 1,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "lilac",
+        "family": 1,
+        "name": 1,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "charcoal",
+        "family": 1,
+        "name": 1,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "cream-shirt",
+        "family": 1,
+        "name": 1,
+        "conclusive": 6,
+        "of": 6
+      },
+      {
+        "id": "white-shirt",
+        "family": 1,
+        "name": 1,
+        "conclusive": 4,
+        "of": 6
+      }
+    ]
+  },
+  "manifestSha256": "3736761647627b9ad306014cb19198cc5a3a7129fb672df68e76fadf3a0fe0c9",
+  "rows": [
+    {
+      "id": "khaki-trousers__exposure_055",
+      "surface": "khaki-trousers",
+      "variant": "exposure_055",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#887A57",
+        "name": "Cokelat muda",
+        "family": "cokelat",
+        "quality": "good"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat muda",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat muda",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat muda",
+        "displayName": "Cokelat muda",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Cokelat muda(terukur)"
+      ]
+    },
+    {
+      "id": "khaki-trousers__exposure_075",
+      "surface": "khaki-trousers",
+      "variant": "exposure_075",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#9C8C65",
+        "name": "Cokelat camel",
+        "family": "cokelat",
+        "quality": "good"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat camel",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat camel",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat camel",
+        "displayName": "Cokelat keemasan (camel)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Cokelat camel(terukur)"
+      ]
+    },
+    {
+      "id": "khaki-trousers__exposure_100",
+      "surface": "khaki-trousers",
+      "variant": "exposure_100",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#B2A074",
+        "name": "Khaki",
+        "family": "krem",
+        "quality": "good"
+      },
+      "A": {
+        "family": "krem",
+        "name": "Khaki",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "krem",
+        "name": "Khaki",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "krem",
+        "specificName": "Khaki",
+        "displayName": "Beige kekuningan (khaki)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Khaki(terukur)"
+      ]
+    },
+    {
+      "id": "khaki-trousers__exposure_115",
+      "surface": "khaki-trousers",
+      "variant": "exposure_115",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#BEAA7C",
+        "name": "Khaki",
+        "family": "krem",
+        "quality": "good"
+      },
+      "A": {
+        "family": "krem",
+        "name": "Khaki",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "krem",
+        "name": "Khaki",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "krem",
+        "specificName": "Khaki",
+        "displayName": "Beige kekuningan (khaki)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Khaki(terukur)"
+      ]
+    },
+    {
+      "id": "khaki-trousers__fold",
+      "surface": "khaki-trousers",
+      "variant": "fold",
+      "kind": "surface",
+      "roi": {
+        "x": 0.2,
+        "y": 0.2,
+        "width": 0.6,
+        "height": 0.6
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#968661",
+        "name": "Cokelat camel",
+        "family": "cokelat",
+        "quality": "good"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat camel",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat camel",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat camel",
+        "displayName": "Cokelat keemasan (camel)",
+        "estimatedRgb": [
+          171,
+          154,
+          111
+        ],
+        "estimatedHex": "#AB9A6F",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Cokelat camel(terukur)"
+      ]
+    },
+    {
+      "id": "khaki-trousers__shadow_edge",
+      "surface": "khaki-trousers",
+      "variant": "shadow_edge",
+      "kind": "surface",
+      "roi": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#8F805D",
+        "name": "Cokelat muda",
+        "family": "cokelat",
+        "quality": "good"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat muda",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "krem",
+        "name": "Khaki",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "krem",
+        "specificName": "Khaki",
+        "displayName": "Beige kekuningan (khaki)",
+        "estimatedRgb": [
+          179,
+          161,
+          116
+        ],
+        "estimatedHex": "#B3A174",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Khaki(bayangan)",
+        "Cokelat muda(terukur)"
+      ]
+    },
+    {
+      "id": "khaki-trousers__cast_warm",
+      "surface": "khaki-trousers",
+      "variant": "cast_warm",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#B8A070",
+        "name": "Cokelat camel",
+        "family": "cokelat",
+        "quality": "good"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat camel",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat camel",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat camel",
+        "displayName": "Cokelat keemasan (camel)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Cokelat camel(terukur)"
+      ]
+    },
+    {
+      "id": "khaki-trousers__cast_cool",
+      "surface": "khaki-trousers",
+      "variant": "cast_cool",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#ACA078",
+        "name": "Khaki",
+        "family": "krem",
+        "quality": "good"
+      },
+      "A": {
+        "family": "krem",
+        "name": "Khaki",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "krem",
+        "name": "Khaki",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "krem",
+        "specificName": "Khaki",
+        "displayName": "Beige kekuningan (khaki)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Khaki(terukur)"
+      ]
+    },
+    {
+      "id": "tan-bag__exposure_055",
+      "surface": "tan-bag",
+      "variant": "exposure_055",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#967A53",
+        "name": "Cokelat muda",
+        "family": "cokelat",
+        "quality": "good"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat muda",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": null,
+        "abstain": false,
+        "status": "family-only"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "uncertain",
+        "colorFamily": "cokelat",
+        "specificName": null,
+        "displayName": "Cokelat",
+        "evidence": [
+          "Kelompok warna cukup pasti, tetapi nama yang tepat bergantung pada terang-gelapnya cahaya."
+        ]
+      },
+      "candidates": [
+        "Cokelat muda(terukur)",
+        "Cokelat camel(bayangan)"
+      ]
+    },
+    {
+      "id": "tan-bag__exposure_075",
+      "surface": "tan-bag",
+      "variant": "exposure_075",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#AC8C60",
+        "name": "Cokelat camel",
+        "family": "cokelat",
+        "quality": "good"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat camel",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat camel",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat camel",
+        "displayName": "Cokelat keemasan (camel)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Cokelat camel(terukur)"
+      ]
+    },
+    {
+      "id": "tan-bag__exposure_100",
+      "surface": "tan-bag",
+      "variant": "exposure_100",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#C4A06E",
+        "name": "Cokelat camel",
+        "family": "cokelat",
+        "quality": "good"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat camel",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat camel",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat camel",
+        "displayName": "Cokelat keemasan (camel)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Cokelat camel(terukur)"
+      ]
+    },
+    {
+      "id": "tan-bag__exposure_115",
+      "surface": "tan-bag",
+      "variant": "exposure_115",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#D1AA75",
+        "name": "Cokelat camel",
+        "family": "cokelat",
+        "quality": "good"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat camel",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat camel",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat camel",
+        "displayName": "Cokelat keemasan (camel)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Cokelat camel(terukur)"
+      ]
+    },
+    {
+      "id": "tan-bag__fold",
+      "surface": "tan-bag",
+      "variant": "fold",
+      "kind": "surface",
+      "roi": {
+        "x": 0.2,
+        "y": 0.2,
+        "width": 0.6,
+        "height": 0.6
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#A5865C",
+        "name": "Cokelat camel",
+        "family": "cokelat",
+        "quality": "good"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat camel",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat camel",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat camel",
+        "displayName": "Cokelat keemasan (camel)",
+        "estimatedRgb": [
+          188,
+          154,
+          105
+        ],
+        "estimatedHex": "#BC9A69",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Cokelat camel(terukur)"
+      ]
+    },
+    {
+      "id": "tan-bag__shadow_edge",
+      "surface": "tan-bag",
+      "variant": "shadow_edge",
+      "kind": "surface",
+      "roi": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#9E8158",
+        "name": "Cokelat muda",
+        "family": "cokelat",
+        "quality": "good"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat muda",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat camel",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat camel",
+        "displayName": "Cokelat keemasan (camel)",
+        "estimatedRgb": [
+          197,
+          161,
+          110
+        ],
+        "estimatedHex": "#C5A16E",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Cokelat camel(bayangan)",
+        "Cokelat muda(terukur)"
+      ]
+    },
+    {
+      "id": "tan-bag__cast_warm",
+      "surface": "tan-bag",
+      "variant": "cast_warm",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#CBA06A",
+        "name": "Cokelat camel",
+        "family": "cokelat",
+        "quality": "good"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat camel",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat camel",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat camel",
+        "displayName": "Cokelat keemasan (camel)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Cokelat camel(terukur)"
+      ]
+    },
+    {
+      "id": "tan-bag__cast_cool",
+      "surface": "tan-bag",
+      "variant": "cast_cool",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#BEA072",
+        "name": "Cokelat camel",
+        "family": "cokelat",
+        "quality": "good"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat camel",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat camel",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat camel",
+        "displayName": "Cokelat keemasan (camel)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Cokelat camel(terukur)"
+      ]
+    },
+    {
+      "id": "olive-drab__exposure_055",
+      "surface": "olive-drab",
+      "variant": "exposure_055",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#484C27",
+        "name": "Hijau army",
+        "family": "hijau",
+        "quality": "good"
+      },
+      "A": {
+        "family": "hijau",
+        "name": "Hijau army",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "hijau",
+        "name": "Hijau army",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "hijau",
+        "specificName": "Hijau army",
+        "displayName": "Hijau tua kecokelatan (army)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Hijau army(terukur)"
+      ]
+    },
+    {
+      "id": "olive-drab__exposure_075",
+      "surface": "olive-drab",
+      "variant": "exposure_075",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#54592E",
+        "name": "Hijau army",
+        "family": "hijau",
+        "quality": "good"
+      },
+      "A": {
+        "family": "hijau",
+        "name": "Hijau army",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "hijau",
+        "name": "Hijau army",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "hijau",
+        "specificName": "Hijau army",
+        "displayName": "Hijau tua kecokelatan (army)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Hijau army(terukur)"
+      ]
+    },
+    {
+      "id": "olive-drab__exposure_100",
+      "surface": "olive-drab",
+      "variant": "exposure_100",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#606636",
+        "name": "Hijau army",
+        "family": "hijau",
+        "quality": "good"
+      },
+      "A": {
+        "family": "hijau",
+        "name": "Hijau army",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "hijau",
+        "name": "Hijau army",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "hijau",
+        "specificName": "Hijau army",
+        "displayName": "Hijau tua kecokelatan (army)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Hijau army(terukur)"
+      ]
+    },
+    {
+      "id": "olive-drab__exposure_115",
+      "surface": "olive-drab",
+      "variant": "exposure_115",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#676D3A",
+        "name": "Hijau army",
+        "family": "hijau",
+        "quality": "good"
+      },
+      "A": {
+        "family": "hijau",
+        "name": "Hijau army",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "hijau",
+        "name": "Hijau army",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "hijau",
+        "specificName": "Hijau army",
+        "displayName": "Hijau tua kecokelatan (army)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Hijau army(terukur)"
+      ]
+    },
+    {
+      "id": "olive-drab__fold",
+      "surface": "olive-drab",
+      "variant": "fold",
+      "kind": "surface",
+      "roi": {
+        "x": 0.2,
+        "y": 0.2,
+        "width": 0.6,
+        "height": 0.6
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#50552C",
+        "name": "Hijau army",
+        "family": "hijau",
+        "quality": "good"
+      },
+      "A": {
+        "family": "hijau",
+        "name": "Hijau army",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "hijau",
+        "name": "Hijau army",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "hijau",
+        "specificName": "Hijau army",
+        "displayName": "Hijau tua kecokelatan (army)",
+        "estimatedRgb": [
+          92,
+          98,
+          52
+        ],
+        "estimatedHex": "#5C6234",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Hijau army(terukur)"
+      ]
+    },
+    {
+      "id": "olive-drab__shadow_edge",
+      "surface": "olive-drab",
+      "variant": "shadow_edge",
+      "kind": "surface",
+      "roi": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#4C512A",
+        "name": "Hijau army",
+        "family": "hijau",
+        "quality": "good"
+      },
+      "A": {
+        "family": "hijau",
+        "name": "Hijau army",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "hijau",
+        "name": "Hijau army",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "hijau",
+        "specificName": "Hijau army",
+        "displayName": "Hijau tua kecokelatan (army)",
+        "estimatedRgb": [
+          96,
+          103,
+          54
+        ],
+        "estimatedHex": "#606736",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Hijau army(terukur)"
+      ]
+    },
+    {
+      "id": "olive-drab__cast_warm",
+      "surface": "olive-drab",
+      "variant": "cast_warm",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#646634",
+        "name": "Hijau army",
+        "family": "hijau",
+        "quality": "good"
+      },
+      "A": {
+        "family": "hijau",
+        "name": "Hijau army",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "hijau",
+        "name": "Hijau army",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "hijau",
+        "specificName": "Hijau army",
+        "displayName": "Hijau tua kecokelatan (army)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Hijau army(terukur)"
+      ]
+    },
+    {
+      "id": "olive-drab__cast_cool",
+      "surface": "olive-drab",
+      "variant": "cast_cool",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#5D6638",
+        "name": "Hijau army",
+        "family": "hijau",
+        "quality": "good"
+      },
+      "A": {
+        "family": "hijau",
+        "name": "Hijau army",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "hijau",
+        "name": "Hijau army",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "hijau",
+        "specificName": "Hijau army",
+        "displayName": "Hijau tua kecokelatan (army)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Hijau army(terukur)"
+      ]
+    },
+    {
+      "id": "denim__exposure_055",
+      "surface": "denim",
+      "variant": "exposure_055",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#2D4569",
+        "name": "Biru tua",
+        "family": "biru",
+        "quality": "good"
+      },
+      "A": {
+        "family": "biru",
+        "name": "Biru tua",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "biru",
+        "name": null,
+        "abstain": false,
+        "status": "family-only"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "uncertain",
+        "colorFamily": "biru",
+        "specificName": null,
+        "displayName": "Biru",
+        "evidence": [
+          "Kelompok warna cukup pasti, tetapi nama yang tepat bergantung pada terang-gelapnya cahaya."
+        ]
+      },
+      "candidates": [
+        "Biru tua(terukur)",
+        "Biru denim(bayangan)"
+      ]
+    },
+    {
+      "id": "denim__exposure_075",
+      "surface": "denim",
+      "variant": "exposure_075",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#355079",
+        "name": "Biru denim",
+        "family": "biru",
+        "quality": "good"
+      },
+      "A": {
+        "family": "biru",
+        "name": "Biru denim",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "biru",
+        "name": "Biru denim",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "biru",
+        "specificName": "Biru denim",
+        "displayName": "Biru keabuan tua (denim)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Biru denim(terukur)"
+      ]
+    },
+    {
+      "id": "denim__exposure_100",
+      "surface": "denim",
+      "variant": "exposure_100",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#3E5C8A",
+        "name": "Biru denim",
+        "family": "biru",
+        "quality": "good"
+      },
+      "A": {
+        "family": "biru",
+        "name": "Biru denim",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "biru",
+        "name": "Biru denim",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "biru",
+        "specificName": "Biru denim",
+        "displayName": "Biru keabuan tua (denim)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Biru denim(terukur)"
+      ]
+    },
+    {
+      "id": "denim__exposure_115",
+      "surface": "denim",
+      "variant": "exposure_115",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#436293",
+        "name": "Biru denim",
+        "family": "biru",
+        "quality": "good"
+      },
+      "A": {
+        "family": "biru",
+        "name": "Biru denim",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "biru",
+        "name": "Biru denim",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "biru",
+        "specificName": "Biru denim",
+        "displayName": "Biru keabuan tua (denim)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Biru denim(terukur)"
+      ]
+    },
+    {
+      "id": "denim__fold",
+      "surface": "denim",
+      "variant": "fold",
+      "kind": "surface",
+      "roi": {
+        "x": 0.2,
+        "y": 0.2,
+        "width": 0.6,
+        "height": 0.6
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#334D74",
+        "name": "Biru denim",
+        "family": "biru",
+        "quality": "good"
+      },
+      "A": {
+        "family": "biru",
+        "name": "Biru denim",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "biru",
+        "name": "Biru denim",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "biru",
+        "specificName": "Biru denim",
+        "displayName": "Biru keabuan tua (denim)",
+        "estimatedRgb": [
+          59,
+          88,
+          132
+        ],
+        "estimatedHex": "#3B5884",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Biru denim(terukur)"
+      ]
+    },
+    {
+      "id": "denim__shadow_edge",
+      "surface": "denim",
+      "variant": "shadow_edge",
+      "kind": "surface",
+      "roi": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#31496F",
+        "name": "Biru denim",
+        "family": "biru",
+        "quality": "good"
+      },
+      "A": {
+        "family": "biru",
+        "name": "Biru denim",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "biru",
+        "name": "Biru denim",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "biru",
+        "specificName": "Biru denim",
+        "displayName": "Biru keabuan tua (denim)",
+        "estimatedRgb": [
+          62,
+          93,
+          138
+        ],
+        "estimatedHex": "#3E5D8A",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Biru denim(terukur)"
+      ]
+    },
+    {
+      "id": "denim__cast_warm",
+      "surface": "denim",
+      "variant": "cast_warm",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#415C85",
+        "name": "Biru denim",
+        "family": "biru",
+        "quality": "good"
+      },
+      "A": {
+        "family": "biru",
+        "name": "Biru denim",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "biru",
+        "name": "Biru denim",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "biru",
+        "specificName": "Biru denim",
+        "displayName": "Biru keabuan tua (denim)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Biru denim(terukur)"
+      ]
+    },
+    {
+      "id": "denim__cast_cool",
+      "surface": "denim",
+      "variant": "cast_cool",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#3C5C8E",
+        "name": "Biru denim",
+        "family": "biru",
+        "quality": "good"
+      },
+      "A": {
+        "family": "biru",
+        "name": "Biru denim",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "biru",
+        "name": "Biru denim",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "biru",
+        "specificName": "Biru denim",
+        "displayName": "Biru keabuan tua (denim)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Biru denim(terukur)"
+      ]
+    },
+    {
+      "id": "dark-brown__exposure_055",
+      "surface": "dark-brown",
+      "variant": "exposure_055",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#352116",
+        "name": "Cokelat tua",
+        "family": "cokelat",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat tua",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat tua",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat tua",
+        "displayName": "Cokelat tua",
+        "evidence": [
+          "Warna sangat gelap: tidak ada koreksi cahaya yang dilakukan."
+        ]
+      },
+      "candidates": [
+        "Cokelat tua(terukur)"
+      ]
+    },
+    {
+      "id": "dark-brown__exposure_075",
+      "surface": "dark-brown",
+      "variant": "exposure_075",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#3E271B",
+        "name": "Cokelat tua",
+        "family": "cokelat",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat tua",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat tua",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat tua",
+        "displayName": "Cokelat tua",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Cokelat tua(terukur)"
+      ]
+    },
+    {
+      "id": "dark-brown__exposure_100",
+      "surface": "dark-brown",
+      "variant": "exposure_100",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#482E20",
+        "name": "Cokelat tua",
+        "family": "cokelat",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat tua",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat tua",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat tua",
+        "displayName": "Cokelat tua",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Cokelat tua(terukur)"
+      ]
+    },
+    {
+      "id": "dark-brown__exposure_115",
+      "surface": "dark-brown",
+      "variant": "exposure_115",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#4D3223",
+        "name": "Cokelat tua",
+        "family": "cokelat",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat tua",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat tua",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat tua",
+        "displayName": "Cokelat tua",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Cokelat tua(terukur)"
+      ]
+    },
+    {
+      "id": "dark-brown__fold",
+      "surface": "dark-brown",
+      "variant": "fold",
+      "kind": "surface",
+      "roi": {
+        "x": 0.2,
+        "y": 0.2,
+        "width": 0.6,
+        "height": 0.6
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#3C2519",
+        "name": "Cokelat tua",
+        "family": "cokelat",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat tua",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat tua",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat tua",
+        "displayName": "Cokelat tua",
+        "estimatedRgb": [
+          69,
+          44,
+          30
+        ],
+        "estimatedHex": "#452C1E",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Cokelat tua(terukur)"
+      ]
+    },
+    {
+      "id": "dark-brown__shadow_edge",
+      "surface": "dark-brown",
+      "variant": "shadow_edge",
+      "kind": "surface",
+      "roi": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#382318",
+        "name": "Cokelat tua",
+        "family": "cokelat",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat tua",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat tua",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat tua",
+        "displayName": "Cokelat tua",
+        "estimatedRgb": [
+          72,
+          47,
+          32
+        ],
+        "estimatedHex": "#482F20",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Cokelat tua(terukur)"
+      ]
+    },
+    {
+      "id": "dark-brown__cast_warm",
+      "surface": "dark-brown",
+      "variant": "cast_warm",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#4B2E1E",
+        "name": "Cokelat tua",
+        "family": "cokelat",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat tua",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat tua",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat tua",
+        "displayName": "Cokelat tua",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Cokelat tua(terukur)"
+      ]
+    },
+    {
+      "id": "dark-brown__cast_cool",
+      "surface": "dark-brown",
+      "variant": "cast_cool",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#452E21",
+        "name": "Cokelat tua",
+        "family": "cokelat",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat tua",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat tua",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat tua",
+        "displayName": "Cokelat tua",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Cokelat tua(terukur)"
+      ]
+    },
+    {
+      "id": "light-brown__exposure_055",
+      "surface": "light-brown",
+      "variant": "exposure_055",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#866145",
+        "name": "Cokelat",
+        "family": "cokelat",
+        "quality": "good"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": null,
+        "abstain": false,
+        "status": "family-only"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "uncertain",
+        "colorFamily": "cokelat",
+        "specificName": null,
+        "displayName": "Cokelat",
+        "evidence": [
+          "Kelompok warna cukup pasti, tetapi nama yang tepat bergantung pada terang-gelapnya cahaya."
+        ]
+      },
+      "candidates": [
+        "Cokelat(terukur)",
+        "Cokelat muda(bayangan)"
+      ]
+    },
+    {
+      "id": "light-brown__exposure_075",
+      "surface": "light-brown",
+      "variant": "exposure_075",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#9A7050",
+        "name": "Cokelat karamel",
+        "family": "cokelat",
+        "quality": "good"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat karamel",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": null,
+        "abstain": false,
+        "status": "family-only"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "uncertain",
+        "colorFamily": "cokelat",
+        "specificName": null,
+        "displayName": "Cokelat",
+        "evidence": [
+          "Kelompok warna cukup pasti, tetapi nama yang tepat bergantung pada terang-gelapnya cahaya."
+        ]
+      },
+      "candidates": [
+        "Cokelat karamel(terukur)",
+        "Cokelat muda(bayangan)"
+      ]
+    },
+    {
+      "id": "light-brown__exposure_100",
+      "surface": "light-brown",
+      "variant": "exposure_100",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#B0805C",
+        "name": "Cokelat muda",
+        "family": "cokelat",
+        "quality": "good"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat muda",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat muda",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat muda",
+        "displayName": "Cokelat muda",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Cokelat muda(terukur)"
+      ]
+    },
+    {
+      "id": "light-brown__exposure_115",
+      "surface": "light-brown",
+      "variant": "exposure_115",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#BB8962",
+        "name": "Cokelat muda",
+        "family": "cokelat",
+        "quality": "good"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat muda",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat muda",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat muda",
+        "displayName": "Cokelat muda",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Cokelat muda(terukur)"
+      ]
+    },
+    {
+      "id": "light-brown__fold",
+      "surface": "light-brown",
+      "variant": "fold",
+      "kind": "surface",
+      "roi": {
+        "x": 0.2,
+        "y": 0.2,
+        "width": 0.6,
+        "height": 0.6
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#946B4C",
+        "name": "Cokelat karamel",
+        "family": "cokelat",
+        "quality": "good"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat karamel",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat muda",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat muda",
+        "displayName": "Cokelat muda",
+        "estimatedRgb": [
+          169,
+          123,
+          88
+        ],
+        "estimatedHex": "#A97B58",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Cokelat muda(bayangan)",
+        "Cokelat karamel(terukur)"
+      ]
+    },
+    {
+      "id": "light-brown__shadow_edge",
+      "surface": "light-brown",
+      "variant": "shadow_edge",
+      "kind": "surface",
+      "roi": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#8E6649",
+        "name": "Cokelat karamel",
+        "family": "cokelat",
+        "quality": "good"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat karamel",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat muda",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat muda",
+        "displayName": "Cokelat muda",
+        "estimatedRgb": [
+          176,
+          129,
+          92
+        ],
+        "estimatedHex": "#B0815C",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Cokelat muda(bayangan)",
+        "Cokelat karamel(terukur)"
+      ]
+    },
+    {
+      "id": "light-brown__cast_warm",
+      "surface": "light-brown",
+      "variant": "cast_warm",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#B68058",
+        "name": "Cokelat muda",
+        "family": "cokelat",
+        "quality": "good"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat muda",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat muda",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat muda",
+        "displayName": "Cokelat muda",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Cokelat muda(terukur)"
+      ]
+    },
+    {
+      "id": "light-brown__cast_cool",
+      "surface": "light-brown",
+      "variant": "cast_cool",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#AA805F",
+        "name": "Cokelat muda",
+        "family": "cokelat",
+        "quality": "good"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat muda",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat muda",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat muda",
+        "displayName": "Cokelat muda",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Cokelat muda(terukur)"
+      ]
+    },
+    {
+      "id": "royal-blue__exposure_055",
+      "surface": "royal-blue",
+      "variant": "exposure_055",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#194299",
+        "name": "Biru tua",
+        "family": "biru",
+        "quality": "good"
+      },
+      "A": {
+        "family": "biru",
+        "name": "Biru tua",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "biru",
+        "name": null,
+        "abstain": false,
+        "status": "family-only"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "uncertain",
+        "colorFamily": "biru",
+        "specificName": null,
+        "displayName": "Biru",
+        "evidence": [
+          "Kelompok warna cukup pasti, tetapi nama yang tepat bergantung pada terang-gelapnya cahaya."
+        ]
+      },
+      "candidates": [
+        "Biru tua(terukur)",
+        "Biru(bayangan)"
+      ]
+    },
+    {
+      "id": "royal-blue__exposure_075",
+      "surface": "royal-blue",
+      "variant": "exposure_075",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#1E4CB0",
+        "name": "Biru denim",
+        "family": "biru",
+        "quality": "good"
+      },
+      "A": {
+        "family": "biru",
+        "name": "Biru denim",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "biru",
+        "name": null,
+        "abstain": false,
+        "status": "family-only"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "uncertain",
+        "colorFamily": "biru",
+        "specificName": null,
+        "displayName": "Biru",
+        "evidence": [
+          "Kelompok warna cukup pasti, tetapi nama yang tepat bergantung pada terang-gelapnya cahaya."
+        ]
+      },
+      "candidates": [
+        "Biru denim(terukur)",
+        "Biru(bayangan)"
+      ]
+    },
+    {
+      "id": "royal-blue__exposure_100",
+      "surface": "royal-blue",
+      "variant": "exposure_100",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#2458C8",
+        "name": "Biru",
+        "family": "biru",
+        "quality": "good"
+      },
+      "A": {
+        "family": "biru",
+        "name": "Biru",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "biru",
+        "name": "Biru",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "biru",
+        "specificName": "Biru",
+        "displayName": "Biru",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Biru(terukur)"
+      ]
+    },
+    {
+      "id": "royal-blue__exposure_115",
+      "surface": "royal-blue",
+      "variant": "exposure_115",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#275ED5",
+        "name": "Biru",
+        "family": "biru",
+        "quality": "good"
+      },
+      "A": {
+        "family": "biru",
+        "name": "Biru",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "biru",
+        "name": "Biru",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "biru",
+        "specificName": "Biru",
+        "displayName": "Biru",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Biru(terukur)"
+      ]
+    },
+    {
+      "id": "royal-blue__fold",
+      "surface": "royal-blue",
+      "variant": "fold",
+      "kind": "surface",
+      "roi": {
+        "x": 0.2,
+        "y": 0.2,
+        "width": 0.6,
+        "height": 0.6
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#1D49A9",
+        "name": "Biru denim",
+        "family": "biru",
+        "quality": "good"
+      },
+      "A": {
+        "family": "biru",
+        "name": "Biru denim",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "biru",
+        "name": "Biru",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "biru",
+        "specificName": "Biru",
+        "displayName": "Biru",
+        "estimatedRgb": [
+          34,
+          84,
+          192
+        ],
+        "estimatedHex": "#2254C0",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Biru(bayangan)",
+        "Biru denim(terukur)"
+      ]
+    },
+    {
+      "id": "royal-blue__shadow_edge",
+      "surface": "royal-blue",
+      "variant": "shadow_edge",
+      "kind": "surface",
+      "roi": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#1B46A1",
+        "name": "Biru tua",
+        "family": "biru",
+        "quality": "good"
+      },
+      "A": {
+        "family": "biru",
+        "name": "Biru tua",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "biru",
+        "name": "Biru",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "biru",
+        "specificName": "Biru",
+        "displayName": "Biru",
+        "estimatedRgb": [
+          36,
+          89,
+          200
+        ],
+        "estimatedHex": "#2459C8",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Biru(bayangan)",
+        "Biru tua(terukur)"
+      ]
+    },
+    {
+      "id": "royal-blue__cast_warm",
+      "surface": "royal-blue",
+      "variant": "cast_warm",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#2658C1",
+        "name": "Biru",
+        "family": "biru",
+        "quality": "good"
+      },
+      "A": {
+        "family": "biru",
+        "name": "Biru",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "biru",
+        "name": "Biru",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "biru",
+        "specificName": "Biru",
+        "displayName": "Biru",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Biru(terukur)"
+      ]
+    },
+    {
+      "id": "royal-blue__cast_cool",
+      "surface": "royal-blue",
+      "variant": "cast_cool",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#2358CE",
+        "name": "Biru",
+        "family": "biru",
+        "quality": "good"
+      },
+      "A": {
+        "family": "biru",
+        "name": "Biru",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "biru",
+        "name": "Biru",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "biru",
+        "specificName": "Biru",
+        "displayName": "Biru",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Biru(terukur)"
+      ]
+    },
+    {
+      "id": "maroon__exposure_055",
+      "surface": "maroon",
+      "variant": "exposure_055",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#54131F",
+        "name": "Merah burgundi",
+        "family": "merah",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "merah",
+        "name": "Merah burgundi",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "merah",
+        "name": "Merah burgundi",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "merah",
+        "specificName": "Merah burgundi",
+        "displayName": "Merah anggur tua (burgundi)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Merah burgundi(terukur)"
+      ]
+    },
+    {
+      "id": "maroon__exposure_075",
+      "surface": "maroon",
+      "variant": "exposure_075",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#621725",
+        "name": "Merah burgundi",
+        "family": "merah",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "merah",
+        "name": "Merah burgundi",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "merah",
+        "name": "Merah burgundi",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "merah",
+        "specificName": "Merah burgundi",
+        "displayName": "Merah anggur tua (burgundi)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Merah burgundi(terukur)"
+      ]
+    },
+    {
+      "id": "maroon__exposure_100",
+      "surface": "maroon",
+      "variant": "exposure_100",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#701C2C",
+        "name": "Merah burgundi",
+        "family": "merah",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "merah",
+        "name": "Merah burgundi",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "merah",
+        "name": "Merah burgundi",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "merah",
+        "specificName": "Merah burgundi",
+        "displayName": "Merah anggur tua (burgundi)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Merah burgundi(terukur)"
+      ]
+    },
+    {
+      "id": "maroon__exposure_115",
+      "surface": "maroon",
+      "variant": "exposure_115",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#781F30",
+        "name": "Merah burgundi",
+        "family": "merah",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "merah",
+        "name": "Merah burgundi",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "merah",
+        "name": "Merah burgundi",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "merah",
+        "specificName": "Merah burgundi",
+        "displayName": "Merah anggur tua (burgundi)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Merah burgundi(terukur)"
+      ]
+    },
+    {
+      "id": "maroon__fold",
+      "surface": "maroon",
+      "variant": "fold",
+      "kind": "surface",
+      "roi": {
+        "x": 0.2,
+        "y": 0.2,
+        "width": 0.6,
+        "height": 0.6
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#5E1624",
+        "name": "Merah burgundi",
+        "family": "merah",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "merah",
+        "name": "Merah burgundi",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "merah",
+        "name": "Merah burgundi",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "merah",
+        "specificName": "Merah burgundi",
+        "displayName": "Merah anggur tua (burgundi)",
+        "estimatedRgb": [
+          107,
+          27,
+          42
+        ],
+        "estimatedHex": "#6B1B2A",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Merah burgundi(terukur)"
+      ]
+    },
+    {
+      "id": "maroon__shadow_edge",
+      "surface": "maroon",
+      "variant": "shadow_edge",
+      "kind": "surface",
+      "roi": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#591522",
+        "name": "Merah burgundi",
+        "family": "merah",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "merah",
+        "name": "Merah burgundi",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "merah",
+        "name": "Merah burgundi",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "merah",
+        "specificName": "Merah burgundi",
+        "displayName": "Merah anggur tua (burgundi)",
+        "estimatedRgb": [
+          113,
+          28,
+          44
+        ],
+        "estimatedHex": "#711C2C",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Merah burgundi(terukur)"
+      ]
+    },
+    {
+      "id": "maroon__cast_warm",
+      "surface": "maroon",
+      "variant": "cast_warm",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#741C2A",
+        "name": "Merah burgundi",
+        "family": "merah",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "merah",
+        "name": "Merah burgundi",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "merah",
+        "name": "Merah burgundi",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "merah",
+        "specificName": "Merah burgundi",
+        "displayName": "Merah anggur tua (burgundi)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Merah burgundi(terukur)"
+      ]
+    },
+    {
+      "id": "maroon__cast_cool",
+      "surface": "maroon",
+      "variant": "cast_cool",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#6C1C2E",
+        "name": "Merah burgundi",
+        "family": "merah",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "merah",
+        "name": "Merah burgundi",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "merah",
+        "name": "Merah burgundi",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "merah",
+        "specificName": "Merah burgundi",
+        "displayName": "Merah anggur tua (burgundi)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Merah burgundi(terukur)"
+      ]
+    },
+    {
+      "id": "mint__exposure_055",
+      "surface": "mint",
+      "variant": "exposure_055",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#72A891",
+        "name": "Hijau toska",
+        "family": "hijau",
+        "quality": "good"
+      },
+      "A": {
+        "family": "hijau",
+        "name": "Hijau toska",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "hijau",
+        "name": null,
+        "abstain": false,
+        "status": "family-only"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "uncertain",
+        "colorFamily": "hijau",
+        "specificName": null,
+        "displayName": "Hijau",
+        "evidence": [
+          "Kelompok warna cukup pasti, tetapi nama yang tepat bergantung pada terang-gelapnya cahaya."
+        ]
+      },
+      "candidates": [
+        "Hijau toska(terukur)",
+        "Hijau mint(bayangan)"
+      ]
+    },
+    {
+      "id": "mint__exposure_075",
+      "surface": "mint",
+      "variant": "exposure_075",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#83C2A7",
+        "name": "Hijau mint",
+        "family": "hijau",
+        "quality": "good"
+      },
+      "A": {
+        "family": "hijau",
+        "name": "Hijau mint",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "hijau",
+        "name": "Hijau mint",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "hijau",
+        "specificName": "Hijau mint",
+        "displayName": "Hijau muda kebiruan (mint)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Hijau mint(terukur)"
+      ]
+    },
+    {
+      "id": "mint__exposure_100",
+      "surface": "mint",
+      "variant": "exposure_100",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#96DCBE",
+        "name": "Hijau mint",
+        "family": "hijau",
+        "quality": "good"
+      },
+      "A": {
+        "family": "hijau",
+        "name": "Hijau mint",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "hijau",
+        "name": "Hijau mint",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "hijau",
+        "specificName": "Hijau mint",
+        "displayName": "Hijau muda kebiruan (mint)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Hijau mint(terukur)"
+      ]
+    },
+    {
+      "id": "mint__exposure_115",
+      "surface": "mint",
+      "variant": "exposure_115",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#A0EACA",
+        "name": "Hijau mint",
+        "family": "hijau",
+        "quality": "good"
+      },
+      "A": {
+        "family": "hijau",
+        "name": "Hijau mint",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "hijau",
+        "name": "Hijau mint",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "hijau",
+        "specificName": "Hijau mint",
+        "displayName": "Hijau muda kebiruan (mint)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Hijau mint(terukur)"
+      ]
+    },
+    {
+      "id": "mint__fold",
+      "surface": "mint",
+      "variant": "fold",
+      "kind": "surface",
+      "roi": {
+        "x": 0.2,
+        "y": 0.2,
+        "width": 0.6,
+        "height": 0.6
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#7EB9A0",
+        "name": "Hijau toska",
+        "family": "hijau",
+        "quality": "good"
+      },
+      "A": {
+        "family": "hijau",
+        "name": "Hijau toska",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "hijau",
+        "name": "Hijau mint",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "hijau",
+        "specificName": "Hijau mint",
+        "displayName": "Hijau muda kebiruan (mint)",
+        "estimatedRgb": [
+          144,
+          211,
+          182
+        ],
+        "estimatedHex": "#90D3B6",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Hijau mint(bayangan)",
+        "Hijau toska(terukur)"
+      ]
+    },
+    {
+      "id": "mint__shadow_edge",
+      "surface": "mint",
+      "variant": "shadow_edge",
+      "kind": "surface",
+      "roi": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#79B299",
+        "name": "Hijau toska",
+        "family": "hijau",
+        "quality": "good"
+      },
+      "A": {
+        "family": "hijau",
+        "name": "Hijau toska",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "hijau",
+        "name": "Hijau mint",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "hijau",
+        "specificName": "Hijau mint",
+        "displayName": "Hijau muda kebiruan (mint)",
+        "estimatedRgb": [
+          150,
+          221,
+          190
+        ],
+        "estimatedHex": "#96DDBE",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Hijau mint(bayangan)",
+        "Hijau toska(terukur)"
+      ]
+    },
+    {
+      "id": "mint__cast_warm",
+      "surface": "mint",
+      "variant": "cast_warm",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#9BDCB7",
+        "name": "Hijau mint",
+        "family": "hijau",
+        "quality": "good"
+      },
+      "A": {
+        "family": "hijau",
+        "name": "Hijau mint",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "hijau",
+        "name": "Hijau mint",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "hijau",
+        "specificName": "Hijau mint",
+        "displayName": "Hijau muda kebiruan (mint)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Hijau mint(terukur)"
+      ]
+    },
+    {
+      "id": "mint__cast_cool",
+      "surface": "mint",
+      "variant": "cast_cool",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#91DCC4",
+        "name": "Hijau mint",
+        "family": "hijau",
+        "quality": "good"
+      },
+      "A": {
+        "family": "hijau",
+        "name": "Hijau mint",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "hijau",
+        "name": "Hijau mint",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "hijau",
+        "specificName": "Hijau mint",
+        "displayName": "Hijau muda kebiruan (mint)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Hijau mint(terukur)"
+      ]
+    },
+    {
+      "id": "lilac__exposure_055",
+      "surface": "lilac",
+      "variant": "exposure_055",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#967A99",
+        "name": "Ungu lilac",
+        "family": "ungu",
+        "quality": "good"
+      },
+      "A": {
+        "family": "ungu",
+        "name": "Ungu lilac",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "ungu",
+        "name": "Ungu lilac",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "ungu",
+        "specificName": "Ungu lilac",
+        "displayName": "Ungu muda kemerahan (lilac)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Ungu lilac(terukur)"
+      ]
+    },
+    {
+      "id": "lilac__exposure_075",
+      "surface": "lilac",
+      "variant": "exposure_075",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#AC8CB0",
+        "name": "Ungu lilac",
+        "family": "ungu",
+        "quality": "good"
+      },
+      "A": {
+        "family": "ungu",
+        "name": "Ungu lilac",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "ungu",
+        "name": "Ungu lilac",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "ungu",
+        "specificName": "Ungu lilac",
+        "displayName": "Ungu muda kemerahan (lilac)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Ungu lilac(terukur)"
+      ]
+    },
+    {
+      "id": "lilac__exposure_100",
+      "surface": "lilac",
+      "variant": "exposure_100",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#C4A0C8",
+        "name": "Ungu lilac",
+        "family": "ungu",
+        "quality": "good"
+      },
+      "A": {
+        "family": "ungu",
+        "name": "Ungu lilac",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "ungu",
+        "name": "Ungu lilac",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "ungu",
+        "specificName": "Ungu lilac",
+        "displayName": "Ungu muda kemerahan (lilac)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Ungu lilac(terukur)"
+      ]
+    },
+    {
+      "id": "lilac__exposure_115",
+      "surface": "lilac",
+      "variant": "exposure_115",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#D1AAD5",
+        "name": "Ungu lilac",
+        "family": "ungu",
+        "quality": "good"
+      },
+      "A": {
+        "family": "ungu",
+        "name": "Ungu lilac",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "ungu",
+        "name": "Ungu lilac",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "ungu",
+        "specificName": "Ungu lilac",
+        "displayName": "Ungu muda kemerahan (lilac)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Ungu lilac(terukur)"
+      ]
+    },
+    {
+      "id": "lilac__fold",
+      "surface": "lilac",
+      "variant": "fold",
+      "kind": "surface",
+      "roi": {
+        "x": 0.2,
+        "y": 0.2,
+        "width": 0.6,
+        "height": 0.6
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#A586A9",
+        "name": "Ungu lilac",
+        "family": "ungu",
+        "quality": "good"
+      },
+      "A": {
+        "family": "ungu",
+        "name": "Ungu lilac",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "ungu",
+        "name": "Ungu lilac",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "ungu",
+        "specificName": "Ungu lilac",
+        "displayName": "Ungu muda kemerahan (lilac)",
+        "estimatedRgb": [
+          188,
+          154,
+          192
+        ],
+        "estimatedHex": "#BC9AC0",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Ungu lilac(terukur)"
+      ]
+    },
+    {
+      "id": "lilac__shadow_edge",
+      "surface": "lilac",
+      "variant": "shadow_edge",
+      "kind": "surface",
+      "roi": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#9E81A1",
+        "name": "Ungu lilac",
+        "family": "ungu",
+        "quality": "good"
+      },
+      "A": {
+        "family": "ungu",
+        "name": "Ungu lilac",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "ungu",
+        "name": "Ungu lilac",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "ungu",
+        "specificName": "Ungu lilac",
+        "displayName": "Ungu muda kemerahan (lilac)",
+        "estimatedRgb": [
+          197,
+          161,
+          200
+        ],
+        "estimatedHex": "#C5A1C8",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Ungu lilac(terukur)"
+      ]
+    },
+    {
+      "id": "lilac__cast_warm",
+      "surface": "lilac",
+      "variant": "cast_warm",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#CBA0C1",
+        "name": "Ungu lilac",
+        "family": "ungu",
+        "quality": "good"
+      },
+      "A": {
+        "family": "ungu",
+        "name": "Ungu lilac",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "ungu",
+        "name": "Ungu lilac",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "ungu",
+        "specificName": "Ungu lilac",
+        "displayName": "Ungu muda kemerahan (lilac)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Ungu lilac(terukur)"
+      ]
+    },
+    {
+      "id": "lilac__cast_cool",
+      "surface": "lilac",
+      "variant": "cast_cool",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#BEA0CE",
+        "name": "Ungu lilac",
+        "family": "ungu",
+        "quality": "good"
+      },
+      "A": {
+        "family": "ungu",
+        "name": "Ungu lilac",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "ungu",
+        "name": "Ungu lilac",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "ungu",
+        "specificName": "Ungu lilac",
+        "displayName": "Ungu muda kemerahan (lilac)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Ungu lilac(terukur)"
+      ]
+    },
+    {
+      "id": "charcoal__exposure_055",
+      "surface": "charcoal",
+      "variant": "exposure_055",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#25272A",
+        "name": "Abu-abu arang",
+        "family": "abu-abu",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "abu-abu",
+        "name": "Abu-abu arang",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "abu-abu",
+        "name": "Abu-abu arang",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "abu-abu",
+        "specificName": "Abu-abu arang",
+        "displayName": "Abu-abu arang",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Abu-abu arang(terukur)"
+      ]
+    },
+    {
+      "id": "charcoal__exposure_075",
+      "surface": "charcoal",
+      "variant": "exposure_075",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#2D2E32",
+        "name": "Abu-abu arang",
+        "family": "abu-abu",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "abu-abu",
+        "name": "Abu-abu arang",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "abu-abu",
+        "name": null,
+        "abstain": false,
+        "status": "family-only"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "uncertain",
+        "colorFamily": "abu-abu",
+        "specificName": null,
+        "displayName": "Abu-abu",
+        "evidence": [
+          "Kelompok warna cukup pasti, tetapi nama yang tepat bergantung pada terang-gelapnya cahaya."
+        ]
+      },
+      "candidates": [
+        "Abu-abu arang(terukur)",
+        "Abu-abu tua(bayangan)"
+      ]
+    },
+    {
+      "id": "charcoal__exposure_100",
+      "surface": "charcoal",
+      "variant": "exposure_100",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#34363A",
+        "name": "Abu-abu arang",
+        "family": "abu-abu",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "abu-abu",
+        "name": "Abu-abu arang",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "abu-abu",
+        "name": "Abu-abu arang",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "abu-abu",
+        "specificName": "Abu-abu arang",
+        "displayName": "Abu-abu arang",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Abu-abu arang(terukur)"
+      ]
+    },
+    {
+      "id": "charcoal__exposure_115",
+      "surface": "charcoal",
+      "variant": "exposure_115",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#383A3E",
+        "name": "Abu-abu arang",
+        "family": "abu-abu",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "abu-abu",
+        "name": "Abu-abu arang",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "abu-abu",
+        "name": "Abu-abu arang",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "abu-abu",
+        "specificName": "Abu-abu arang",
+        "displayName": "Abu-abu arang",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Abu-abu arang(terukur)"
+      ]
+    },
+    {
+      "id": "charcoal__fold",
+      "surface": "charcoal",
+      "variant": "fold",
+      "kind": "surface",
+      "roi": {
+        "x": 0.2,
+        "y": 0.2,
+        "width": 0.6,
+        "height": 0.6
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#2B2C30",
+        "name": "Abu-abu arang",
+        "family": "abu-abu",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "abu-abu",
+        "name": "Abu-abu arang",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "abu-abu",
+        "name": "Abu-abu arang",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "abu-abu",
+        "specificName": "Abu-abu arang",
+        "displayName": "Abu-abu arang",
+        "estimatedRgb": [
+          50,
+          52,
+          55
+        ],
+        "estimatedHex": "#323437",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Abu-abu arang(terukur)"
+      ]
+    },
+    {
+      "id": "charcoal__shadow_edge",
+      "surface": "charcoal",
+      "variant": "shadow_edge",
+      "kind": "surface",
+      "roi": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#282A2D",
+        "name": "Abu-abu arang",
+        "family": "abu-abu",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "abu-abu",
+        "name": "Abu-abu arang",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "abu-abu",
+        "name": "Abu-abu arang",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "abu-abu",
+        "specificName": "Abu-abu arang",
+        "displayName": "Abu-abu arang",
+        "estimatedRgb": [
+          52,
+          55,
+          58
+        ],
+        "estimatedHex": "#34373A",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Abu-abu arang(terukur)"
+      ]
+    },
+    {
+      "id": "charcoal__cast_warm",
+      "surface": "charcoal",
+      "variant": "cast_warm",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#363638",
+        "name": "Abu-abu arang",
+        "family": "abu-abu",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "abu-abu",
+        "name": "Abu-abu arang",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "abu-abu",
+        "name": null,
+        "abstain": false,
+        "status": "family-only"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "uncertain",
+        "colorFamily": "abu-abu",
+        "specificName": null,
+        "displayName": "Abu-abu",
+        "evidence": [
+          "Kelompok warna cukup pasti, tetapi nama yang tepat bergantung pada terang-gelapnya cahaya."
+        ]
+      },
+      "candidates": [
+        "Abu-abu arang(terukur)",
+        "Abu-abu tua(bayangan)"
+      ]
+    },
+    {
+      "id": "charcoal__cast_cool",
+      "surface": "charcoal",
+      "variant": "cast_cool",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#32363C",
+        "name": "Abu-abu arang",
+        "family": "abu-abu",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "abu-abu",
+        "name": "Abu-abu arang",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "abu-abu",
+        "name": "Abu-abu arang",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "abu-abu",
+        "specificName": "Abu-abu arang",
+        "displayName": "Abu-abu arang",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Abu-abu arang(terukur)"
+      ]
+    },
+    {
+      "id": "cream-shirt__exposure_055",
+      "surface": "cream-shirt",
+      "variant": "exposure_055",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#B3AA91",
+        "name": "Khaki",
+        "family": "krem",
+        "quality": "good"
+      },
+      "A": {
+        "family": "krem",
+        "name": "Khaki",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "krem",
+        "name": null,
+        "abstain": false,
+        "status": "family-only"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "uncertain",
+        "colorFamily": "krem",
+        "specificName": null,
+        "displayName": "Krem",
+        "evidence": [
+          "Kelompok warna cukup pasti, tetapi nama yang tepat bergantung pada terang-gelapnya cahaya."
+        ]
+      },
+      "candidates": [
+        "Khaki(terukur)",
+        "Krem(bayangan)"
+      ]
+    },
+    {
+      "id": "cream-shirt__exposure_075",
+      "surface": "cream-shirt",
+      "variant": "exposure_075",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#CEC3A7",
+        "name": "Beige",
+        "family": "krem",
+        "quality": "good"
+      },
+      "A": {
+        "family": "krem",
+        "name": "Beige",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "krem",
+        "name": null,
+        "abstain": false,
+        "status": "family-only"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "uncertain",
+        "colorFamily": "krem",
+        "specificName": null,
+        "displayName": "Krem",
+        "evidence": [
+          "Kelompok warna cukup pasti, tetapi nama yang tepat bergantung pada terang-gelapnya cahaya."
+        ]
+      },
+      "candidates": [
+        "Beige(terukur)",
+        "Krem(bayangan)"
+      ]
+    },
+    {
+      "id": "cream-shirt__exposure_100",
+      "surface": "cream-shirt",
+      "variant": "exposure_100",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#EADEBE",
+        "name": "Krem",
+        "family": "krem",
+        "quality": "good"
+      },
+      "A": {
+        "family": "krem",
+        "name": "Krem",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "krem",
+        "name": "Krem",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "krem",
+        "specificName": "Krem",
+        "displayName": "Krem",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Krem(terukur)"
+      ]
+    },
+    {
+      "id": "cream-shirt__exposure_115",
+      "surface": "cream-shirt",
+      "variant": "exposure_115",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#F9ECCA",
+        "name": "Krem",
+        "family": "krem",
+        "quality": "good"
+      },
+      "A": {
+        "family": "krem",
+        "name": "Krem",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "krem",
+        "name": "Krem",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "krem",
+        "specificName": "Krem",
+        "displayName": "Krem",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Krem(terukur)"
+      ]
+    },
+    {
+      "id": "cream-shirt__fold",
+      "surface": "cream-shirt",
+      "variant": "fold",
+      "kind": "surface",
+      "roi": {
+        "x": 0.2,
+        "y": 0.2,
+        "width": 0.6,
+        "height": 0.6
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#C5BBA0",
+        "name": "Khaki",
+        "family": "krem",
+        "quality": "good"
+      },
+      "A": {
+        "family": "krem",
+        "name": "Khaki",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "krem",
+        "name": "Krem",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "krem",
+        "specificName": "Krem",
+        "displayName": "Krem",
+        "estimatedRgb": [
+          225,
+          213,
+          182
+        ],
+        "estimatedHex": "#E1D5B6",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Krem(bayangan)",
+        "Khaki(terukur)"
+      ]
+    },
+    {
+      "id": "cream-shirt__shadow_edge",
+      "surface": "cream-shirt",
+      "variant": "shadow_edge",
+      "kind": "surface",
+      "roi": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#BDB399",
+        "name": "Khaki",
+        "family": "krem",
+        "quality": "good"
+      },
+      "A": {
+        "family": "krem",
+        "name": "Khaki",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "krem",
+        "name": "Krem",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "krem",
+        "specificName": "Krem",
+        "displayName": "Krem",
+        "estimatedRgb": [
+          235,
+          223,
+          190
+        ],
+        "estimatedHex": "#EBDFBE",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Krem(bayangan)",
+        "Khaki(terukur)"
+      ]
+    },
+    {
+      "id": "cream-shirt__cast_warm",
+      "surface": "cream-shirt",
+      "variant": "cast_warm",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#F2DEB7",
+        "name": "Krem",
+        "family": "krem",
+        "quality": "good"
+      },
+      "A": {
+        "family": "krem",
+        "name": "Krem",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "krem",
+        "name": "Krem",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "krem",
+        "specificName": "Krem",
+        "displayName": "Krem",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Krem(terukur)"
+      ]
+    },
+    {
+      "id": "cream-shirt__cast_cool",
+      "surface": "cream-shirt",
+      "variant": "cast_cool",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#E3DEC4",
+        "name": "Krem",
+        "family": "krem",
+        "quality": "good"
+      },
+      "A": {
+        "family": "krem",
+        "name": "Krem",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": null,
+        "name": null,
+        "abstain": true,
+        "status": "ambiguous"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "uncertain",
+        "colorFamily": null,
+        "specificName": null,
+        "displayName": "Warna belum dapat dipastikan",
+        "evidence": [
+          "Warna terukur bisa berasal dari benda yang lebih terang yang sedang terkena bayangan, atau memang benda yang gelap."
+        ]
+      },
+      "candidates": [
+        "Krem(terukur)",
+        "Putih tulang(bayangan)"
+      ]
+    },
+    {
+      "id": "white-shirt__exposure_055",
+      "surface": "white-shirt",
+      "variant": "exposure_055",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#BEBEBD",
+        "name": "Abu-abu muda",
+        "family": "abu-abu",
+        "quality": "good"
+      },
+      "A": {
+        "family": "abu-abu",
+        "name": "Abu-abu muda",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": null,
+        "name": null,
+        "abstain": true,
+        "status": "ambiguous"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "uncertain",
+        "colorFamily": null,
+        "specificName": null,
+        "displayName": "Warna belum dapat dipastikan",
+        "evidence": [
+          "Warna terukur bisa berasal dari benda yang lebih terang yang sedang terkena bayangan, atau memang benda yang gelap."
+        ]
+      },
+      "candidates": [
+        "Abu-abu muda(terukur)",
+        "Putih(bayangan)",
+        "Putih tulang(bayangan)"
+      ]
+    },
+    {
+      "id": "white-shirt__exposure_075",
+      "surface": "white-shirt",
+      "variant": "exposure_075",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#DADAD9",
+        "name": "Abu-abu muda",
+        "family": "abu-abu",
+        "quality": "good"
+      },
+      "A": {
+        "family": "abu-abu",
+        "name": "Abu-abu muda",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": null,
+        "name": null,
+        "abstain": true,
+        "status": "ambiguous"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "uncertain",
+        "colorFamily": null,
+        "specificName": null,
+        "displayName": "Warna belum dapat dipastikan",
+        "evidence": [
+          "Warna terukur bisa berasal dari benda yang lebih terang yang sedang terkena bayangan, atau memang benda yang gelap."
+        ]
+      },
+      "candidates": [
+        "Abu-abu muda(terukur)",
+        "Putih(bayangan)",
+        "Putih tulang(bayangan)"
+      ]
+    },
+    {
+      "id": "white-shirt__exposure_100",
+      "surface": "white-shirt",
+      "variant": "exposure_100",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#F8F8F6",
+        "name": "Putih",
+        "family": "putih",
+        "quality": "good"
+      },
+      "A": {
+        "family": "putih",
+        "name": "Putih",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "putih",
+        "name": "Putih",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "putih",
+        "specificName": "Putih",
+        "displayName": "Putih",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Putih(terukur)"
+      ]
+    },
+    {
+      "id": "white-shirt__exposure_115",
+      "surface": "white-shirt",
+      "variant": "exposure_115",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#FEFFFE",
+        "name": "Putih",
+        "family": "putih",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "putih",
+        "name": "Putih",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": "putih",
+        "name": "Putih",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "putih",
+        "specificName": "Putih",
+        "displayName": "Putih",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Putih(terukur)"
+      ]
+    },
+    {
+      "id": "white-shirt__fold",
+      "surface": "white-shirt",
+      "variant": "fold",
+      "kind": "surface",
+      "roi": {
+        "x": 0.2,
+        "y": 0.2,
+        "width": 0.6,
+        "height": 0.6
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#D1D1D0",
+        "name": "Abu-abu muda",
+        "family": "abu-abu",
+        "quality": "good"
+      },
+      "A": {
+        "family": "abu-abu",
+        "name": "Abu-abu muda",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "putih",
+        "name": "Putih",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "putih",
+        "specificName": "Putih",
+        "displayName": "Putih",
+        "estimatedRgb": [
+          238,
+          238,
+          236
+        ],
+        "estimatedHex": "#EEEEEC",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Putih(bayangan)",
+        "Abu-abu muda(terukur)"
+      ]
+    },
+    {
+      "id": "white-shirt__shadow_edge",
+      "surface": "white-shirt",
+      "variant": "shadow_edge",
+      "kind": "surface",
+      "roi": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#C0BFBE",
+        "name": "Abu-abu muda",
+        "family": "abu-abu",
+        "quality": "good"
+      },
+      "A": {
+        "family": "abu-abu",
+        "name": "Abu-abu muda",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "putih",
+        "name": "Putih",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "putih",
+        "specificName": "Putih",
+        "displayName": "Putih",
+        "estimatedRgb": [
+          249,
+          249,
+          247
+        ],
+        "estimatedHex": "#F9F9F7",
+        "evidence": [
+          "Area bidik memuat bagian terang dan gelap dengan rona yang sama (lipatan atau bayangan); warna benda dinilai dari bagian yang terang."
+        ]
+      },
+      "candidates": [
+        "Putih(bayangan)",
+        "Abu-abu muda(terukur)"
+      ]
+    },
+    {
+      "id": "white-shirt__cast_warm",
+      "surface": "white-shirt",
+      "variant": "cast_warm",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#FEF8ED",
+        "name": "Putih tulang",
+        "family": "putih",
+        "quality": "good"
+      },
+      "A": {
+        "family": "putih",
+        "name": "Putih tulang",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "putih",
+        "name": null,
+        "abstain": false,
+        "status": "family-only"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "uncertain",
+        "colorFamily": "putih",
+        "specificName": null,
+        "displayName": "Putih",
+        "evidence": [
+          "Kelompok warna cukup pasti, tetapi nama yang tepat bergantung pada terang-gelapnya cahaya."
+        ]
+      },
+      "candidates": [
+        "Putih tulang(terukur)",
+        "Putih(bayangan)"
+      ]
+    },
+    {
+      "id": "white-shirt__cast_cool",
+      "surface": "white-shirt",
+      "variant": "cast_cool",
+      "kind": "surface",
+      "roi": {
+        "x": 0.35,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.3
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#F0F8FD",
+        "name": "Putih",
+        "family": "putih",
+        "quality": "good"
+      },
+      "A": {
+        "family": "putih",
+        "name": "Putih",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "putih",
+        "name": "Putih",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "putih",
+        "specificName": "Putih",
+        "displayName": "Putih",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Putih(terukur)"
+      ]
+    },
+    {
+      "id": "pattern__olive-drab__dark-brown",
+      "surface": null,
+      "variant": "pattern",
+      "kind": "pattern",
+      "pair": [
+        "olive-drab",
+        "dark-brown"
+      ],
+      "roi": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#554D2C",
+        "name": "Hijau army",
+        "family": "hijau",
+        "quality": "good"
+      },
+      "A": {
+        "family": "hijau",
+        "name": "Hijau army",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": null,
+        "name": null,
+        "abstain": true,
+        "status": "unavailable"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "unavailable",
+        "colorFamily": null,
+        "specificName": null,
+        "displayName": "Warna terukur",
+        "evidence": [
+          "Area bidik berisi beberapa warna yang mirip: satu warna benda tidak dapat dinilai."
+        ]
+      },
+      "candidates": [
+        "Hijau army(terukur)"
+      ]
+    },
+    {
+      "id": "pattern__denim__charcoal",
+      "surface": null,
+      "variant": "pattern",
+      "kind": "pattern",
+      "pair": [
+        "denim",
+        "charcoal"
+      ],
+      "roi": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#3D5983",
+        "name": "Biru denim",
+        "family": "biru",
+        "quality": "good"
+      },
+      "A": {
+        "family": "biru",
+        "name": "Biru denim",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": null,
+        "name": null,
+        "abstain": true,
+        "status": "unavailable"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "unavailable",
+        "colorFamily": null,
+        "specificName": null,
+        "displayName": "Warna terukur",
+        "evidence": [
+          "Area bidik berisi beberapa warna yang mirip: satu warna benda tidak dapat dinilai."
+        ]
+      },
+      "candidates": [
+        "Biru denim(terukur)"
+      ]
+    },
+    {
+      "id": "pattern__cream-shirt__white-shirt",
+      "surface": null,
+      "variant": "pattern",
+      "kind": "pattern",
+      "pair": [
+        "cream-shirt",
+        "white-shirt"
+      ],
+      "roi": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#F0E9D5",
+        "name": "Putih tulang",
+        "family": "putih",
+        "quality": "good"
+      },
+      "A": {
+        "family": "putih",
+        "name": "Putih tulang",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": null,
+        "name": null,
+        "abstain": true,
+        "status": "unavailable"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "unavailable",
+        "colorFamily": null,
+        "specificName": null,
+        "displayName": "Warna terukur",
+        "evidence": [
+          "Area bidik berisi beberapa warna yang mirip: satu warna benda tidak dapat dinilai."
+        ]
+      },
+      "candidates": [
+        "Putih tulang(terukur)"
+      ]
+    },
+    {
+      "id": "pattern__dark-brown__light-brown",
+      "surface": null,
+      "variant": "pattern",
+      "kind": "pattern",
+      "pair": [
+        "dark-brown",
+        "light-brown"
+      ],
+      "roi": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#B0805C",
+        "name": "Cokelat muda",
+        "family": "cokelat",
+        "quality": "uncertain"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat muda",
+        "abstain": false,
+        "status": "uncertain"
+      },
+      "B": {
+        "family": null,
+        "name": null,
+        "abstain": true,
+        "status": "unavailable"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "unavailable",
+        "colorFamily": null,
+        "specificName": null,
+        "displayName": "Warna terukur",
+        "evidence": [
+          "Area bidik berisi beberapa warna: satu warna benda tidak dapat dinilai."
+        ]
+      },
+      "candidates": [
+        "Cokelat muda(terukur)"
+      ]
+    },
+    {
+      "id": "pattern__royal-blue__lilac",
+      "surface": null,
+      "variant": "pattern",
+      "kind": "pattern",
+      "pair": [
+        "royal-blue",
+        "lilac"
+      ],
+      "roi": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#2458C8",
+        "name": "Biru",
+        "family": "biru",
+        "quality": "poor"
+      },
+      "A": {
+        "family": null,
+        "name": null,
+        "abstain": true,
+        "status": "poor"
+      },
+      "B": {
+        "family": null,
+        "name": null,
+        "abstain": true,
+        "status": "unavailable"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "unavailable",
+        "colorFamily": null,
+        "specificName": null,
+        "displayName": "Warna terukur",
+        "evidence": [
+          "Area bidik tidak memiliki satu warna yang dominan."
+        ]
+      },
+      "candidates": [
+        "Biru(terukur)"
+      ]
+    },
+    {
+      "id": "pattern__khaki-trousers__tan-bag",
+      "surface": null,
+      "variant": "pattern",
+      "kind": "pattern",
+      "pair": [
+        "khaki-trousers",
+        "tan-bag"
+      ],
+      "roi": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "split": "held-out",
+      "observed": {
+        "hex": "#BCA071",
+        "name": "Cokelat camel",
+        "family": "cokelat",
+        "quality": "good"
+      },
+      "A": {
+        "family": "cokelat",
+        "name": "Cokelat camel",
+        "abstain": false,
+        "status": "good"
+      },
+      "B": {
+        "family": "cokelat",
+        "name": "Cokelat camel",
+        "abstain": false,
+        "status": "supported"
+      },
+      "estimate": {
+        "method": "local_estimation",
+        "status": "supported",
+        "colorFamily": "cokelat",
+        "specificName": "Cokelat camel",
+        "displayName": "Cokelat keemasan (camel)",
+        "evidence": [
+          "Tidak ada tanda bayangan atau perbedaan cahaya pada area bidik."
+        ]
+      },
+      "candidates": [
+        "Cokelat camel(terukur)"
+      ]
+    }
+  ]
+}

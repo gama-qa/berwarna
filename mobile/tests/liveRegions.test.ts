@@ -124,10 +124,12 @@ test('never more than MAX_REGIONS, the largest ones win', () => {
   assert.ok(regions[0]!.share >= regions[1]!.share && regions[1]!.share >= regions[2]!.share);
 });
 
-test('a dark region is reported poor by the engine, not given a confident name', () => {
+test('a dark region is still named but flagged uncertain, never hidden as poor (Phase 3I.2)', () => {
   const g = grid(GREY, [{ c0: 4, r0: 4, c1: 20, r1: 24, rgb: [10, 12, 10] }]);
   const dark = segmentGrid(g, COLS, ROWS).find((r) => r.cells.length === 17 * 21)!;
-  assert.equal(measureRegion(g, dark, palette).quality.level, 'poor');
+  const result = measureRegion(g, dark, palette);
+  assert.equal(result.quality.level, 'uncertain');
+  assert.equal(result.quality.warnings[0]?.code, 'too_dark');
 });
 
 test('region measurement equals the Color Engine on the same packed pixels (no second implementation)', () => {

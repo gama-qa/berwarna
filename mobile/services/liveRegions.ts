@@ -215,6 +215,7 @@ export function createRegionTracker() {
 
   return {
     update(items: { region: Region; color: ColorResult }[], now: number): LiveRegion[] {
+      expire(now); // before matching: a track that already timed out must not be revived by a late update
       const pairs: { i: number; t: number; score: number }[] = [];
       items.forEach((item, i) =>
         tracks.forEach((track, t) => {
@@ -243,7 +244,6 @@ export function createRegionTracker() {
         track.lastColorId = item.color.color_id;
         track.label = track.stabilizer.push(item.color, now);
       });
-      expire(now);
       return snapshot();
     },
     /** Returns the new list when something expired, otherwise null. Call while no updates arrive. */

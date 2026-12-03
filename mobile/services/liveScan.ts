@@ -4,7 +4,7 @@
  * is unit-tested in Node (tests/liveScan.test.ts). Frame sampling lives in services/liveFrame.ts.
  */
 import type { ColorResult } from '../types/index.ts';
-import { WARNING_MESSAGES } from './colorEngine.ts';
+import { deltaE2000, rgbU8ToLab, roundHalfEven, WARNING_MESSAGES } from './colorEngine.ts';
 
 export type LiveState = 'live' | 'uncertain' | 'poor' | 'unavailable';
 
@@ -23,13 +23,17 @@ export const SWITCH_AFTER = 3;
 /** No reading for this long -> the label is cleared instead of kept. */
 export const STALE_MS = 1200;
 const RGB_WINDOW = 5;
+/** Readings of the shown name that must agree among the last VOTE_WINDOW, otherwise the name is flagged as unstable. */
+const VOTE_WINDOW = 6;
+const VOTE_MIN_AGREE = 4;
+export const UNSTABLE_WARNING = 'Warna terbaca berubah-ubah di antara dua nama. Tahan kamera lebih lama pada satu bagian.';
 /** After Live <-> Focus switch the incoming screen waits this long so the outgoing camera session is released first. */
 export const CAMERA_HANDOVER_MS = 450;
 
 // Live wording: the engine's texts say "pindai ulang", which does not fit a camera that is already scanning.
 const LIVE_MESSAGES: Record<string, string> = {
-  too_dark: 'Pencahayaan kurang baik. Coba arahkan kamera ke tempat yang lebih terang.',
-  overexposed_heavy: 'Area bidik terlalu terang atau memantulkan cahaya. Geser kamera sedikit.',
+  too_dark: 'Area bidik sangat gelap. Kalau bendanya bukan hitam, coba cari cahaya yang lebih terang.',
+  overexposed_heavy: 'Area bidik sangat terang: bisa benda putih, bisa pantulan cahaya. Geser kamera sedikit.',
   mixed_colors_heavy: 'Area bidik berisi banyak warna. Arahkan kotak ke satu bagian warna saja.',
 };
 
@@ -45,25 +49,42 @@ const median = (values: number[]) => {
   return sorted.length % 2 ? sorted[mid]! : Math.round((sorted[mid - 1]! + sorted[mid]!) / 2);
 };
 const hex = (rgb: number[]) => `#${rgb.map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase()}`;
+const round2 = (v: number) => roundHalfEven(v * 100) / 100;
+
+/** The shown record: median swatch with Lab and distance recomputed from it, so RGB, HEX, Lab and delta E agree. */
+function coherentRecord(latest: ColorResult, rgb: [number, number, number]): ColorResult {
+  const lab = rgbU8ToLab(rgb[0], rgb[1], rgb[2]);
+  const ref = [1, 3, 5].map((i) => parseInt(latest.reference_hex.slice(i, i + 2), 16)) as [number, number, number];
+  return {
+    ...latest,
+    measured_rgb: rgb,
+    measured_hex: hex(rgb),
+    measured_lab: [round2(lab[0]), round2(lab[1]), round2(lab[2])],
+    delta_e: round2(deltaE2000(lab, rgbU8ToLab(ref[0], ref[1], ref[2]))),
+  };
+}
 
 /**
  * Hysteresis + short history, kept simple:
  *  - a label appears after ACQUIRE_AFTER consecutive readings of the same palette color and is only
  *    replaced after SWITCH_AFTER consecutive readings of another one (a single outlier never flips it);
  *  - the swatch/HEX shown is the per-channel median of the last readings of the shown color;
- *  - a 'poor' reading clears everything (no name through darkness or glare);
+ *  - a 'poor' reading (no dominant color in the target) clears everything;
+ *  - names that alternate without a 3-in-a-row run are flagged uncertain instead of keeping the first name silently;
  *  - `tick` clears a label whose readings stopped arriving.
  */
 export function createStabilizer() {
   let held: string | null = null;
   let run: { id: string; count: number } | null = null;
   let recent: ColorResult[] = [];
+  let votes: string[] = [];
   let lastAt = 0;
 
   const clear = (): LiveLabel => {
     held = null;
     run = null;
     recent = [];
+    votes = [];
     lastAt = 0;
     return UNAVAILABLE;
   };
@@ -82,15 +103,19 @@ export function createStabilizer() {
       if ((held === null && run.count >= ACQUIRE_AFTER) || (held !== null && run.id !== held && run.count >= SWITCH_AFTER)) {
         held = run.id;
         recent = [];
+        votes = [];
       }
       if (held === null) return UNAVAILABLE;
+      votes = [...votes, reading.color_id].slice(-VOTE_WINDOW);
       if (reading.color_id === held) recent = [...recent, reading].slice(-RGB_WINDOW);
       const latest = recent[recent.length - 1]!;
-      const rgb = [0, 1, 2].map((c) => median(recent.map((r) => r.measured_rgb[c]!)));
+      const rgb = [0, 1, 2].map((c) => median(recent.map((r) => r.measured_rgb[c]!))) as [number, number, number];
+      // Alternating readings never make a 3-in-a-row run, so the first name would be held forever: flag it instead.
+      const unstable = votes.length >= VOTE_WINDOW && votes.filter((v) => v === held).length < VOTE_MIN_AGREE;
       return {
-        state: latest.quality.level === 'uncertain' ? 'uncertain' : 'live',
-        result: { ...latest, measured_rgb: rgb as [number, number, number], measured_hex: hex(rgb) },
-        warning: liveWarning(latest),
+        state: unstable || latest.quality.level === 'uncertain' ? 'uncertain' : 'live',
+        result: coherentRecord(latest, rgb),
+        warning: unstable ? UNSTABLE_WARNING : liveWarning(latest),
       };
     },
     /** Returns UNAVAILABLE when the shown label has gone stale, otherwise null (nothing to change). */

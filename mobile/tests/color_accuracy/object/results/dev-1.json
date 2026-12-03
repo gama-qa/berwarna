@@ -1,0 +1,73 @@
+{
+  "dataset": "4-v1",
+  "split": "dev",
+  "model": "qwen3-vl:2b",
+  "endpoint": "http://127.0.0.1:8000",
+  "rows": [
+    {
+      "id": "red-car-brown-desk",
+      "truth": {
+        "object": "mobil mainan",
+        "primary": [
+          "merah"
+        ],
+        "secondary": [
+          "hitam",
+          "putih"
+        ],
+        "background": "cokelat",
+        "note": "owner's reported case"
+      },
+      "P": {
+        "primary": "Abu-abu",
+        "primaryFamily": "abu-abu",
+        "quality": "poor",
+        "warnings": [
+          "mixed_colors_heavy"
+        ],
+        "primaryCorrect": false,
+        "backgroundConfusion": false
+      },
+      "Q": {
+        "valid": false,
+        "rejected": "invalid_color",
+        "ms": 54101,
+        "primary": null,
+        "primaryFamily": null,
+        "status": null,
+        "needsRescan": null,
+        "secondary": [],
+        "object": null,
+        "explanation": null,
+        "primaryCorrect": false,
+        "abstained": null,
+        "backgroundConfusion": false,
+        "secondaryRecall": 0,
+        "raw": "{\n  \"estimatedObjectName\": \"Kendaraan\",\n  \"primaryColor\": {\n    \"label\": \"Warna utama\",\n    \"alias\": \"merah\"\n  },\n  \"secondaryColors\": [\n    \"putih\",\n    \"abu-abu\"\n  ],\n  \"appearanceFactors\": [\n    \"background\"\n  ],\n  \"conciseExplanation\": \"Benda yang dimaksud adalah mobil. Warna utamanya adalah merah, dengan detail putih dan abu-abu yang terlihat pada bagian benda yang paling tampak, seperti garis putih di atasnya dan ban yang berwarna abu-abu. Tidak ada warna dominan lain di\",\n  \"assessmentStatus\": \"supported\",\n  \"needsRescan\": false\n}"
+      },
+      "H": {
+        "valid": false,
+        "rejected": "invalid_json",
+        "ms": 29531,
+        "primary": null,
+        "primaryFamily": null,
+        "status": null,
+        "needsRescan": null,
+        "secondary": [],
+        "object": null,
+        "explanation": null,
+        "primaryCorrect": false,
+        "abstained": null,
+        "backgroundConfusion": false,
+        "secondaryRecall": 0,
+        "raw": "{\"estimatedObjectName\": \"Mobil\", \"primaryColor\": {\"label\": \"Merah\", \"alias\": \"merah\"},\"secondaryColors\": [\"putih\", \"hitam\"], \"appearanceFactors\": [\"shadow\", \"background\"], \"conciseExplanation\": \"B",
+        "conflict": null,
+        "notes": [],
+        "measured": [
+          "s1:Cokelat:good",
+          "s2:Merah:good"
+        ]
+      }
+    }
+  ]
+}
