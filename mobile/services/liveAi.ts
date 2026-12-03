@@ -30,8 +30,9 @@ import {
   type ScannerMode,
 } from '@/services/liveAiCore';
 import { LIVE_PERF_LOG } from '@/services/liveScan';
-import { LocalAiError, runLiveCompletion } from '@/services/localAi';
-import { getModelPaths, getModelState } from '@/services/modelManager';
+import { runCompletion } from '@/services/aiSource';
+import { LocalAiError } from '@/services/localAi';
+import { getModelState } from '@/services/modelManager';
 import { palette } from '@/services/scan';
 import type { RegionOfInterest } from '@/types';
 
@@ -82,7 +83,7 @@ export interface InsightRun {
 /** Runs the model for one scene. Never throws: any failure becomes the deterministic fallback plus the reason. */
 export async function runInsight(ctx: LiveAIContext, imageUri: string | null): Promise<InsightRun> {
   try {
-    const out = await runLiveCompletion(getModelPaths(), {
+    const out = await runCompletion({
       system: LIVE_SYSTEM_PROMPT,
       text: buildSceneMessage(ctx, INSIGHT_TASK),
       imageUri,
@@ -109,7 +110,7 @@ export interface FollowUpRun {
 /** A text-only answer about the SAME analyzed scene (no new snapshot, no new measurement). */
 export async function runFollowUp(ctx: LiveAIContext, history: Exchange[], question: string): Promise<FollowUpRun> {
   try {
-    const out = await runLiveCompletion(getModelPaths(), {
+    const out = await runCompletion({
       system: LIVE_SYSTEM_PROMPT,
       text: buildFollowUpMessage(ctx, history, question),
       imageUri: null,

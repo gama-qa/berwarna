@@ -1,10 +1,11 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Disclaimer } from '@/components/Disclaimer';
 import { ProgressIndicator } from '@/components/ProgressIndicator';
+import { ProfileHeader } from '@/components/ProfileHeader';
 import { useProfile } from '@/components/ProfileProvider';
 import { Screen } from '@/components/Screen';
 import { SCREENING_DISCLAIMER } from '@/constants/profiles';
@@ -17,19 +18,30 @@ type Answer = 'different' | 'similar';
 
 export default function ScreeningScreen() {
   const router = useRouter();
-  const { updateProfile, hasProfile } = useProfile();
+  const { from } = useLocalSearchParams<{ from?: string }>();
+  const { updateProfile, hasProfile, profile } = useProfile();
   const [stage, setStage] = useState<Stage>('intro');
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [revealed, setRevealed] = useState(false);
+  const [saving, setSaving] = useState(false);
 
   const pairs = demo.pairs;
   const pair = pairs[index];
 
-  const skip = async () => {
-    // Never overwrite a profile the user already chose.
-    if (!hasProfile) await updateProfile('unknown').catch(() => undefined);
-    router.replace({ pathname: '/profile', params: { stage: 'result' } });
+  const finish = async (action: 'skip' | 'inconclusive' | 'no_indication') => {
+    setSaving(true);
+    try {
+      if (action === 'no_indication') await updateProfile('normal', { source: 'screening', outcome: action });
+      else if (action === 'inconclusive' && profile === 'unknown') {
+        await updateProfile('unknown', { source: 'screening', outcome: action });
+      } else if (!hasProfile) await updateProfile('unknown');
+      router.replace({ pathname: '/profile', params: { stage: 'result', from } });
+    } catch {
+      Alert.alert('Profil belum tersimpan', 'Coba lagi.');
+    } finally {
+      setSaving(false);
+    }
   };
 
   const restart = () => {
@@ -55,17 +67,26 @@ export default function ScreeningScreen() {
       <Screen
         footer={
           <>
-            <Button label="Coba simulasi" icon="play-outline" onPress={() => setStage('demo')} />
+            <Button label="Coba simulasi" icon="play-outline" disabled={saving} onPress={() => setStage('demo')} />
             <Button
               label="Pilih profil secara manual"
               variant="secondary"
-              onPress={() => router.push({ pathname: '/profile', params: { stage: 'select' } })}
+              onPress={() => {
+                const target = { pathname: '/profile', params: { stage: 'select', from } } as const;
+                if (from === 'settings') router.replace(target);
+                else router.push(target);
+              }}
+              disabled={saving}
             />
-            <Button label="Lewati untuk sekarang" variant="ghost" onPress={skip} />
+            <Button label="Lewati untuk sekarang" variant="ghost" disabled={saving} onPress={() => void finish('skip')} />
           </>
         }
       >
-        <Text style={type.label}>Profil penglihatan warna</Text>
+        {from === 'settings' ? (
+          <ProfileHeader onBack={() => router.dismissTo('/settings')}>
+            <Text style={type.heading}>Profil penglihatan warna</Text>
+          </ProfileHeader>
+        ) : <Text style={type.label}>Profil penglihatan warna</Text>}
         <Text style={type.title} accessibilityRole="header">
           Sesuaikan Berwarna dengan penglihatanmu
         </Text>
@@ -127,26 +148,27 @@ export default function ScreeningScreen() {
   // so the only outcomes are "no indication in this simulation" and "inconclusive".
   const outcome = evaluateScreening(answers, pairs.length);
   const similarCount = answers.filter((a) => a === 'similar').length;
-  const chooseProfile = () => router.replace({ pathname: '/profile', params: { stage: 'select' } });
-  const useResult = async () => {
-    await updateProfile('normal', { source: 'screening', outcome }).catch(() => undefined);
-    router.replace({ pathname: '/profile', params: { stage: 'result' } });
-  };
+  const chooseProfile = () => router.replace({ pathname: '/profile', params: { stage: 'select', from } });
 
   return (
     <Screen
       footer={
         outcome === 'no_indication' ? (
           <>
-            <Button label="Gunakan hasil ini" onPress={useResult} />
-            <Button label="Ubah profil" variant="secondary" onPress={chooseProfile} />
-            <Button label="Ulangi tes" variant="ghost" icon="refresh" onPress={restart} />
+            <Button label="Gunakan hasil ini" loading={saving} onPress={() => void finish('no_indication')} />
+            <Button label="Ubah profil" variant="secondary" disabled={saving} onPress={chooseProfile} />
+            <Button label="Ulangi tes" variant="ghost" icon="refresh" disabled={saving} onPress={restart} />
           </>
         ) : (
           <>
-            <Button label="Pilih profil" onPress={chooseProfile} />
-            <Button label="Lanjut tanpa profil" variant="secondary" onPress={skip} />
-            <Button label="Ulangi tes" variant="ghost" icon="refresh" onPress={restart} />
+            <Button label="Pilih profil" disabled={saving} onPress={chooseProfile} />
+            <Button
+              label={profile === 'unknown' ? 'Lanjut tanpa profil' : 'Pertahankan profil saat ini'}
+              variant="secondary"
+              loading={saving}
+              onPress={() => void finish('inconclusive')}
+            />
+            <Button label="Ulangi tes" variant="ghost" icon="refresh" disabled={saving} onPress={restart} />
           </>
         )
       }

@@ -168,8 +168,9 @@ export default function ScannerScreen() {
           Berwarna membutuhkan akses kamera
         </Text>
         <Text style={type.bodySecondary}>
-          Kamera dipakai untuk memotret benda yang ingin kamu ketahui warnanya. Foto dianalisis langsung di ponselmu,
-          tidak dikirim ke mana pun, dan tidak disimpan permanen kecuali kamu menyimpan benda ke koleksi.
+          Kamera dipakai untuk memotret benda yang ingin kamu ketahui warnanya. Warna diukur langsung di ponselmu. Untuk
+          penjelasan AI, foto kecil dikirim ke laptopmu di jaringan yang sama (bukan ke internet). Foto tidak disimpan permanen kecuali kamu
+          menyimpan benda ke koleksi.
         </Text>
         {!permission.canAskAgain ? (
           <Text style={type.bodySecondary}>Izin kamera ditolak. Aktifkan izin kamera untuk Berwarna di pengaturan ponsel.</Text>

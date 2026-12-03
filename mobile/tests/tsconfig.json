@@ -15,7 +15,8 @@
     "../services/compareColors.ts",
     "../services/libraryData.ts",
     "../services/roi.ts",
-    "../services/colorDna.ts"
+    "../services/colorDna.ts",
+    "../services/aiSourceCore.ts"
   ],
   "exclude": []
 }

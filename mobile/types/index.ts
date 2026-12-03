@@ -57,6 +57,8 @@ export interface ScanResponse {
 export interface ExplainResponse {
   source: 'ai' | 'fallback';
   model: string | null;
+  /** Where the AI ran (absent for templates). */
+  via?: 'laptop' | 'local';
   object_name: string | null;
   explanation: string;
   personalized_note: string | null;

@@ -7,15 +7,15 @@ import { colors, MIN_TOUCH, radius, spacing, type } from '@/constants/theme';
 export type ScanMode = 'live' | 'focus';
 
 const MODES = [
-  { mode: 'live', label: 'Live Scan', icon: 'radio-outline', hint: 'Warna langsung terbaca saat kamera bergerak' },
-  { mode: 'focus', label: 'Focus Scan', icon: 'camera-outline', hint: 'Ambil foto, lalu pilih area dan lihat penjelasan AI' },
+  { mode: 'live', label: 'Live Scan', short: 'Live', icon: 'radio-outline', hint: 'Warna langsung terbaca saat kamera bergerak' },
+  { mode: 'focus', label: 'Focus Scan', short: 'Fokus', icon: 'camera-outline', hint: 'Ambil foto, lalu pilih area dan lihat penjelasan AI' },
 ] as const;
 
 /**
  * Switches between the two scanners. `replace` (not push) so only one camera screen exists at a time;
  * each screen releases its camera when it loses focus. State is shown by icon + text + a filled pill.
  */
-export function ScanModeSwitch({ mode }: { mode: ScanMode }) {
+export function ScanModeSwitch({ mode, compact = false }: { mode: ScanMode; compact?: boolean }) {
   const router = useRouter();
   const go = (next: ScanMode) => {
     if (next === mode) return;
@@ -23,7 +23,7 @@ export function ScanModeSwitch({ mode }: { mode: ScanMode }) {
     else router.replace({ pathname: '/scanner', params: { switched: '1' } });
   };
   return (
-    <View accessibilityRole="tablist" style={styles.row}>
+    <View accessibilityRole="tablist" style={[styles.row, compact && styles.rowCompact]}>
       {MODES.map((item) => {
         const selected = item.mode === mode;
         return (
@@ -33,10 +33,10 @@ export function ScanModeSwitch({ mode }: { mode: ScanMode }) {
             accessibilityState={{ selected }}
             accessibilityLabel={`${item.label}. ${item.hint}`}
             onPress={() => go(item.mode)}
-            style={[styles.pill, selected && styles.pillSelected]}
+            style={[styles.pill, compact && styles.pillCompact, selected && styles.pillSelected]}
           >
             <Ionicons name={item.icon} size={18} color={selected ? colors.ink : '#FFFFFF'} />
-            <Text style={[type.caption, type.strong, { color: selected ? colors.ink : '#FFFFFF' }]}>{item.label}</Text>
+            <Text style={[type.caption, type.strong, { color: selected ? colors.ink : '#FFFFFF' }]}>{compact ? item.short : item.label}</Text>
           </Pressable>
         );
       })}
@@ -57,4 +57,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
   },
   pillSelected: { backgroundColor: colors.primary },
+  // Over the camera: darker so it stays readable on any scene, and narrow enough to share a row with two buttons.
+  rowCompact: { backgroundColor: 'rgba(0,0,0,0.5)' },
+  pillCompact: { minWidth: 0, paddingHorizontal: spacing.md },
 });

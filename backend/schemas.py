@@ -120,6 +120,12 @@ class ExplainResponse(BaseModel):
     latency_ms: int
 
 
+class CompleteResponse(BaseModel):
+    content: str
+    model: str
+    latency_ms: int
+
+
 class AIStatus(BaseModel):
     ollama_reachable: bool
     model: str

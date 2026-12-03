@@ -89,6 +89,17 @@ export function parseProfileMeta(raw: string | null, profile: ProfileType | null
  * they read as manual / self-reported. Nothing is rewritten (no migration step needed, idempotent).
  */
 export function resolveProfileRecord(profile: ProfileType | null, meta: ProfileMeta | null): ProfileRecord {
+  if (profile === 'unknown' && meta?.source === 'screening' && meta.outcome === 'inconclusive') {
+    return {
+      profile,
+      source: 'screening',
+      status: 'indicative',
+      confirmed: false,
+      outcome: meta.outcome,
+      screeningVersion: meta.screeningVersion,
+      updatedAt: meta.updatedAt,
+    };
+  }
   if (!profile || profile === 'unknown') {
     return { profile: 'unknown', source: 'unknown', status: 'none', confirmed: false, updatedAt: meta?.updatedAt ?? 0 };
   }
@@ -134,15 +145,14 @@ export interface AiContext {
 }
 
 /**
- * The only personal data a scan request carries: the profile, plus partners of the measured color's
- * exact palette id (at most `limit`). No screening answers, no other pairs, no library or history.
+ * With personalization on, a scan request carries the vision profile plus partners of the measured
+ * color's exact palette id (at most `limit`). With it off, the AI receives a neutral profile.
  * Also what the future live scanner calls (no Qwen request needed).
  */
 export function aiContextFor(memory: PersonalColorMemory, colorId: string, limit = 2): AiContext {
+  if (!memory.preferences.personalizationEnabled) return { profile: 'unknown', difficultWith: [] };
   return {
     profile: memory.visionProfile.profile,
-    difficultWith: memory.preferences.personalizationEnabled
-      ? partnersFor({ pairs: memory.difficultyPairs }, colorId, limit).map((c) => c.name)
-      : [],
+    difficultWith: partnersFor({ pairs: memory.difficultyPairs }, colorId, limit).map((c) => c.name),
   };
 }

@@ -3,6 +3,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
+import { AiSourceModal } from '@/components/AiSourceModal';
 import { ProfileProvider } from '@/components/ProfileProvider';
 import { colors } from '@/constants/theme';
 import { initModelManager } from '@/services/modelManager';
@@ -30,6 +31,7 @@ export default function RootLayout() {
         <Stack.Screen name="scanner" options={{ animation: 'slide_from_bottom', contentStyle: { backgroundColor: colors.camera } }} />
         <Stack.Screen name="live" options={{ animation: 'fade', contentStyle: { backgroundColor: colors.camera } }} />
       </Stack>
+      <AiSourceModal />
     </ProfileProvider>
   );
 }

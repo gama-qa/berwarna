@@ -84,7 +84,7 @@ export default function ResultScreen() {
       setExplainState({ kind: 'loading' });
       try {
         // Fresh profile + only the colors the user reported as hard to tell apart from this one (if personal notes are on).
-        const ctx = await getAiContext(scan.color.color_id).catch(() => ({ profile, difficultWith: [] as string[] }));
+        const ctx = await getAiContext(scan.color.color_id).catch(() => ({ profile: 'unknown' as const, difficultWith: [] }));
         const result = await explainColor(photo, scan.color, ctx.profile, ctx.difficultWith);
         if (!controller.signal.aborted) setExplainState({ kind: 'done', result });
       } catch {
@@ -371,7 +371,7 @@ export default function ResultScreen() {
               <View style={styles.loading} accessibilityLiveRegion="polite">
                 <ActivityIndicator color={colors.ink} />
                 <Text style={[type.bodySecondary, styles.flex]}>
-                  AI di ponselmu sedang mengenali objek. Ini bisa memakan waktu beberapa puluh detik. Nama warna di atas
+                  AI sedang mengenali objek. Ini bisa memakan waktu beberapa detik sampai puluhan detik. Nama warna di atas
                   sudah bisa digunakan.
                 </Text>
               </View>
@@ -396,9 +396,9 @@ export default function ResultScreen() {
                     <Text style={type.caption}>
                       Penjelasan di atas dibuat dari templat otomatis, bukan oleh AI ({explainState.result.fallback_reason}).
                     </Text>
-                    {explainState.result.fallback_reason === 'AI di perangkat belum dipasang' ? (
-                      <Pressable accessibilityRole="button" onPress={() => router.navigate('/settings')} style={styles.linkButton}>
-                        <Text style={styles.link}>Pasang AI di perangkat</Text>
+                    {explainState.result.fallback_reason?.startsWith('AI di laptop tidak terjangkau') ? (
+                      <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/model-setup', params: { from: 'settings' } })} style={styles.linkButton}>
+                        <Text style={styles.link}>Pasang AI di ponsel</Text>
                       </Pressable>
                     ) : null}
                   </View>
@@ -486,7 +486,9 @@ function SourceTag({ state }: { state: ExplainState }) {
     return (
       <View style={styles.tag}>
         <Ionicons name="sparkles-outline" size={14} color={colors.ink} />
-        <Text style={styles.tagText}>AI di perangkat · {state.result.model}</Text>
+        <Text style={styles.tagText}>
+          {state.result.via === 'laptop' ? 'AI di laptop' : 'AI di ponsel'} · {state.result.model}
+        </Text>
       </View>
     );
   }

@@ -3,7 +3,7 @@
     "name": "Berwarna",
     "slug": "berwarna",
     "scheme": "berwarna",
-    "version": "0.8.1",
+    "version": "0.9.0",
     "orientation": "portrait",
     "icon": "./assets/app-icon.png",
     "userInterfaceStyle": "light",
@@ -13,7 +13,7 @@
     },
     "android": {
       "package": "com.berwarna.app",
-      "versionCode": 12,
+      "versionCode": 13,
       "adaptiveIcon": {
         "backgroundColor": "#F6C344",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -40,7 +40,8 @@
           "android": {
             "buildArchs": [
               "arm64-v8a"
-            ]
+            ],
+            "usesCleartextTraffic": true
           }
         }
       ],

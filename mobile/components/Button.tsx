@@ -15,6 +15,8 @@ interface ButtonProps {
    */
   variant?: 'primary' | 'dark' | 'secondary' | 'ghost' | 'inverse';
   icon?: IconName;
+  /** 48 dp tall instead of 56: for controls laid over the camera. */
+  compact?: boolean;
   loading?: boolean;
   disabled?: boolean;
   accessibilityHint?: string;
@@ -34,6 +36,7 @@ export function Button({
   onPress,
   variant = 'primary',
   icon,
+  compact = false,
   loading = false,
   disabled = false,
   accessibilityHint,
@@ -53,6 +56,7 @@ export function Button({
       style={({ pressed }) => [
         styles.base,
         styles[variant],
+        compact && styles.compact,
         pressed && styles.pressed,
         pressed && variant === 'primary' && { backgroundColor: colors.primaryPressed },
         pressed && (variant === 'secondary' || variant === 'ghost') && { backgroundColor: '#EAE8E2' },
@@ -81,6 +85,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     justifyContent: 'center',
   },
+  compact: { minHeight: MIN_TOUCH, paddingHorizontal: spacing.md, paddingVertical: spacing.xs },
   primary: { backgroundColor: colors.primary },
   dark: { backgroundColor: colors.ink },
   secondary: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },

@@ -1,11 +1,13 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { parseIdentity, resolveAvatarId, validateDisplayName, type PersonalIdentity } from '@/services/personalIdentity';
 import { parseProfileMeta, resolveProfileRecord, type ProfileMeta, type ProfileRecord } from '@/services/personalMemory';
 import type { HistoryItem, ProfileType } from '@/types';
 
 const KEYS = {
   profile: 'berwarna.profile.v1',
   profileMeta: 'berwarna.profilemeta.v1',
+  identity: 'berwarna.identity.v1',
   onboarded: 'berwarna.onboarded.v1',
   history: 'berwarna.history.v1',
   modelSetupSeen: 'berwarna.modelSetupSeen.v1',
@@ -34,6 +36,23 @@ export async function loadProfile(): Promise<{ stored: ProfileType | null; recor
   const stored = await getProfile();
   const meta = parseProfileMeta(await AsyncStorage.getItem(KEYS.profileMeta), stored);
   return { stored, record: resolveProfileRecord(stored, meta) };
+}
+
+export async function loadIdentity(): Promise<PersonalIdentity> {
+  return parseIdentity(await AsyncStorage.getItem(KEYS.identity));
+}
+
+export async function saveIdentity(displayName: string, avatarId: string): Promise<PersonalIdentity> {
+  const error = validateDisplayName(displayName);
+  if (error) throw new Error(error);
+  const identity: PersonalIdentity = {
+    displayName: displayName.trim(),
+    avatarId: resolveAvatarId(avatarId),
+    profileSetupCompleted: true,
+    updatedAt: Date.now(),
+  };
+  await AsyncStorage.setItem(KEYS.identity, JSON.stringify(identity));
+  return identity;
 }
 
 export async function isOnboarded(): Promise<boolean> {

@@ -9,9 +9,9 @@ import { suggestedQuestions } from '@/services/liveAiCore';
 import type { AiState } from '@/services/useLiveAi';
 
 const ERROR_TEXT: Record<AiError, string> = {
-  not_ready: 'AI di ponselmu belum siap. Pasang atau tunggu model selesai dimuat di pengaturan AI.',
+  not_ready: 'AI belum tersedia: laptop tidak terjangkau dan AI di ponsel belum dipasang. Hubungkan ponsel ke jaringan laptop, atau pasang AI di ponsel.',
   timeout: 'Analisis AI melebihi batas waktu. Warna terukur tetap tersedia; coba lagi.',
-  unavailable: 'AI di ponselmu sedang tidak tersedia. Warna terukur tetap tersedia; coba lagi nanti.',
+  unavailable: 'AI sedang tidak tersedia. Warna terukur tetap tersedia; coba lagi nanti.',
   no_regions: 'Warna belum terbaca dengan jelas. Coba arahkan kamera ke area yang lebih terang, lalu ulangi.',
   invalid: 'Jawaban AI tidak dapat dipakai, jadi yang tampil hanya ringkasan otomatis dari hasil pengukuran.',
 };
@@ -68,7 +68,7 @@ export function AiInsightSheet({
 
           <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
             <Text style={type.caption}>
-              Dianalisis di ponselmu dari satu foto sekilas yang diambil saat kamu menekan tombol. Foto tidak dikirim ke mana pun dan tidak disimpan.
+              Dianalisis dari satu foto sekilas yang diambil saat kamu menekan tombol. Foto dikirim ke laptopmu di jaringan yang sama (tidak ke internet), atau diproses di ponsel jika AI di ponsel dipakai. Foto tidak disimpan.
             </Text>
 
             {processing ? (
@@ -231,7 +231,7 @@ export function AiInsightSheet({
             {processing ? (
               <Button label="Batalkan" variant="secondary" icon="close-circle-outline" onPress={onCancel} />
             ) : state.error === 'not_ready' ? (
-              <Button label="Buka pengaturan AI" icon="settings-outline" onPress={onOpenSetup} />
+              <Button label="Pasang AI di ponsel" icon="download-outline" onPress={onOpenSetup} />
             ) : (
               <Button label={insight || state.error ? 'Analisis ulang' : 'Analisis dengan AI'} icon="sparkles-outline" onPress={onRetry} />
             )}

@@ -1,0 +1,29 @@
+# Phase 3H · Personal Profile Experience
+
+## Identity and navigation
+
+- The optional profile setup is the fourth step in `mobile/app/onboarding.tsx`. It leads to the existing color-vision screening and confirmation. **Atur nanti** saves Sunny and an empty name. Returning to setup before saving leaves the previous introduction slide available.
+- `mobile/services/storage.ts` stores identity under `berwarna.identity.v1` in AsyncStorage. The single record contains the trimmed display name (up to 30 Unicode code points), avatar ID, completion flag, and update time. Missing records read as defaults. Existing users who completed screening or chose to skip it go straight to Home and can add their identity from Profil. Interrupted onboarding resumes at screening after the identity step has been saved.
+- `mobile/components/Avatar.tsx` maps eight stable IDs to bundled WebP assets in `mobile/assets/avatars/`. The original vector artwork is in `docs/design/avatars.html`. Unknown IDs fall back to Sunny. Onboarding and Edit Profile share the same form, assets, and validation.
+- The Home avatar opens the existing Profil tab at `/settings`. The name appears in Home’s greeting. The existing `/profile` route still handles vision-profile selection and confirmation. The dashboard uses the stored screening outcome and source, links to My Color DNA and history, and reuses the existing personal guidance preference. An inconclusive simulation can be recorded when there is no known profile. Older inconclusive results that were discarded cannot be recovered.
+- Name and avatar stay on the device. Vision data, DNA, collections, and history use their existing stores. Turning off **Panduan warna personal** disables personal guidance and keeps the stored vision profile and color pairs out of Live and Focus AI requests.
+
+## AI connection
+
+**Profil → Koneksi AI → Periksa koneksi** uses the configured laptop address in the existing API client. The app measures the round trip to `GET /health?check_ai=false`, then checks model readiness separately. A successful server check remains visible if the model check provides no reliable readiness result. Home refreshes on focus. The connection screen checks on demand and shows the most recent successful server check for the current app session. Health checks read server and model metadata.
+
+The existing AI-on-phone install and removal controls are on the same screen. **Pengaturan demo** is available in development and when a release is bundled with `EXPO_PUBLIC_BERWARNA_DEMO=1`. It checks a replacement address against the Berwarna health endpoint before saving it and can restore the built-in address. Use a trusted laptop on the local network. A successful health check confirms the expected API response. The project’s existing LAN transport configuration is used.
+
+## Verification
+
+- TypeScript and all 201 mobile tests passed. The 65 default backend tests passed. A live call to `POST /v1/ai/complete` with the bundled red test image returned `merah` from local Qwen 3.5. The backend’s health response reported vision support and readiness.
+- The Android arm64 release built successfully with `assembleRelease --offline`. Lint passed on the profile and connection implementation. The project-wide Expo ESLint configuration reported 17 existing errors, down from 30 errors and one warning at the working-tree checkpoint. Expo Doctor passed 19 of 20 checks and reported the existing React Native Worklets version mismatch (installed 0.14.0, expected 0.13.0).
+- On the Android API 36 emulator, installing over the existing app opened Home immediately and retained the Protan profile. Before-and-after screenshots matched pixel for pixel in the wordmark and the visible main content below the header with the fallback greeting.
+- Two isolated emulator users exercised setup and skipping. Setup accepted a trimmed name and an avatar, displayed validation for an overlong name, returned to the previous introduction slide, and completed the existing screening. The dashboard displayed the illustrative inconclusive outcome. Skipping setup and screening opened Home and stayed skipped on restart. Cancelling an avatar edit kept the previous choice. Saving a new avatar updated Home and Profil, and both the saved name and avatar survived a process restart.
+- Emulator connection checks showed the real Qwen model, timestamp, and measured server response time. A demo endpoint passed validation before saving. After its loopback route was disconnected, a manual recheck reported the unreachable server and retained the last successful check. Timeout, invalid health responses, and unknown model readiness were covered by automated tests.
+- With the AI endpoint disconnected, the emulator opened Focus Scan and Live Scan. Live Scan returned a single measured color and then detected three regions from the virtual camera. Turning off personal guidance in Profil also turned it off in My Color DNA. A sample pair saved in My Color DNA appeared in the dashboard count.
+- Visual inspection included Home before and after personalization, setup and avatar selection, Profile, Edit Profile, and AI Connection. A compact 305 dp layout at 150% text used the avatar-only Home control and the two-column picker. Edit Profile kept the actions accessible in the footer. The existing compact tab bar can shorten the Beranda label at that combination of width and text size.
+
+## Physical-device checks
+
+Run TalkBack through the avatar picker, Edit Profile, and connection states. Check editing a long Unicode name with the keyboard open and verify an upgrade with a populated library and scan history. Use a physical phone on the same Wi-Fi as the laptop for camera and live AI regression checks, including the positive personal highlight path and switching to the phone-model fallback.

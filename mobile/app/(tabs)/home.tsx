@@ -1,23 +1,27 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import type { ComponentProps } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { Button } from '@/components/Button';
+import { Avatar } from '@/components/Avatar';
 import { CollectionCard } from '@/components/CollectionCard';
 import { Illustration } from '@/components/Illustration';
 import { useProfile } from '@/components/ProfileProvider';
 import { Screen } from '@/components/Screen';
 import { Wordmark } from '@/components/Wordmark';
-import { PROFILES } from '@/constants/profiles';
 import { colors, MIN_TOUCH, radius, spacing, type } from '@/constants/theme';
-import { statusLabel, useModelState } from '@/services/modelManager';
+import { resolveAiSource, useLaptopStatus } from '@/services/aiSource';
+import { useModelState } from '@/services/modelManager';
 import { useLibrary } from '@/services/library';
 import { startCompare } from '@/services/session';
 
 export default function HomeScreen() {
   const router = useRouter();
-  const { profile } = useProfile();
+  const { width, fontScale } = useWindowDimensions();
+  // Leave room for the full wordmark and the Profile label at the current text size.
+  const showProfileLabel = width >= 270 + spacing.xxl * fontScale;
+  const { identity } = useProfile();
   const model = useModelState();
   const library = useLibrary();
   // Newest collections first, at most two cards; "Semua benda" when there are none yet.
@@ -30,8 +34,17 @@ export default function HomeScreen() {
       : [{ id: 'all', name: 'Semua benda', items: library.objects }]
     : [];
 
-  const profileInfo = PROFILES[profile];
-  const aiReady = model.status === 'ready';
+  const { status: laptop, checking } = useLaptopStatus(true);
+  const ai =
+    laptop?.ready
+      ? { kind: 'laptop', title: 'AI di laptop siap', caption: 'Terhubung ke laptop di jaringan yang sama.' }
+      : model.status === 'ready'
+        ? { kind: 'local', title: 'AI di ponsel siap', caption: 'Berjalan di ponselmu, juga tanpa internet.' }
+        : checking || laptop === null
+          ? { kind: 'checking', title: 'Memeriksa AI di laptop…', caption: 'Warna tetap bisa dikenali tanpa AI.' }
+          : laptop.reachable && laptop.ready === null
+            ? { kind: 'unknown', title: 'Kesiapan AI belum terverifikasi', caption: 'Ketuk untuk melihat koneksi ke laptop.' }
+            : { kind: 'none', title: 'AI belum tersedia', caption: 'Lihat pilihan AI di ponsel. Warna tetap bisa dikenali tanpa AI.' };
 
   return (
     <Screen edges={['top', 'left', 'right']}>
@@ -39,19 +52,17 @@ export default function HomeScreen() {
         <Wordmark />
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Profil penglihatan warna: ${profileInfo.shortLabel}. Ketuk untuk mengubah.`}
-          onPress={() => router.push({ pathname: '/profile', params: { stage: 'select' } })}
-          style={({ pressed }) => [styles.profileChip, pressed && styles.pressed]}
+          accessibilityLabel="Buka profil"
+          onPress={() => router.navigate('/settings')}
+          style={({ pressed }) => [styles.profileChip, !showProfileLabel && styles.compactProfileChip, pressed && styles.pressed]}
         >
-          <Ionicons name="eye-outline" size={18} color={colors.ink} />
-          <Text style={[type.caption, type.strong, styles.chipText]} numberOfLines={2}>
-            {profileInfo.shortLabel}
-          </Text>
+          <Avatar id={identity.avatarId} size={36} decorative />
+          {showProfileLabel ? <Text style={[type.caption, type.strong, styles.chipText]} numberOfLines={1}>Profil</Text> : null}
         </Pressable>
       </View>
 
       <View style={styles.intro}>
-        <Text style={type.label}>Teman warnamu sehari-hari.</Text>
+        <Text style={type.label}>{identity.displayName ? `Halo, ${identity.displayName}.` : 'Teman warnamu sehari-hari.'}</Text>
         <Text style={type.display} accessibilityRole="header">
           Apa warna benda di sekitarmu?
         </Text>
@@ -130,26 +141,20 @@ export default function HomeScreen() {
 
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={
-          aiReady
-            ? 'AI siap dan berjalan di ponselmu, juga tanpa internet. Ketuk untuk melihat detail.'
-            : `${statusLabel(model)}. Warna tetap bisa dikenali tanpa AI. Ketuk untuk menyiapkan AI.`
-        }
-        onPress={() =>
-          model.status === 'not_installed' || model.status === 'downloading' || model.status === 'paused'
-            ? router.push({ pathname: '/model-setup', params: { from: 'settings' } })
-            : router.navigate('/settings')
-        }
+        accessibilityLabel={`${ai.title}. ${ai.caption}`}
+        onPress={() => {
+          if (ai.kind === 'none') {
+            if (model.status === 'downloading' || model.status === 'paused' || model.status === 'verifying' || model.status === 'initializing') {
+              router.push({ pathname: '/model-setup', params: { from: 'settings' } });
+            } else void resolveAiSource(true);
+          } else router.push('/ai-connection');
+        }}
         style={({ pressed }) => [styles.aiRow, pressed && styles.pressed]}
       >
-        <Ionicons name={aiReady ? 'sparkles-outline' : 'color-palette-outline'} size={20} color={colors.ink} />
+        <Ionicons name={ai.kind === 'none' ? 'color-palette-outline' : 'sparkles-outline'} size={20} color={colors.ink} />
         <View style={styles.flex}>
-          <Text style={[type.caption, type.strong, { color: colors.ink }]}>
-            {aiReady ? 'AI di ponsel siap' : statusLabel(model)}
-          </Text>
-          <Text style={type.caption}>
-            {aiReady ? 'Berjalan di ponselmu, juga tanpa internet.' : 'Warna tetap bisa dikenali tanpa AI dan tanpa internet.'}
-          </Text>
+          <Text style={[type.caption, type.strong, { color: colors.ink }]}>{ai.title}</Text>
+          <Text style={type.caption}>{ai.caption}</Text>
         </View>
         <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
       </Pressable>
@@ -201,11 +206,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
     minHeight: MIN_TOUCH,
-    maxWidth: '55%',
-    paddingHorizontal: spacing.md,
+    minWidth: MIN_TOUCH,
+    flexShrink: 1,
+    paddingLeft: spacing.xs,
+    paddingRight: spacing.ms,
     borderRadius: radius.pill,
     backgroundColor: colors.surface,
   },
+  compactProfileChip: { justifyContent: 'center', paddingHorizontal: spacing.xs },
   chipText: { color: colors.ink, flexShrink: 1 },
   pressed: { opacity: 0.75 },
   intro: { gap: spacing.sm, marginTop: spacing.sm },

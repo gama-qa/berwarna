@@ -188,7 +188,7 @@ export default function ModelSetupScreen() {
         <InfoRow
           icon="lock-closed-outline"
           title="Privasi"
-          body="Foto diproses di ponselmu dan tidak dikirim ke mana pun. Foto hanya disimpan jika kamu menyimpan benda ke koleksi."
+          body="Dengan AI di ponsel, foto diproses di ponselmu dan tidak dikirim ke mana pun. Foto hanya disimpan jika kamu menyimpan benda ke koleksi."
         />
         <InfoRow
           icon="wifi-outline"

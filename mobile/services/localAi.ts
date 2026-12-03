@@ -216,7 +216,7 @@ export function runSelfTest(imageUri: string): Promise<SelfTestReport> {
   });
 }
 
-async function prepareImage(uri: string): Promise<string> {
+export async function prepareImage(uri: string): Promise<string> {
   const rendered = await ImageManipulator.manipulate(uri)
     .resize({ width: RUNTIME.imageMaxSide, height: null })
     .renderAsync();
@@ -266,49 +266,31 @@ export function fallbackResponse(color: ColorResult, profile: ProfileType, reaso
 }
 
 /**
- * Explains an already-measured color with the local model. Never throws: on any problem it
- * returns the deterministic template with `source: "fallback"` and the reason.
+ * Explains an already-measured color. `complete` is the model door (services/aiSource.ts: laptop first, phone
+ * second). Never throws: on any problem it returns the deterministic template with `source: "fallback"` and the reason.
  */
 export async function explainWithModel(
-  paths: ModelPaths,
+  complete: (options: LiveCompletionOptions) => Promise<LiveCompletion>,
   photoUri: string,
   color: ColorResult,
   profile: ProfileType,
   difficultWith: string[] = [],
 ): Promise<ExplainResponse> {
   const started = Date.now();
-  let imageUri: string | null = null;
   try {
-    await loadModel(paths);
-    imageUri = await prepareImage(photoUri);
-    const preparedUri = imageUri;
-    const result = await exclusive(async () => {
-      const ctx = context;
-      if (!ctx) throw new LocalAiError('Model belum dimuat.', 'not_loaded');
-      return completeWithTimeout(ctx, {
-        messages: [
-          { role: 'system', content: SYSTEM_PROMPT },
-          {
-            role: 'user',
-            content: [
-              { type: 'image_url', image_url: { url: preparedUri } },
-              { type: 'text', text: buildUserPrompt(color, profile, difficultWith) },
-            ],
-          },
-        ],
-        n_predict: RUNTIME.maxAnswerTokens,
-        temperature: RUNTIME.temperature,
-        jinja: true,
-        response_format: { type: 'json_schema', json_schema: { strict: true, schema: outputSchemaFor(color, profile, difficultWith) } },
-      });
+    const out = await complete({
+      system: SYSTEM_PROMPT,
+      text: buildUserPrompt(color, profile, difficultWith),
+      imageUri: photoUri,
+      schema: outputSchemaFor(color, profile, difficultWith),
+      maxTokens: RUNTIME.maxAnswerTokens,
+      timeoutMs: RUNTIME.inferenceTimeoutMs,
     });
-
-    logTimings('explain', result.timings);
-    if (__DEV__) console.log(`[localAi] raw answer: ${result.content || result.text}`);
+    if (__DEV__) console.log(`[localAi] raw answer (${out.via}): ${out.content}`);
 
     let output;
     try {
-      output = parseModelOutput(result.content || result.text);
+      output = parseModelOutput(out.content);
     } catch {
       return fallbackResponse(color, profile, 'Respons AI tidak valid.', started);
     }
@@ -323,7 +305,8 @@ export async function explainWithModel(
 
     return {
       source: 'ai',
-      model: MODEL_DISPLAY_NAME,
+      model: out.model ?? MODEL_DISPLAY_NAME,
+      via: out.via,
       object_name: output.object_name,
       explanation: output.explanation,
       personalized_note: profile === 'normal' && difficultWith.length === 0 ? null : output.personalized_note,
@@ -333,14 +316,8 @@ export async function explainWithModel(
       latency_ms: Date.now() - started,
     };
   } catch (error) {
-    const reason =
-      error instanceof LocalAiError
-        ? error.message
-        : `AI di perangkat gagal memproses gambar (${errorText(error)}).`;
+    const reason = error instanceof LocalAiError ? error.message : `AI gagal memproses gambar (${errorText(error)}).`;
     return fallbackResponse(color, profile, reason, started);
-  } finally {
-    // The resized copy is only needed for this inference; never keep images.
-    if (imageUri) BerwarnaNative.deleteFile(uriToPath(imageUri));
   }
 }
 
@@ -359,6 +336,10 @@ export interface LiveCompletion {
   latencyMs: number;
   promptTokens: number;
   predictedTokens: number;
+  /** Where it ran; set by services/aiSource.ts. */
+  via?: 'laptop' | 'local';
+  /** The model's name when the laptop reports it. */
+  model?: string;
 }
 
 /**

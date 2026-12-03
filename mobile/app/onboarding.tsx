@@ -1,10 +1,12 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Animated, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { Button } from '@/components/Button';
+import { IdentityForm } from '@/components/IdentityForm';
 import { Illustration, type IllustrationName } from '@/components/Illustration';
+import { useProfile } from '@/components/ProfileProvider';
 import { ProgressIndicator } from '@/components/ProgressIndicator';
 import { Screen } from '@/components/Screen';
 import { useReducedMotion } from '@/components/useReducedMotion';
@@ -36,8 +38,10 @@ export default function OnboardingScreen() {
   const router = useRouter();
   const { width, height } = useWindowDimensions();
   const reducedMotion = useReducedMotion();
+  const { identity, updateIdentity } = useProfile();
   const [index, setIndex] = useState(0);
-  const appear = useRef(new Animated.Value(1)).current;
+  const [settingUpProfile, setSettingUpProfile] = useState(false);
+  const [appear] = useState(() => new Animated.Value(1));
   const slide = SLIDES[index]!;
   const last = index === SLIDES.length - 1;
 
@@ -47,12 +51,23 @@ export default function OnboardingScreen() {
     Animated.timing(appear, { toValue: 1, duration: 260, useNativeDriver: true }).start();
   }, [index, appear, reducedMotion]);
 
-  const start = async () => {
-    await setOnboarded().catch(() => undefined);
-    router.replace('/screening');
-  };
+  const start = () => setSettingUpProfile(true);
+  const next = () => (last ? start() : setIndex(index + 1));
 
-  const next = () => (last ? void start() : setIndex(index + 1));
+  if (settingUpProfile) {
+    return (
+      <IdentityForm
+        identity={identity}
+        setupStep={{ current: SLIDES.length, total: SLIDES.length + 1 }}
+        onBack={() => setSettingUpProfile(false)}
+        onSave={async (name, avatarId) => {
+          await updateIdentity(name, avatarId);
+          await setOnboarded();
+          router.replace('/screening');
+        }}
+      />
+    );
+  }
 
   // Large but never pushes the text and CTA off small screens.
   const artSize = Math.max(200, Math.min(width - spacing.lg * 2, height * 0.42, 380));
@@ -87,7 +102,7 @@ export default function OnboardingScreen() {
       >
         <Illustration name={slide.illustration} size={artSize} />
         <View style={styles.text} accessibilityLiveRegion="polite">
-          <ProgressIndicator current={index} total={SLIDES.length} />
+          <ProgressIndicator current={index} total={SLIDES.length + 1} />
           <Text style={type.hero} accessibilityRole="header">
             {slide.title}
           </Text>

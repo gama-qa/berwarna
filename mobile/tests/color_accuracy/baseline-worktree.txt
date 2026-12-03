@@ -1,0 +1,52 @@
+ M CLAUDE.md
+ M PROGRESS.md
+ M README.md
+ M backend/ai_engine.py
+ M backend/main.py
+ M backend/schemas.py
+ M backend/tests/test_api.py
+ M docs/API_SPEC.md
+ M mobile/app.json
+ M mobile/app/(tabs)/home.tsx
+ M mobile/app/(tabs)/settings.tsx
+ M mobile/app/_layout.tsx
+ M mobile/app/dna.tsx
+ M mobile/app/index.tsx
+ M mobile/app/live.tsx
+ M mobile/app/model-setup.tsx
+ M mobile/app/onboarding.tsx
+ M mobile/app/profile.tsx
+ M mobile/app/result.tsx
+ M mobile/app/scanner.tsx
+ M mobile/app/screening.tsx
+ M mobile/components/AiInsightSheet.tsx
+ M mobile/components/Button.tsx
+ M mobile/components/ProfileProvider.tsx
+ M mobile/components/ScanModeSwitch.tsx
+ M mobile/components/TextPromptModal.tsx
+ M mobile/constants/profiles.ts
+ M mobile/services/liveAi.ts
+ M mobile/services/localAi.ts
+ M mobile/services/personalContext.ts
+ M mobile/services/personalMemory.ts
+ M mobile/services/scan.ts
+ M mobile/services/storage.ts
+ M mobile/services/useLiveAi.ts
+ M mobile/tests/personalMemory.test.ts
+ M mobile/tests/tsconfig.json
+ M mobile/types/index.ts
+?? backend/run-laptop-server.sh
+?? docs/PHASE_3H_PERSONAL_PROFILE.md
+?? docs/design/avatars.html
+?? mobile/app/ai-connection.tsx
+?? mobile/app/edit-profile.tsx
+?? mobile/assets/avatars/
+?? mobile/components/AiSourceModal.tsx
+?? mobile/components/Avatar.tsx
+?? mobile/components/IdentityForm.tsx
+?? mobile/components/ProfileHeader.tsx
+?? mobile/services/aiSource.ts
+?? mobile/services/aiSourceCore.ts
+?? mobile/services/personalIdentity.ts
+?? mobile/tests/aiSourceCore.test.ts
+?? mobile/tests/personalIdentity.test.ts

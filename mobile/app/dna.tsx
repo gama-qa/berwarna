@@ -6,7 +6,7 @@ import { Button } from '@/components/Button';
 import { useProfile } from '@/components/ProfileProvider';
 import { Screen } from '@/components/Screen';
 import { colors, MIN_TOUCH, radius, spacing, type } from '@/constants/theme';
-import { PROFILES } from '@/constants/profiles';
+import { visionProfileSummary } from '@/constants/profiles';
 import { insights } from '@/services/colorDna';
 import { clearFeedback, deletePair, setPersonalNotes, useDna } from '@/services/dna';
 import type { ColorDifficultyPair, DifficultySource } from '@/types';
@@ -19,7 +19,7 @@ const SOURCE: Record<DifficultySource, string> = {
 
 export default function DnaScreen() {
   const router = useRouter();
-  const { profile } = useProfile();
+  const { record } = useProfile();
   const dna = useDna();
   const close = () => (router.canGoBack() ? router.back() : router.replace('/settings'));
 
@@ -57,7 +57,7 @@ export default function DnaScreen() {
 
       <View style={styles.card}>
         <Text style={type.label}>Profil penglihatan warna</Text>
-        <Text style={type.section}>{PROFILES[profile].label}</Text>
+        <Text style={type.section}>{visionProfileSummary(record).label}</Text>
         <Button label="Ubah profil" variant="secondary" icon="eye-outline" onPress={() => router.push({ pathname: '/profile', params: { stage: 'select' } })} />
       </View>
 

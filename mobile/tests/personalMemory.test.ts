@@ -130,7 +130,7 @@ test('AI context is capped, ignores not_difficult pairs and respects disabled pe
   assert.equal(names.length, 2);
   assert.ok(!names.includes('Biru'));
   const off = buildMemory(resolveProfileRecord('normal', null), setIncludeNotes(dna, false, 99));
-  assert.deepEqual(aiContextFor(off, 'hijau-olive'), { profile: 'normal', difficultWith: [] });
+  assert.deepEqual(aiContextFor(off, 'hijau-olive'), { profile: 'unknown', difficultWith: [] });
   assert.equal(statementFor(setIncludeNotes(dna, false, 99), olive), null);
 });
 
@@ -168,9 +168,9 @@ test('Qwen prompt carries the current profile and only the reported partners', (
   assert.match((outputSchemaFor(colorResult, ctx.profile, ctx.difficultWith).properties.personalized_note as { pattern: string }).pattern, /K|k/);
 });
 
-test('without reported pairs (or with personalization off) the prompt has no personal-feedback field', () => {
+test('with personalization off the prompt has neither the stored profile nor personal feedback', () => {
   const off = aiContextFor(buildMemory(resolveProfileRecord('deutan', null), setIncludeNotes(dnaWith([olive, khaki, 'difficult']), false, 9)), 'hijau-olive');
-  assert.ok(!buildUserPrompt(colorResult, off.profile, off.difficultWith).includes('user_reported_difficult_with'));
+  assert.doesNotMatch(buildUserPrompt(colorResult, off.profile, off.difficultWith), /deutan|user_reported_difficult_with/);
 });
 
 test('system prompt carries the personalization guardrails', () => {

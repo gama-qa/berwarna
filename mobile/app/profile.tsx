@@ -1,50 +1,47 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
+import { ProfileHeader } from '@/components/ProfileHeader';
 import { useProfile } from '@/components/ProfileProvider';
 import { Screen } from '@/components/Screen';
-import { PERSONAL_VARIATION_NOTE, PROFILE_ORDER, PROFILES } from '@/constants/profiles';
+import { PERSONAL_VARIATION_NOTE, PROFILE_ORDER, PROFILES, SCREENING_DISCLAIMER, visionProfileSummary } from '@/constants/profiles';
 import { colors, MIN_TOUCH, radius, spacing, type } from '@/constants/theme';
-import { getModelState } from '@/services/modelManager';
-import { isModelSetupSeen } from '@/services/storage';
 import type { ProfileType } from '@/types';
 
 export default function ProfileScreen() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ stage?: string }>();
+  const params = useLocalSearchParams<{ stage?: string; from?: string }>();
   const { profile, record, updateProfile } = useProfile();
   const [stage, setStage] = useState<'select' | 'result'>(params.stage === 'result' ? 'result' : 'select');
-  const [selected, setSelected] = useState<ProfileType>(profile);
+  const [selection, setSelected] = useState<ProfileType | null>(null);
   const [saving, setSaving] = useState(false);
-
-  useEffect(() => setSelected(profile), [profile]);
+  const selected = selection ?? profile;
 
   const save = async () => {
     setSaving(true);
     try {
       await updateProfile(selected);
+      setStage('result');
+    } catch {
+      Alert.alert('Profil belum tersimpan', 'Coba lagi.');
     } finally {
       setSaving(false);
     }
-    setStage('result');
   };
 
-  const next = async () => {
-    // During onboarding the AI setup comes next; afterwards, profile changes return home.
-    const seen = await isModelSetupSeen().catch(() => true);
-    router.replace(!seen && getModelState().status !== 'ready' ? '/model-setup' : '/home');
-  };
+  const fromSettings = params.from === 'settings';
+  const next = () => fromSettings ? router.dismissTo('/settings') : router.dismissTo('/home');
 
   if (stage === 'result') {
-    const info = PROFILES[profile];
+    const info = visionProfileSummary(record);
     return (
       <Screen
         footer={
           <>
-            <Button label="Lanjut" icon="arrow-forward" onPress={next} />
+            <Button label={fromSettings ? 'Kembali ke Profil' : 'Lanjut'} icon="arrow-forward" onPress={next} />
             <Button label="Ubah profil" variant="secondary" onPress={() => setStage('select')} />
           </>
         }
@@ -56,11 +53,8 @@ export default function ProfileScreen() {
         <Text style={type.body}>{info.description}</Text>
         <View style={styles.note}>
           <Text style={type.bodySecondary}>{PERSONAL_VARIATION_NOTE}</Text>
-          <Text style={type.bodySecondary}>
-            {record.source === 'screening'
-              ? 'Profil ini berasal dari simulasi skrining dan hanya indikasi, bukan hasil diagnosis. Kamu sudah memilih untuk memakainya dan bisa mengubahnya kapan saja dari tab Profil.'
-              : 'Profil ini kamu pilih sendiri dan bukan hasil diagnosis. Kamu bisa mengubahnya kapan saja dari tab Profil.'}
-          </Text>
+          <Text style={type.bodySecondary}>{info.origin}</Text>
+          <Text style={type.caption}>{SCREENING_DISCLAIMER}</Text>
           {profile !== 'unknown' ? (
             <Text style={type.bodySecondary}>Berwarna memakai profil ini untuk menyesuaikan penjelasan warna.</Text>
           ) : null}
@@ -71,6 +65,11 @@ export default function ProfileScreen() {
 
   return (
     <Screen footer={<Button label="Simpan profil" loading={saving} onPress={save} />}>
+      {fromSettings ? (
+        <ProfileHeader onBack={next} disabled={saving}>
+          <Text style={type.heading}>Profil penglihatan warna</Text>
+        </ProfileHeader>
+      ) : null}
       <Text style={type.label}>Pilih profil</Text>
       <Text style={type.title} accessibilityRole="header">
         Profil penglihatan warna mana yang sesuai denganmu?

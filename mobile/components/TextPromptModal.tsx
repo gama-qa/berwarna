@@ -12,6 +12,8 @@ export function TextPromptModal({
   initialValue = '',
   suggestions = [],
   confirmLabel,
+  label = 'Nama koleksi',
+  keyboardType,
   onSubmit,
   onCancel,
 }: {
@@ -20,6 +22,8 @@ export function TextPromptModal({
   initialValue?: string;
   suggestions?: string[];
   confirmLabel: string;
+  label?: string;
+  keyboardType?: 'default' | 'url';
   onSubmit: (value: string) => void;
   onCancel: () => void;
 }) {
@@ -41,9 +45,12 @@ export function TextPromptModal({
             onChangeText={setValue}
             autoFocus
             maxLength={MAX_NAME}
-            placeholder="Nama koleksi"
+            placeholder={label}
             placeholderTextColor={colors.textMuted}
-            accessibilityLabel="Nama koleksi"
+            accessibilityLabel={label}
+            keyboardType={keyboardType}
+            autoCapitalize={keyboardType === 'url' ? 'none' : 'sentences'}
+            autoCorrect={keyboardType !== 'url'}
             style={styles.input}
             returnKeyType="done"
             onSubmitEditing={() => valid && onSubmit(value)}

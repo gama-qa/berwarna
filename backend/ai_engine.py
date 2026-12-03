@@ -226,6 +226,10 @@ def mentions_measured_color(output: AIModelOutput, color: ColorResult) -> bool:
     return color.color_name.lower() in text or color.family.lower() in text
 
 
+class AIUnavailable(Exception):
+    """Ollama or the vision model is not usable; the message is shown to the user."""
+
+
 @dataclass
 class _StatusCache:
     status: AIStatus | None = None
@@ -384,6 +388,40 @@ class AIEngine:
         if not text.startswith(JSON_PREFILL):
             text = JSON_PREFILL + text  # the reply continues our pre-filled "{"
         return parse_model_output(text)
+
+    async def complete(
+        self, *, system: str, text: str, schema: dict, max_tokens: int, image: Image.Image | None
+    ) -> str:
+        """One structured completion for the app's own prompts (the phone builds and validates them).
+
+        Ollama's `format` makes the model answer with JSON matching `schema`. Raises AIUnavailable,
+        httpx errors, or ValueError; the endpoint maps them to HTTP errors.
+        """
+        status = await self.status()
+        if not status.ready:
+            raise AIUnavailable(status.detail or "AI di laptop belum siap.")
+        user: dict = {"role": "user", "content": text}
+        if image is not None:
+            user["images"] = [_prepare_image_for_model(image, self.settings.ai_image_max_side)]
+        payload = {
+            "model": self.settings.ollama_model,
+            "stream": False,
+            "think": False,
+            "keep_alive": self.settings.ollama_keep_alive,
+            "format": schema,
+            "options": {"temperature": 0.2, "num_predict": max_tokens},
+            "messages": [{"role": "system", "content": system}, user],
+        }
+        async with self._lock:
+            response = await self._client.post("/api/chat", json=payload, timeout=self.settings.ollama_timeout_seconds)
+        response.raise_for_status()
+        try:
+            content = response.json()["message"]["content"]
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ValueError("unexpected Ollama response shape") from exc
+        if not isinstance(content, str) or not content.strip():
+            raise ValueError("model returned no answer text")
+        return content
 
     def _fallback(
         self, color: ColorResult, profile: ProfileType, *, reason: str, started: float

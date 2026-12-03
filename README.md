@@ -1,31 +1,45 @@
 # Berwarna
 
 Berwarna is an Android prototype that helps people with color vision deficiency identify the
-colors of everyday objects (SDG 10). Since v0.2 it is a **standalone, fully offline app**:
+colors of everyday objects (SDG 10).
 
-- a deterministic **Color Engine** runs on the phone (TypeScript, parity-tested against the
+- The deterministic **Color Engine** runs offline on the phone (TypeScript, parity-tested against the
   original Python engine);
-- the **Qwen3-VL 2B Instruct** vision model runs on the phone through **llama.rn** (llama.cpp);
-- the model (~1.55 GB) is downloaded once by the app itself, after the user agrees. It is not
-  inside the APK.
+- Qwen runs on a Berwarna server on the laptop by default. The phone can use **Qwen3-VL 2B Instruct**
+  through **llama.rn** (llama.cpp) as a backup. Installing that model requires a separate download (~1.55 GB).
 
 What it does: identify the color of an object with the camera or from a photo/screenshot, compare
 two colors (CIEDE2000, no AI needed), and keep a personal collection of saved objects with their
 measured colors to compare against later.
 
-After setup the app needs no laptop, no server, no Expo Go and no internet. No cloud AI, paid
-APIs, accounts or analytics are used. The app's user interface is in Indonesian; these docs are
-in English.
+Basic scanning, gallery inspection, comparison, and collections run independently of the laptop.
+Berwarna uses no cloud AI, paid APIs, accounts, or analytics. The app’s interface is in Indonesian.
+
+## AI on the laptop (default)
+
+The app sends photos for AI explanations to this laptop, over the same Wi-Fi, never to the internet.
+
+```bash
+ollama pull qwen3.5:4b                 # once; any Ollama vision model works (OLLAMA_MODEL)
+backend/run-laptop-server.sh           # prints the address, e.g. http://192.168.1.7:8000
+```
+
+First time only: `cd backend && uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt`
+(the backend needs Python 3.10+). Use **Profil → Koneksi AI → Periksa koneksi** to check the server and model.
+If the address changes, use **Pengaturan demo → Ubah alamat server** on the connection screen. That section is
+available in development builds and release builds bundled with `EXPO_PUBLIC_BERWARNA_DEMO=1`.
+macOS may ask to allow incoming connections for Python. If the laptop cannot be reached and the phone has no AI,
+Berwarna can offer the on-device AI download.
 
 ## Install on a phone
 
-1. Copy **`Berwarna.apk`** (project folder, 118 MB, v0.4.0) to the phone: USB cable, Google Drive, or
-   WhatsApp to yourself.
-2. Open it on the phone and allow "install unknown apps" when asked. With USB debugging on,
-   `adb install -r Berwarna.apk` also works.
-3. Open Berwarna and follow onboarding → profile → **Siapkan AI di perangkatmu**.
-   Tap **Instal AI sekarang** (preferably on Wi-Fi), or **Lewati untuk sekarang** to use the basic
-   Color Engine only. The AI can be installed later from **Profil tab → AI di perangkat**.
+1. Build the current APK using the steps below and copy it to the phone. The checked-in APKs are earlier builds.
+2. Open the APK on the phone and allow "install unknown apps" when asked. With USB debugging on,
+   `adb install -r <path-to-apk>` also works.
+3. In the current build, open Berwarna and follow the introduction, optional name and avatar setup, then the
+   optional color-vision screening. Edit your name and avatar any time from **Profil → Edit profil**.
+   Install the optional phone model from **Profil → Koneksi AI → AI di ponsel**. See the
+   [Phase 3H implementation notes](docs/PHASE_3H_PERSONAL_PROFILE.md).
 
 Phone requirements:
 
@@ -63,6 +77,7 @@ cp app/build/outputs/apk/release/app-release.apk ../../Berwarna.apk
 
 arm64 only, no Metro needed. It is signed with the template's debug key, so it installs over earlier
 builds from the Windows script without uninstalling (same certificate, SHA-256 `fac61745…`).
+To include the laptop address editor, run the Gradle command as `EXPO_PUBLIC_BERWARNA_DEMO=1 ./gradlew assembleRelease`.
 
 ## Build the APK yourself (Windows)
 

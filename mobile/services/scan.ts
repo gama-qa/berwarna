@@ -8,7 +8,7 @@ import { BerwarnaNative } from '@/modules/berwarna-native';
 import { analyzeImage, base64ToBytes, buildPalette, type ReferenceColor } from '@/services/colorEngine';
 import { measurementFromResult } from '@/services/compareColors';
 import { explainWithModel, fallbackResponse } from '@/services/localAi';
-import { getModelPaths, getModelState, type ModelStatus } from '@/services/modelManager';
+import { noAiReason, resolveAiSource, runCompletion } from '@/services/aiSource';
 import type { CapturedPhoto, ColorResult, ColorSubject, ExplainResponse, ProfileType, ScanResponse } from '@/types';
 
 /** Safety limit for decoding; photos from the scanner are already at most 1280 px. */
@@ -46,23 +46,13 @@ export async function measureSubject(photo: CapturedPhoto, profile: ProfileType)
   };
 }
 
-const NOT_READY_REASON: Record<Exclude<ModelStatus, 'ready'>, string> = {
-  not_installed: 'AI di perangkat belum dipasang',
-  downloading: 'AI di perangkat sedang diunduh',
-  paused: 'pemasangan AI di perangkat belum selesai',
-  verifying: 'AI di perangkat sedang diperiksa',
-  initializing: 'AI di perangkat sedang disiapkan',
-  error: 'AI di perangkat belum siap',
-};
-
-/** Never throws. Returns the AI explanation, or a clearly labelled template with the reason. */
+/** Never throws. Returns the AI explanation (laptop or phone), or a clearly labelled template with the reason. */
 export async function explainColor(
   photo: CapturedPhoto,
   color: ColorResult,
   profile: ProfileType,
   difficultWith: string[] = [],
 ): Promise<ExplainResponse> {
-  const { status } = getModelState();
-  if (status !== 'ready') return fallbackResponse(color, profile, NOT_READY_REASON[status], Date.now());
-  return explainWithModel(getModelPaths(), photo.uri, color, profile, difficultWith);
+  if ((await resolveAiSource(true)) === 'none') return fallbackResponse(color, profile, noAiReason(), Date.now());
+  return explainWithModel(runCompletion, photo.uri, color, profile, difficultWith);
 }

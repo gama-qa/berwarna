@@ -8,7 +8,6 @@ import type { CameraRef } from 'react-native-vision-camera';
 
 import { BerwarnaNative } from '@/modules/berwarna-native';
 import {
-  aiReady,
   measureSnapshotFile,
   runFollowUp,
   runInsight,
@@ -26,7 +25,7 @@ import {
   type SceneRegion,
   type ScannerMode,
 } from '@/services/liveAiCore';
-import { cancelInference } from '@/services/localAi';
+import { cancelAi, resolveAiSource } from '@/services/aiSource';
 import type { PersonalColorMemory } from '@/services/personalMemory';
 import type { RegionOfInterest } from '@/types';
 
@@ -94,7 +93,7 @@ export function useLiveAi(args: {
     epoch.current++;
     if (gate.busy) {
       gate.cancel();
-      cancelInference();
+      cancelAi();
     }
     dropThumb();
     setState(IDLE);
@@ -108,7 +107,16 @@ export function useLiveAi(args: {
 
   const analyze = useCallback(async () => {
     const a = latest.current;
-    if (!aiReady()) {
+    if (gate.busy) {
+      setState((s) => ({ ...s, open: true })); // already running: just show it
+      return;
+    }
+    setState({ ...IDLE, open: true, phase: 'processing' });
+    const mine = epoch.current;
+    // May show the dialog for an unreachable laptop; follow-ups reuse this decision and never ask again.
+    const source = await resolveAiSource(true);
+    if (epoch.current !== mine) return; // closed or invalidated while waiting
+    if (source === 'none') {
       setState({ ...IDLE, open: true, phase: 'done', error: 'not_ready' });
       return;
     }
@@ -118,7 +126,6 @@ export function useLiveAi(args: {
       return;
     }
     const id = begun.id;
-    const mine = epoch.current;
     const current = () => gate.isCurrent(id) && epoch.current === mine;
     dropThumb();
     setState({ ...IDLE, open: true, phase: 'processing' });

@@ -241,3 +241,71 @@ def test_explain_poor_quality_recommends_rescan(offline_client: TestClient) -> N
 def test_normal_profile_has_no_personalized_note(offline_client: TestClient) -> None:
     body = post_image(offline_client, "/v1/ai/explain", profile_type="normal").json()
     assert body["personalized_note"] is None
+
+
+# ---------- /v1/ai/complete ----------
+def _complete_form(**over: str) -> dict:
+    form = {"system": "Kamu asisten.", "text": "Apa warnanya?", "schema": json.dumps({"type": "object"}), "max_tokens": "120"}
+    form.update(over)
+    return form
+
+
+def test_complete_forwards_schema_and_image_and_returns_content() -> None:
+    seen: dict = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/api/chat":
+            seen.update(json.loads(request.content))
+            return httpx.Response(200, json={"message": {"role": "assistant", "content": '{"ok":true}'}})
+        return ollama_handler("")(request)
+
+    for client in make_client(handler):
+        body = client.post("/v1/ai/complete", data=_complete_form(), files={"image": ("s.png", GREEN_PNG, "image/png")}).json()
+        assert body["content"] == '{"ok":true}'
+        assert body["model"] == MODEL
+    assert seen["format"] == {"type": "object"}
+    assert seen["think"] is False
+    assert seen["options"]["num_predict"] == 120
+    assert [m["role"] for m in seen["messages"]] == ["system", "user"]
+    assert seen["messages"][1]["images"], "the image is forwarded"
+
+
+def test_complete_works_without_an_image() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/api/chat":
+            assert "images" not in json.loads(request.content)["messages"][1]
+            return httpx.Response(200, json={"message": {"content": "{}"}})
+        return ollama_handler("")(request)
+
+    for client in make_client(handler):
+        assert client.post("/v1/ai/complete", data=_complete_form()).status_code == 200
+
+
+@pytest.mark.parametrize("over", [{"schema": "bukan json"}, {"schema": "[]"}, {"max_tokens": "0"}, {"max_tokens": "5000"}, {"text": "x" * 20_001}])
+def test_complete_rejects_invalid_requests(over: dict) -> None:
+    for client in make_client(ollama_handler("{}")):
+        response = client.post("/v1/ai/complete", data=_complete_form(**over))
+        assert response.status_code == 422
+        assert response.json()["error"]["code"] == "invalid_request"
+
+
+def _chat_handler(status: int = 200, content: str = "{}", error: Exception | None = None):
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/api/chat":
+            if error:
+                raise error
+            return httpx.Response(status, json={"message": {"content": content}})
+        return ollama_handler("")(request)
+
+    return handler
+
+
+def test_complete_maps_ollama_failures() -> None:
+    for client in make_client(unreachable_handler):
+        response = client.post("/v1/ai/complete", data=_complete_form())
+        assert response.status_code == 503
+        assert response.json()["error"]["code"] == "ai_unavailable"
+    cases = [(_chat_handler(status=500), "ai_failed"), (_chat_handler(content="   "), "ai_failed"), (_chat_handler(error=httpx.ReadTimeout("slow")), "ai_timeout")]
+    for handler, code in cases:
+        for client in make_client(handler):
+            assert client.post("/v1/ai/complete", data=_complete_form()).json()["error"]["code"] == code

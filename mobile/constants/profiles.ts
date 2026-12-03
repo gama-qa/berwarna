@@ -1,3 +1,4 @@
+import type { ProfileRecord } from '@/services/personalMemory';
 import type { ProfileType } from '@/types';
 
 export interface ProfileInfo {
@@ -52,3 +53,26 @@ export const PERSONAL_VARIATION_NOTE =
 
 export const SCREENING_DISCLAIMER =
   'Tes ini merupakan simulasi skrining awal dan bukan diagnosis medis. Untuk mengetahui kondisi penglihatan warna secara akurat, konsultasikan dengan tenaga kesehatan profesional.';
+
+export function visionProfileSummary(record: ProfileRecord) {
+  if (record.source === 'screening' && record.outcome === 'no_indication') {
+    return {
+      label: 'Tidak ada indikasi pada simulasi ini',
+      description: 'Semua pasangan tampak berbeda. Simulasi singkat ini tidak bisa menyingkirkan kemungkinan adanya kesulitan membedakan warna.',
+      origin: 'Hasil indikatif dari simulasi · dipilih untuk digunakan',
+    };
+  }
+  if (record.source === 'screening' && record.outcome === 'inconclusive') {
+    return {
+      label: 'Simulasi belum bisa menentukan profilmu',
+      description: 'Profil penglihatan warna belum ditentukan. Kamu tetap bisa memakai Berwarna untuk mengenali warna.',
+      origin: 'Hasil indikatif dari simulasi · tanpa profil',
+    };
+  }
+  return {
+    ...PROFILES[record.profile],
+    origin: record.confirmed
+      ? record.status === 'indicative' ? 'Hasil indikatif dari simulasi · dipilih untuk digunakan' : 'Dipilih sendiri'
+      : 'Belum ada profil yang dipilih',
+  };
+}

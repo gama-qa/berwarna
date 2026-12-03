@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import time
 import uuid
 from contextlib import asynccontextmanager
 from typing import AsyncIterator
@@ -14,11 +15,12 @@ from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from ai_engine import AIEngine
+from ai_engine import AIEngine, AIUnavailable
 from color_engine import ColorEngine, ImageDecodeError, decode_image
 from config import Settings, get_settings
 from schemas import (
     AIStatus,
+    CompleteResponse,
     ExplainResponse,
     HealthResponse,
     ProfileType,
@@ -148,6 +150,45 @@ def create_app(settings: Settings | None = None, ai_client: httpx.AsyncClient | 
         # never a value supplied by the client.
         color = engine.analyze_image(decoded, roi)
         return await request.app.state.ai_engine.explain(decoded, color, profile)
+
+    @app.post("/v1/ai/complete", response_model=CompleteResponse)
+    async def complete(
+        request: Request,
+        system: str = Form(...),
+        text: str = Form(...),
+        schema: str = Form(...),
+        max_tokens: int = Form(default=300),
+        image: UploadFile | None = File(default=None),
+    ) -> CompleteResponse:
+        """The phone's own prompts (scan explanation, Live analysis, follow-ups) run here when the
+        laptop is reachable. The phone measures colors and validates the answer; this only runs the model."""
+        if len(system) > 20_000 or len(text) > 20_000 or not 1 <= max_tokens <= 1000:
+            raise APIError(422, "invalid_request", "system/text terlalu panjang atau max_tokens di luar 1-1000.")
+        try:
+            schema_obj = json.loads(schema)
+        except json.JSONDecodeError:
+            schema_obj = None
+        if not isinstance(schema_obj, dict):
+            raise APIError(422, "invalid_request", "schema harus berupa objek JSON.")
+        decoded = None
+        if image is not None:
+            try:
+                decoded = decode_image(await _read_upload(image), settings.max_image_pixels)
+            except ImageDecodeError as exc:
+                raise APIError(400, exc.code, exc.message) from None
+        started = time.monotonic()
+        engine: AIEngine = request.app.state.ai_engine
+        try:
+            content = await engine.complete(system=system, text=text, schema=schema_obj, max_tokens=max_tokens, image=decoded)
+        except AIUnavailable as exc:
+            raise APIError(503, "ai_unavailable", str(exc)) from None
+        except httpx.TimeoutException:
+            raise APIError(504, "ai_timeout", "Analisis AI melebihi batas waktu.") from None
+        except (httpx.HTTPError, ValueError):
+            raise APIError(502, "ai_failed", "Ollama gagal memproses permintaan.") from None
+        return CompleteResponse(
+            content=content, model=settings.ollama_model, latency_ms=int((time.monotonic() - started) * 1000)
+        )
 
     return app
 

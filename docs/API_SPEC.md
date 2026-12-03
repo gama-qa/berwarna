@@ -1,7 +1,8 @@
 # API specification
 
-> **Legacy (v0.1).** The mobile app no longer calls this API; since v0.2 everything runs on the
-> phone (see ARCHITECTURE.md). The backend remains as the Color Engine reference implementation.
+> **v0.9:** the app calls **`POST /v1/ai/complete`** (below) and `GET /health` when the laptop is reachable;
+> that is the default place the AI runs. The other endpoints are the v0.1 contract and are not used by the app.
+> Color measurement always stays on the phone (see ARCHITECTURE.md); the backend is also the Color Engine reference.
 > Phase 2 (Color Compare, gallery inspector, Koleksi) added **no endpoint**: comparison runs on the
 > phone with the same CIEDE2000 (`mobile/services/compareColors.ts`).
 
@@ -66,6 +67,23 @@ This endpoint is deterministic and never waits for AI. Example response:
 
 The numbers above are illustrative. `delta_e` is the CIEDE2000 distance to the reference color.
 It is a measurement, not a confidence score.
+
+## POST /v1/ai/complete
+
+Runs the phone's own prompt on the laptop's Ollama model. The phone measures the color and validates the
+answer; the server only runs the model. `multipart/form-data`:
+
+- `system`, `text` (required, each at most 20 000 characters): the prompts.
+- `schema` (required): a JSON object (JSON Schema); passed to Ollama as `format`, so the answer matches it.
+- `max_tokens`: 1 to 1000, default 300.
+- `image` (optional): JPEG/PNG/WEBP, resized to `AI_IMAGE_MAX_SIDE` before it reaches the model.
+
+```json
+{ "content": "{\"object_name\": \"Tas\", ...}", "model": "qwen3.5:4b", "latency_ms": 22318 }
+```
+
+Errors use the common error shape: `422 invalid_request`, `400` image errors, `503 ai_unavailable`
+(Ollama or its vision model is not usable), `504 ai_timeout`, `502 ai_failed`. The server stores nothing.
 
 ## POST /v1/ai/explain
 

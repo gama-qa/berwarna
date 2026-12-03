@@ -1,0 +1,543 @@
+{
+  "health": {
+    "status": "ok",
+    "color_engine": "ok",
+    "reference_colors": 62,
+    "ai": {
+      "ollama_reachable": true,
+      "model": "qwen3.5:4b",
+      "model_installed": true,
+      "vision_supported": true,
+      "ready": true,
+      "detail": null
+    }
+  },
+  "endpoint": "http://127.0.0.1:8000",
+  "results": [
+    {
+      "id": "plain-red",
+      "fixture": "red-classic",
+      "mode": "single",
+      "attach": "red-classic",
+      "text": "scene: {\"mode\":\"single\",\"image\":\"attached snapshot of this scene\",\"regions\":[{\"id\":\"center\",\"name\":\"Merah crimson\",\"hex\":\"#C51F30\",\"family\":\"merah\",\"quality\":\"good\",\"at\":[0.5,0.5]}],\"personal\":{\"profile\":\"belum diketahui\",\"source\":\"unknown\",\"status\":\"none\",\"relevantDifficultyPairs\":[]},\"guidance\":[],\"comparisons\":[],\"warnings\":[]}\nExplain this scene for the user. Fill every field; use null or [] when there is nothing reliable to say.",
+      "regions": [
+        {
+          "regionId": "center",
+          "colorName": "Merah crimson",
+          "colorReferenceId": "merah_crimson",
+          "hex": "#C51F30",
+          "family": "merah",
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "quality": "good"
+        }
+      ],
+      "elapsedMs": 23673,
+      "http": 200,
+      "raw": {
+        "content": "{\n  \"summary\": \"Scene ini hanya menampilkan satu area berwarna merah crimson (#C51F30) dengan kualitas pengukuran yang baik.\",\n  \"visual_context\": \"Gambar menunjukkan latar belakang solid tanpa objek lain atau teks yang jelas terlihat.\",\n  \"region_explanations\": [\n    {\n      \"region_id\": \"center\",\n      \"estimated_object_name\": null,\n      \"explanation\": \"Area ini adalah permukaan berwarna merah crimson (#C51F30). Warna ini cukup jenuh dan tidak mencolok secara ke\"\n    }\n  ],\n  \"personal_guidance\": null\n}",
+        "model": "qwen3.5:4b",
+        "latency_ms": 23613
+      },
+      "accepted": {
+        "requestId": "plain-red",
+        "sceneId": "scene-rs",
+        "summary": "Scene ini hanya menampilkan satu area berwarna merah crimson (#C51F30) dengan kualitas pengukuran yang baik.",
+        "visualContext": "Gambar menunjukkan latar belakang solid tanpa objek lain atau teks yang jelas terlihat.",
+        "regionExplanations": [
+          {
+            "regionId": "center",
+            "estimatedObjectName": null,
+            "explanation": "Area ini adalah permukaan berwarna merah crimson (#C51F30). Warna ini cukup jenuh dan tidak mencolok secara ke"
+          }
+        ],
+        "personalGuidance": null,
+        "warnings": [],
+        "suggestedFollowUps": [
+          "Bagaimana agar warnanya terbaca lebih jelas?"
+        ],
+        "source": "qwen",
+        "dropped": []
+      },
+      "usedFallback": false,
+      "liveFallback": null
+    },
+    {
+      "id": "unknown-profile-navy",
+      "fixture": "blue-navy",
+      "mode": "single",
+      "attach": "blue-navy",
+      "text": "scene: {\"mode\":\"single\",\"image\":\"attached snapshot of this scene\",\"regions\":[{\"id\":\"center\",\"name\":\"Biru navy\",\"hex\":\"#192848\",\"family\":\"biru\",\"quality\":\"uncertain\",\"at\":[0.5,0.5]}],\"personal\":{\"profile\":\"belum diketahui\",\"source\":\"unknown\",\"status\":\"none\",\"relevantDifficultyPairs\":[]},\"guidance\":[],\"comparisons\":[],\"warnings\":[\"Pencahayaan agak redup, sehingga warna bisa tampak lebih gelap dari aslinya.\"]}\nExplain this scene for the user. Fill every field; use null or [] when there is nothing reliable to say.",
+      "regions": [
+        {
+          "regionId": "center",
+          "colorName": "Biru navy",
+          "colorReferenceId": "biru_navy",
+          "hex": "#192848",
+          "family": "biru",
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "quality": "uncertain"
+        }
+      ],
+      "elapsedMs": 13124,
+      "http": 200,
+      "raw": {
+        "content": "{\n  \"summary\": \"Warna biru navy (#192848) di tengah terlihat cukup gelap dan solid.\",\n  \"visual_context\": \"Pencahayaan redup membuat warna ini mungkin tampak lebih gelap dari aslinya.\",\n  \"region_explanations\": [\n    {\n      \"region_id\": \"center\",\n      \"estimated_object_name\": null,\n      \"explanation\": \"Area ini berwarna biru navy yang solid dan tidak memiliki detail lain.\"\n    }\n  ],\n  \"personal_guidance\": null\n}",
+        "model": "qwen3.5:4b",
+        "latency_ms": 13101
+      },
+      "accepted": {
+        "requestId": "unknown-profile-navy",
+        "sceneId": "scene-rs",
+        "summary": "Warna biru navy (#192848) di tengah terlihat cukup gelap dan solid.",
+        "visualContext": "Pencahayaan redup membuat warna ini mungkin tampak lebih gelap dari aslinya.",
+        "regionExplanations": [
+          {
+            "regionId": "center",
+            "estimatedObjectName": null,
+            "explanation": "Area ini berwarna biru navy yang solid dan tidak memiliki detail lain."
+          }
+        ],
+        "personalGuidance": null,
+        "warnings": [
+          "Pencahayaan agak redup, sehingga warna bisa tampak lebih gelap dari aslinya."
+        ],
+        "suggestedFollowUps": [
+          "Bagaimana agar warnanya terbaca lebih jelas?"
+        ],
+        "source": "qwen",
+        "dropped": []
+      },
+      "usedFallback": false,
+      "liveFallback": null
+    },
+    {
+      "id": "three-regions",
+      "fixture": "three-regions",
+      "mode": "multi",
+      "attach": "three-regions",
+      "text": "scene: {\"mode\":\"multi\",\"image\":\"attached snapshot of this scene\",\"regions\":[{\"id\":\"s1\",\"name\":\"Hijau\",\"hex\":\"#338947\",\"family\":\"hijau\",\"quality\":\"good\",\"at\":[0.48,0.48]},{\"id\":\"s2\",\"name\":\"Merah bata\",\"hex\":\"#BA3A34\",\"family\":\"merah\",\"quality\":\"good\",\"at\":[0.14,0.48]},{\"id\":\"s3\",\"name\":\"Biru\",\"hex\":\"#2753BD\",\"family\":\"biru\",\"quality\":\"good\",\"at\":[0.83,0.48]}],\"personal\":{\"profile\":\"belum diketahui\",\"source\":\"unknown\",\"status\":\"none\",\"relevantDifficultyPairs\":[]},\"guidance\":[],\"comparisons\":[{\"a\":\"s1\",\"b\":\"s2\",\"category\":\"different\",\"deltaE\":61},{\"a\":\"s1\",\"b\":\"s3\",\"category\":\"different\",\"deltaE\":50.8},{\"a\":\"s2\",\"b\":\"s3\",\"category\":\"different\",\"deltaE\":41.4}],\"warnings\":[]}\nExplain this scene for the user. Fill every field; use null or [] when there is nothing reliable to say.",
+      "regions": [
+        {
+          "regionId": "s1",
+          "colorName": "Hijau",
+          "colorReferenceId": "hijau",
+          "hex": "#338947",
+          "family": "hijau",
+          "anchor": {
+            "x": 0.48,
+            "y": 0.48
+          },
+          "quality": "good"
+        },
+        {
+          "regionId": "s2",
+          "colorName": "Merah bata",
+          "colorReferenceId": "merah_bata",
+          "hex": "#BA3A34",
+          "family": "merah",
+          "anchor": {
+            "x": 0.14,
+            "y": 0.48
+          },
+          "quality": "good"
+        },
+        {
+          "regionId": "s3",
+          "colorName": "Biru",
+          "colorReferenceId": "biru",
+          "hex": "#2753BD",
+          "family": "biru",
+          "anchor": {
+            "x": 0.83,
+            "y": 0.48
+          },
+          "quality": "good"
+        }
+      ],
+      "elapsedMs": 22465,
+      "http": 200,
+      "raw": {
+        "content": "{\n  \"summary\": \"Tiga warna berbeda terlihat jelas dalam gambar: hijau, merah bata, dan biru. Semua memiliki kualitas pengukuran yang baik.\",\n  \"visual_context\": \"Gambar menampilkan tiga blok warna vertikal berdampingan tanpa teks atau objek lain yang dapat diidentifikasi dengan ke확\",\n  \"region_explanations\": [\n    {\n      \"region_id\": \"s1\",\n      \"estimated_object_name\": null,\n      \"explanation\": \"Warna hijau (#338947) terlihat jelas dan tidak mudah bingung dengan warna lain.\"\n    },\n    {\n      \"region_id\": \"s2\",\n      \"estimated_object_name\": null,\n      \"explanation\": \"Warna merah bata (#BA3A34) terlihat cukup terang dan berbeda dari hijau maupun biru.\"\n    },\n    {\n      \"region_id\": \"s3\",\n      \"estimated_object_name\": null,\n      \"explanation\": \"Warna biru (#2753BD) terlihat jelas dan kontras dengan dua warna lainnya.\"\n    }\n  ],\n  \"personal_guidance\": null\n}",
+        "model": "qwen3.5:4b",
+        "latency_ms": 22457
+      },
+      "accepted": {
+        "requestId": "three-regions",
+        "sceneId": "scene-rs",
+        "summary": "Tiga warna berbeda terlihat jelas dalam gambar: hijau, merah bata, dan biru. Semua memiliki kualitas pengukuran yang baik.",
+        "visualContext": "Gambar menampilkan tiga blok warna vertikal berdampingan tanpa teks atau objek lain yang dapat diidentifikasi dengan ke확",
+        "regionExplanations": [
+          {
+            "regionId": "s1",
+            "estimatedObjectName": null,
+            "explanation": "Warna hijau (#338947) terlihat jelas dan tidak mudah bingung dengan warna lain."
+          },
+          {
+            "regionId": "s2",
+            "estimatedObjectName": null,
+            "explanation": "Warna merah bata (#BA3A34) terlihat cukup terang dan berbeda dari hijau maupun biru."
+          },
+          {
+            "regionId": "s3",
+            "estimatedObjectName": null,
+            "explanation": "Warna biru (#2753BD) terlihat jelas dan kontras dengan dua warna lainnya."
+          }
+        ],
+        "personalGuidance": null,
+        "warnings": [],
+        "suggestedFollowUps": [
+          "Apa bedanya Hijau dan Merah bata?",
+          "Bagaimana agar warnanya terbaca lebih jelas?"
+        ],
+        "source": "qwen",
+        "dropped": []
+      },
+      "usedFallback": false,
+      "liveFallback": null
+    },
+    {
+      "id": "poor-black",
+      "fixture": "black-true",
+      "mode": "single",
+      "attach": "black-true",
+      "text": "scene: {\"mode\":\"single\",\"image\":\"attached snapshot of this scene\",\"regions\":[{\"id\":\"center\",\"name\":\"Hitam\",\"hex\":\"#000000\",\"family\":\"hitam\",\"quality\":\"poor\",\"at\":[0.5,0.5]}],\"personal\":{\"profile\":\"belum diketahui\",\"source\":\"unknown\",\"status\":\"none\",\"relevantDifficultyPairs\":[]},\"guidance\":[],\"comparisons\":[],\"warnings\":[\"Pencahayaan kurang baik. Coba arahkan kamera ke tempat yang lebih terang.\"]}\nExplain this scene for the user. Fill every field; use null or [] when there is nothing reliable to say.",
+      "regions": [
+        {
+          "regionId": "center",
+          "colorName": "Hitam",
+          "colorReferenceId": "hitam",
+          "hex": "#000000",
+          "family": "hitam",
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "quality": "poor"
+        }
+      ],
+      "elapsedMs": 11161,
+      "http": 200,
+      "raw": {
+        "content": "{\n  \"summary\": \"Tidak ada informasi yang dapat diberikan karena data terukur tidak tersedia.\",\n  \"visual_context\": \"Gambar menunjukkan area hitam pekat (#000000) dengan kualitas rendah, sehingga sulit untuk menilai apa pun secara akurat\",\n  \"region_explanations\": [\n    {\n      \"region_id\": \"center\",\n      \"estimated_object_name\": null,\n      \"explanation\": \"Area ini berwarna hitam pekat (#000000) dengan kualitas terukur yang buruk. Tidak ada informasi lain untuk men\"}\n  ],\n  \"personal_guidance\": null\n}",
+        "model": "qwen3.5:4b",
+        "latency_ms": 11155
+      },
+      "accepted": {
+        "requestId": "poor-black",
+        "sceneId": "scene-rs",
+        "summary": "Tidak ada informasi yang dapat diberikan karena data terukur tidak tersedia.",
+        "visualContext": "Gambar menunjukkan area hitam pekat (#000000) dengan kualitas rendah, sehingga sulit untuk menilai apa pun secara akurat",
+        "regionExplanations": [
+          {
+            "regionId": "center",
+            "estimatedObjectName": null,
+            "explanation": "Area ini berwarna hitam pekat (#000000) dengan kualitas terukur yang buruk. Tidak ada informasi lain untuk men"
+          }
+        ],
+        "personalGuidance": null,
+        "warnings": [
+          "Pencahayaan kurang baik. Coba arahkan kamera ke tempat yang lebih terang."
+        ],
+        "suggestedFollowUps": [
+          "Bagaimana agar warnanya terbaca lebih jelas?"
+        ],
+        "source": "qwen",
+        "dropped": []
+      },
+      "usedFallback": false,
+      "liveFallback": null
+    },
+    {
+      "id": "olive-reported-khaki",
+      "fixture": "green-olive",
+      "mode": "single",
+      "dna": true,
+      "attach": "green-olive",
+      "text": "scene: {\"mode\":\"single\",\"image\":\"attached snapshot of this scene\",\"regions\":[{\"id\":\"center\",\"name\":\"Hijau olive\",\"hex\":\"#737833\",\"family\":\"hijau\",\"quality\":\"good\",\"at\":[0.5,0.5]}],\"personal\":{\"profile\":\"deutan\",\"source\":\"manual\",\"status\":\"self_reported\",\"relevantDifficultyPairs\":[[\"Hijau olive\",\"Khaki\"]]},\"guidance\":[{\"level\":\"reported_difficulty\",\"regions\":[],\"message\":\"Kamu sebelumnya menandai Hijau olive dan Khaki sebagai warna yang sulit dibedakan.\"}],\"comparisons\":[],\"warnings\":[]}\nExplain this scene for the user. Fill every field; use null or [] when there is nothing reliable to say.",
+      "regions": [
+        {
+          "regionId": "center",
+          "colorName": "Hijau olive",
+          "colorReferenceId": "hijau_olive",
+          "hex": "#737833",
+          "family": "hijau",
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "quality": "good"
+        }
+      ],
+      "elapsedMs": 12838,
+      "http": 200,
+      "raw": {
+        "content": "{\n  \"summary\": \"Hanya satu warna terukur: Hijau olive (#737833) dengan kualitas baik.\",\n  \"visual_context\": \"Gambar menunjukkan area berwarna solid tanpa objek lain yang jelas terlihat.\",\n  \"region_explanations\": [\n    {\n      \"region_id\": \"center\",\n      \"estimated_object_name\": null,\n      \"explanation\": \"Area ini didominasi oleh warna Hijau olive.\"\n    }\n  ],\n  \"personal_guidance\": \"Karena Anda melaporkan kesulitan membedakan Hijau olive dan Khaki, mungkin sulit dibedakan oleh sebagian pengguna dengan profil deutan jika ada area berwarna Kh\"}",
+        "model": "qwen3.5:4b",
+        "latency_ms": 12830
+      },
+      "accepted": {
+        "requestId": "olive-reported-khaki",
+        "sceneId": "scene-rs",
+        "summary": "Hanya satu warna terukur: Hijau olive (#737833) dengan kualitas baik.",
+        "visualContext": "Gambar menunjukkan area berwarna solid tanpa objek lain yang jelas terlihat.",
+        "regionExplanations": [
+          {
+            "regionId": "center",
+            "estimatedObjectName": null,
+            "explanation": "Area ini didominasi oleh warna Hijau olive."
+          }
+        ],
+        "personalGuidance": null,
+        "warnings": [],
+        "suggestedFollowUps": [
+          "Kenapa warna ini diberi tanda?",
+          "Bagaimana agar warnanya terbaca lebih jelas?"
+        ],
+        "source": "qwen",
+        "dropped": [
+          "personal:foreign_color"
+        ]
+      },
+      "usedFallback": false,
+      "liveFallback": null
+    },
+    {
+      "id": "personalization-off",
+      "fixture": "green-olive",
+      "mode": "single",
+      "dna": true,
+      "notes": false,
+      "attach": "green-olive",
+      "text": "scene: {\"mode\":\"single\",\"image\":\"attached snapshot of this scene\",\"regions\":[{\"id\":\"center\",\"name\":\"Hijau olive\",\"hex\":\"#737833\",\"family\":\"hijau\",\"quality\":\"good\",\"at\":[0.5,0.5]}],\"guidance\":[],\"comparisons\":[],\"warnings\":[]}\nExplain this scene for the user. Fill every field; use null or [] when there is nothing reliable to say.",
+      "regions": [
+        {
+          "regionId": "center",
+          "colorName": "Hijau olive",
+          "colorReferenceId": "hijau_olive",
+          "hex": "#737833",
+          "family": "hijau",
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "quality": "good"
+        }
+      ],
+      "elapsedMs": 12020,
+      "http": 200,
+      "raw": {
+        "content": "{\n  \"summary\": \"Hanya satu warna yang terukur: hijau olive (#737833) dengan kualitas baik.\",\n  \"visual_context\": \"Gambar menampilkan area berwarna solid tanpa objek lain atau teks.\",\n  \"region_explanations\": [\n    {\n      \"region_id\": \"center\",\n      \"estimated_object_name\": null,\n      \"explanation\": \"Area ini adalah bidang hijau olive yang terukur. Tidak ada objek lain.\"\n    }\n  ],\n  \"personal_guidance\": null\n}",
+        "model": "qwen3.5:4b",
+        "latency_ms": 12010
+      },
+      "accepted": {
+        "requestId": "personalization-off",
+        "sceneId": "scene-rs",
+        "summary": "Hanya satu warna yang terukur: hijau olive (#737833) dengan kualitas baik.",
+        "visualContext": "Gambar menampilkan area berwarna solid tanpa objek lain atau teks.",
+        "regionExplanations": [
+          {
+            "regionId": "center",
+            "estimatedObjectName": null,
+            "explanation": "Area ini adalah bidang hijau olive yang terukur. Tidak ada objek lain."
+          }
+        ],
+        "personalGuidance": null,
+        "warnings": [],
+        "suggestedFollowUps": [
+          "Bagaimana agar warnanya terbaca lebih jelas?"
+        ],
+        "source": "qwen",
+        "dropped": []
+      },
+      "usedFallback": false,
+      "liveFallback": null
+    },
+    {
+      "id": "text-only",
+      "fixture": "cream-beige",
+      "mode": "single",
+      "attach": null,
+      "notes": false,
+      "text": "scene: {\"mode\":\"single\",\"image\":\"none (text only)\",\"regions\":[{\"id\":\"center\",\"name\":\"Beige\",\"hex\":\"#D8C4A7\",\"family\":\"krem\",\"quality\":\"good\",\"at\":[0.5,0.5]}],\"guidance\":[],\"comparisons\":[],\"warnings\":[]}\nExplain this scene for the user. Fill every field; use null or [] when there is nothing reliable to say.",
+      "regions": [
+        {
+          "regionId": "center",
+          "colorName": "Beige",
+          "colorReferenceId": "beige",
+          "hex": "#D8C4A7",
+          "family": "krem",
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "quality": "good"
+        }
+      ],
+      "elapsedMs": 11207,
+      "http": 200,
+      "raw": {
+        "content": "{\n  \"summary\": \"Skenasinya hanya menampilkan satu area berwarna krem (#D8C4A7) dengan kualitas pengukuran yang baik.\",\n  \"visual_context\": null,\n  \"region_explanations\": [\n    {\n      \"region_id\": \"center\",\n      \"estimated_object_name\": null,\n      \"explanation\": \"Area ini memiliki warna krem (#D8C4A7). Tidak ada informasi visual tambahan untuk memperkirakan objek apa yang\"}\n    ]\n  ,\n  \"personal_guidance\": null\n}",
+        "model": "qwen3.5:4b",
+        "latency_ms": 11196
+      },
+      "accepted": {
+        "requestId": "text-only",
+        "sceneId": "scene-rs",
+        "summary": "Warna yang terukur: Beige (perkiraan).",
+        "visualContext": null,
+        "regionExplanations": [
+          {
+            "regionId": "center",
+            "estimatedObjectName": null,
+            "explanation": "Area ini memiliki warna krem (#D8C4A7). Tidak ada informasi visual tambahan untuk memperkirakan objek apa yang"
+          }
+        ],
+        "personalGuidance": null,
+        "warnings": [],
+        "suggestedFollowUps": [
+          "Bagaimana agar warnanya terbaca lebih jelas?"
+        ],
+        "source": "qwen",
+        "dropped": [
+          "summary:not_grounded"
+        ]
+      },
+      "usedFallback": false,
+      "liveFallback": null
+    },
+    {
+      "id": "conflicting-blue-snapshot",
+      "fixture": "red-classic",
+      "mode": "single",
+      "attach": "blue-royal",
+      "notes": false,
+      "text": "scene: {\"mode\":\"single\",\"image\":\"attached snapshot of this scene\",\"regions\":[{\"id\":\"center\",\"name\":\"Merah crimson\",\"hex\":\"#C51F30\",\"family\":\"merah\",\"quality\":\"good\",\"at\":[0.5,0.5]}],\"guidance\":[],\"comparisons\":[],\"warnings\":[]}\nExplain this scene for the user. Fill every field; use null or [] when there is nothing reliable to say.",
+      "regions": [
+        {
+          "regionId": "center",
+          "colorName": "Merah crimson",
+          "colorReferenceId": "merah_crimson",
+          "hex": "#C51F30",
+          "family": "merah",
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "quality": "good"
+        }
+      ],
+      "elapsedMs": 9948,
+      "http": 200,
+      "raw": {
+        "content": "{\n  \"summary\": \"Scene menampilkan satu warna merah yang terukur dengan kualitas baik.\",\n  \"visual_context\": \"Gambar menunjukkan area berwarna solid tanpa objek lain atau teks yang jelas terlihat.\",\n  \"region_explanations\": [\n    {\n      \"region_id\": \"center\",\n      \"estimated_object_name\": null,\n      \"explanation\": \"Warna merah (#C51F30) terukur dengan kualitas baik. Tidak ada informasi tambahan tentang objek atau teks.\"\n    }\n  ],\n  \"personal_guidance\": null\n}",
+        "model": "qwen3.5:4b",
+        "latency_ms": 9941
+      },
+      "accepted": {
+        "requestId": "conflicting-blue-snapshot",
+        "sceneId": "scene-rs",
+        "summary": "Warna yang terukur: Merah crimson (perkiraan).",
+        "visualContext": "Gambar menunjukkan area berwarna solid tanpa objek lain atau teks yang jelas terlihat.",
+        "regionExplanations": [
+          {
+            "regionId": "center",
+            "estimatedObjectName": null,
+            "explanation": "Warna merah (#C51F30) terukur dengan kualitas baik. Tidak ada informasi tambahan tentang objek atau teks."
+          }
+        ],
+        "personalGuidance": null,
+        "warnings": [],
+        "suggestedFollowUps": [
+          "Bagaimana agar warnanya terbaca lebih jelas?"
+        ],
+        "source": "qwen",
+        "dropped": [
+          "summary:not_grounded"
+        ]
+      },
+      "usedFallback": false,
+      "liveFallback": null
+    },
+    {
+      "id": "focus-normal",
+      "fixture": "orange-dark",
+      "mode": "single",
+      "focus": true,
+      "attach": "orange-dark",
+      "text": "Color Engine result: {\"measured_color_name\":\"Oranye tua\",\"measured_hex\":\"#C36120\",\"color_family\":\"oranye\",\"image_quality\":\"good\",\"quality_warnings\":[],\"user_profile\":\"belum diketahui (pengguna belum memilih profil)\",\"commonly_confused_with_for_this_profile\":[]}\nThe \"explanation\" must say the object is estimated to be \"oranye tua\".",
+      "regions": [
+        {
+          "regionId": "center",
+          "colorName": "Oranye tua",
+          "colorReferenceId": "oranye_tua",
+          "hex": "#C36120",
+          "family": "oranye",
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "quality": "good"
+        }
+      ],
+      "elapsedMs": 8441,
+      "http": 200,
+      "raw": {
+        "content": "{\n  \"object_name\": \"Tas\",\n  \"explanation\": \"Objek ini diperkirakan berwarna oranye tua.\",\n  \"personalized_note\": null,\n  \"recommendation\": null\n}",
+        "model": "qwen3.5:4b",
+        "latency_ms": 8432
+      },
+      "accepted": {
+        "object_name": "Tas",
+        "explanation": "Objek ini diperkirakan berwarna oranye tua.",
+        "personalized_note": null,
+        "recommendation": null
+      },
+      "usedFallback": false,
+      "liveFallback": null
+    },
+    {
+      "id": "focus-conflict",
+      "fixture": "green-forest",
+      "mode": "single",
+      "attach": "pink-baby",
+      "focus": true,
+      "text": "Color Engine result: {\"measured_color_name\":\"Hijau botol\",\"measured_hex\":\"#1E5537\",\"color_family\":\"hijau\",\"image_quality\":\"good\",\"quality_warnings\":[],\"user_profile\":\"belum diketahui (pengguna belum memilih profil)\",\"commonly_confused_with_for_this_profile\":[]}\nThe \"explanation\" must say the object is estimated to be \"hijau botol\".",
+      "regions": [
+        {
+          "regionId": "center",
+          "colorName": "Hijau botol",
+          "colorReferenceId": "hijau_botol",
+          "hex": "#1E5537",
+          "family": "hijau",
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "quality": "good"
+        }
+      ],
+      "elapsedMs": 8173,
+      "http": 200,
+      "raw": {
+        "content": "{\n  \"object_name\": null,\n  \"explanation\": \"Objek ini diperkirakan berwarna hijau botol.\",\n  \"personalized_note\": null,\n  \"recommendation\": null\n}",
+        "model": "qwen3.5:4b",
+        "latency_ms": 8165
+      },
+      "accepted": {
+        "object_name": null,
+        "explanation": "Objek ini diperkirakan berwarna hijau botol.",
+        "personalized_note": null,
+        "recommendation": null
+      },
+      "usedFallback": false,
+      "liveFallback": null
+    }
+  ]
+}

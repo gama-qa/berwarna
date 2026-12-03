@@ -425,7 +425,7 @@ export default function LiveScanScreen() {
           Berwarna membutuhkan akses kamera
         </Text>
         <Text style={type.bodySecondary}>
-          Live Scan membaca warna langsung dari kamera di ponselmu. Gambar tidak dikirim ke mana pun dan tidak disimpan.
+          Live Scan membaca warna langsung dari kamera di ponselmu. Gambar langsung tidak dikirim ke mana pun dan tidak disimpan. Foto hanya dikirim ke laptopmu saat kamu menekan Analisis AI.
         </Text>
         {!permission.canRequestPermission ? (
           <Text style={type.bodySecondary}>Izin kamera ditolak. Aktifkan izin kamera untuk Berwarna di pengaturan ponsel.</Text>
@@ -443,61 +443,8 @@ export default function LiveScanScreen() {
 
   return (
     <SafeAreaView style={styles.dark} edges={['top', 'bottom']}>
-      <View style={styles.topBar}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Tutup kamera" onPress={close} style={styles.roundButton}>
-          <Ionicons name="close" size={26} color="#FFFFFF" />
-        </Pressable>
-        <Text style={styles.topTitle} accessibilityRole="header">
-          Pindai warna
-        </Text>
-        {device?.hasTorch ? (
-          <Pressable
-            accessibilityRole="switch"
-            accessibilityLabel="Senter"
-            accessibilityState={{ checked: torch }}
-            onPress={() => {
-              setTorchUsed(true);
-              setTorch((value) => !value);
-            }}
-            style={[styles.roundButton, torch && styles.roundButtonActive]}
-          >
-            <Ionicons name={torch ? 'flashlight' : 'flashlight-outline'} size={22} color={torch ? colors.ink : '#FFFFFF'} />
-          </Pressable>
-        ) : (
-          <View style={styles.roundPlaceholder} />
-        )}
-      </View>
-      <ScanModeSwitch mode="live" />
-      <View style={styles.toggleRow}>
-        <Pressable
-          accessibilityRole="switch"
-          accessibilityLabel="Wilayah warna"
-          accessibilityHint="Menampilkan beberapa wilayah warna sekaligus di kamera"
-          accessibilityState={{ checked: regionsOn }}
-          onPress={() => setRegionsOn((value) => !value)}
-          style={[styles.regionToggle, regionsOn && styles.regionToggleOn]}
-        >
-          <Ionicons name={regionsOn ? 'grid' : 'grid-outline'} size={18} color={regionsOn ? colors.ink : '#FFFFFF'} />
-          <Text style={[type.caption, type.strong, { color: regionsOn ? colors.ink : '#FFFFFF' }]}>
-            Wilayah warna: {regionsOn ? 'Hidup' : 'Mati'}
-          </Text>
-        </Pressable>
-        <Pressable
-          accessibilityRole="switch"
-          accessibilityLabel="Panduan warna personal"
-          accessibilityHint="Menyorot warna yang kamu tandai sulit dibedakan. Sama dengan pengaturan catatan pribadi di My Color DNA."
-          accessibilityState={{ checked: personalOn }}
-          onPress={() => void setPersonalNotes(!personalOn).catch(() => undefined)}
-          style={[styles.regionToggle, personalOn && styles.regionToggleOn]}
-        >
-          <Ionicons name={personalOn ? 'person-circle' : 'person-circle-outline'} size={18} color={personalOn ? colors.ink : '#FFFFFF'} />
-          <Text style={[type.caption, type.strong, { color: personalOn ? colors.ink : '#FFFFFF' }]}>
-            Panduan personal: {personalOn ? 'Hidup' : 'Mati'}
-          </Text>
-        </Pressable>
-      </View>
-
-      <View style={styles.viewport} onLayout={onLayout}>
+      {/* The camera fills the whole screen; every control floats over it and stays small. */}
+      <View style={styles.stage} onLayout={onLayout}>
         {focused && device ? (
           <Camera
             ref={cameraRef}
@@ -522,126 +469,174 @@ export default function LiveScanScreen() {
           <TargetBox box={box} />
         ) : null}
 
-        <View style={styles.statusChip} accessible accessibilityLabel={paused ? 'Pemindaian dijeda' : analyzing ? 'Pemindaian langsung aktif' : 'Kamera belum aktif'}>
-          <Ionicons name={paused ? 'pause' : analyzing ? 'radio-outline' : 'time-outline'} size={16} color="#FFFFFF" />
-          <Text style={styles.statusText}>
-            {paused ? 'Dijeda' : analyzing ? (regionsOn ? 'Langsung · Wilayah' : 'Langsung') : 'Menyiapkan'}
-          </Text>
-        </View>
-
         {!started && !problem ? (
           <View style={styles.busy} accessibilityLiveRegion="polite">
             <ActivityIndicator color="#FFFFFF" />
             <Text style={styles.busyText}>Menyiapkan kamera…</Text>
           </View>
         ) : null}
-      </View>
 
-      <View style={styles.bottom}>
-        <View style={regionsOn ? styles.regionSlot : undefined}>
-        {problem ? (
-          <View style={styles.error} accessibilityLiveRegion="assertive">
-            <Ionicons name="alert-circle" size={20} color="#FFFFFF" />
-            <Text style={styles.errorText}>
-              {problem}
-              {error && !started ? ` (${error.slice(0, 140)})` : ''}
-            </Text>
-          </View>
-        ) : showRegions ? (
-          <ScrollView showsVerticalScrollIndicator={false} style={styles.regionScroll}>
-            <RegionPanel regions={shown} selectedId={selected?.trackingId ?? null} onSelect={setSelectedId} guidance={guidance} />
-          </ScrollView>
-        ) : (
-          <View
-            style={styles.card}
-            accessible
-            accessibilityLabel={
-              result
-                ? `Warna ${result.color_name}, perkiraan.${label.state === 'uncertain' ? ' Hasil kurang pasti.' : ''}${singleGuidance ? ` ${singleGuidance.message}` : ''}`
-                : label.state === 'poor'
-                  ? (label.warning ?? 'Belum bisa mengukur warna.')
-                  : waiting
-                    ? 'Mengukur warna'
-                    : 'Arahkan kamera ke warna yang ingin kamu kenali.'
-            }
-          >
-            {result ? (
-              <>
-                <View style={styles.resultRow}>
-                  <View style={[styles.swatch, { backgroundColor: result.measured_hex }]} />
-                  <View style={styles.resultText}>
-                    <Text style={styles.colorName} numberOfLines={2}>
-                      {result.color_name}
-                    </Text>
-                    <Text style={type.caption}>
-                      Perkiraan · {result.measured_hex} · kelompok {result.family}
-                    </Text>
-                  </View>
-                </View>
-                {label.state === 'uncertain' ? (
-                  <>
-                    <QualityBadge level="uncertain" />
-                    {label.warning ? <Text style={type.caption}>{label.warning}</Text> : null}
-                  </>
-                ) : null}
-                <GuidanceNote guidance={singleGuidance ? [singleGuidance] : []} />
-              </>
-            ) : label.state === 'poor' ? (
-              <View style={styles.poorRow}>
-                <Ionicons name="alert-circle-outline" size={24} color={colors.error} />
-                <Text style={[type.body, styles.resultText]}>{label.warning ?? 'Belum bisa mengukur warna.'}</Text>
-              </View>
+        <View style={styles.top} pointerEvents="box-none">
+          <View style={styles.topRow}>
+            <Pressable accessibilityRole="button" accessibilityLabel="Tutup kamera" onPress={close} hitSlop={4} style={styles.roundButton}>
+              <Ionicons name="close" size={22} color="#FFFFFF" />
+            </Pressable>
+            <ScanModeSwitch mode="live" compact />
+            {device?.hasTorch ? (
+              <Pressable
+                accessibilityRole="switch"
+                accessibilityLabel="Senter"
+                accessibilityState={{ checked: torch }}
+                hitSlop={4}
+                onPress={() => {
+                  setTorchUsed(true);
+                  setTorch((value) => !value);
+                }}
+                style={[styles.roundButton, torch && styles.roundButtonActive]}
+              >
+                <Ionicons name={torch ? 'flashlight' : 'flashlight-outline'} size={20} color={torch ? colors.ink : '#FFFFFF'} />
+              </Pressable>
             ) : (
-              <View style={styles.poorRow}>
-                {waiting ? <ActivityIndicator color={colors.ink} /> : <Ionicons name="scan-outline" size={24} color={colors.ink} />}
-                <Text style={[type.body, type.strong, styles.resultText]}>
-                  {waiting ? 'Mengukur warna…' : 'Arahkan kamera ke warna yang ingin kamu kenali.'}
-                </Text>
-              </View>
+              <View style={styles.roundButton} />
             )}
           </View>
-        )}
-
+          <View style={styles.chipRow} pointerEvents="box-none">
+            <Pressable
+              accessibilityRole="switch"
+              accessibilityLabel="Wilayah warna"
+              accessibilityHint="Menampilkan beberapa wilayah warna sekaligus di kamera"
+              accessibilityState={{ checked: regionsOn }}
+              onPress={() => setRegionsOn((value) => !value)}
+              style={[styles.chip, regionsOn && styles.chipOn]}
+            >
+              <Ionicons name={regionsOn ? 'checkmark' : 'grid-outline'} size={16} color={regionsOn ? colors.ink : '#FFFFFF'} />
+              <Text style={[styles.chipText, { color: regionsOn ? colors.ink : '#FFFFFF' }]}>Wilayah</Text>
+            </Pressable>
+            <Pressable
+              accessibilityRole="switch"
+              accessibilityLabel="Panduan warna personal"
+              accessibilityHint="Menyorot warna yang kamu tandai sulit dibedakan. Sama dengan pengaturan catatan pribadi di My Color DNA."
+              accessibilityState={{ checked: personalOn }}
+              onPress={() => void setPersonalNotes(!personalOn).catch(() => undefined)}
+              style={[styles.chip, personalOn && styles.chipOn]}
+            >
+              <Ionicons name={personalOn ? 'checkmark' : 'person-circle-outline'} size={16} color={personalOn ? colors.ink : '#FFFFFF'} />
+              <Text style={[styles.chipText, { color: personalOn ? colors.ink : '#FFFFFF' }]}>Personal</Text>
+            </Pressable>
+            {paused ? (
+              <View style={styles.pausedChip} accessible accessibilityLabel="Pemindaian dijeda">
+                <Ionicons name="pause" size={14} color="#FFFFFF" />
+                <Text style={styles.chipText}>Dijeda</Text>
+              </View>
+            ) : null}
+          </View>
         </View>
-        {regionsOn && !showRegions && !problem ? (
-          <Text style={styles.hintCaption}>Mencari wilayah warna… Titik bidik tetap bisa dipakai.</Text>
-        ) : null}
 
-        <View style={styles.actions}>
-          <Button
-            label={paused ? 'Lanjutkan' : 'Jeda'}
-            icon={paused ? 'play' : 'pause'}
-            variant="inverse"
-            disabled={!!problem}
-            onPress={togglePause}
-            style={styles.flex}
-          />
-          <Button
-            label={speaking ? 'Hentikan' : 'Bacakan'}
-            icon={speaking ? 'stop' : 'volume-high-outline'}
-            disabled={!speakText}
-            onPress={speak}
-            style={styles.flex}
-          />
+        <View style={styles.panel}>
+          {problem ? (
+            <>
+              <View style={styles.error} accessibilityLiveRegion="assertive">
+                <Ionicons name="alert-circle" size={20} color="#FFFFFF" />
+                <Text style={styles.errorText}>
+                  {problem}
+                  {error && !started ? ` (${error.slice(0, 140)})` : ''}
+                </Text>
+              </View>
+              <Button label="Pakai Focus Scan" icon="camera-outline" variant="secondary" compact onPress={toFocusScan} />
+            </>
+          ) : (
+            <>
+              {showRegions ? (
+                <ScrollView showsVerticalScrollIndicator={false} style={styles.regionScroll}>
+                  <RegionPanel regions={shown} selectedId={selected?.trackingId ?? null} onSelect={setSelectedId} guidance={guidance} />
+                </ScrollView>
+              ) : (
+                <View
+                  style={styles.summary}
+                  accessible
+                  accessibilityLabel={
+                    result
+                      ? `Warna ${result.color_name}, perkiraan.${label.state === 'uncertain' ? ' Hasil kurang pasti.' : ''}${singleGuidance ? ` ${singleGuidance.message}` : ''}`
+                      : label.state === 'poor'
+                        ? (label.warning ?? 'Belum bisa mengukur warna.')
+                        : waiting
+                          ? 'Mengukur warna'
+                          : 'Arahkan kamera ke warna yang ingin kamu kenali.'
+                  }
+                >
+                  {result ? (
+                    <>
+                      <View style={styles.resultRow}>
+                        <View style={[styles.swatch, { backgroundColor: result.measured_hex }]} />
+                        <View style={styles.resultText}>
+                          <Text style={styles.colorName} numberOfLines={2}>
+                            {result.color_name}
+                          </Text>
+                          <Text style={type.caption} numberOfLines={1}>
+                            Perkiraan · {result.measured_hex} · {result.family}
+                          </Text>
+                        </View>
+                        {label.state === 'uncertain' ? <QualityBadge level="uncertain" /> : null}
+                      </View>
+                      {label.state === 'uncertain' && label.warning ? <Text style={type.caption}>{label.warning}</Text> : null}
+                      <GuidanceNote guidance={singleGuidance ? [singleGuidance] : []} />
+                    </>
+                  ) : label.state === 'poor' ? (
+                    <View style={styles.poorRow}>
+                      <Ionicons name="alert-circle-outline" size={22} color={colors.error} />
+                      <Text style={[type.body, styles.resultText]}>{label.warning ?? 'Belum bisa mengukur warna.'}</Text>
+                    </View>
+                  ) : (
+                    <View style={styles.poorRow}>
+                      {waiting ? <ActivityIndicator color={colors.ink} /> : <Ionicons name="scan-outline" size={22} color={colors.ink} />}
+                      <Text style={[type.body, type.strong, styles.resultText]}>
+                        {waiting ? 'Mengukur warna…' : regionsOn ? 'Mencari wilayah warna… Titik bidik tetap bisa dipakai.' : 'Arahkan kamera ke warna yang ingin kamu kenali.'}
+                      </Text>
+                    </View>
+                  )}
+                </View>
+              )}
+
+              <View style={styles.controls}>
+                <Button
+                  label={
+                    ai.state.phase === 'processing'
+                      ? 'Menganalisis…'
+                      : ai.state.insight
+                        ? aiStale
+                          ? 'Analisis sebelumnya'
+                          : 'Lihat analisis'
+                        : 'Analisis AI'
+                  }
+                  icon="sparkles-outline"
+                  variant="dark"
+                  compact
+                  disabled={!started}
+                  onPress={() => (ai.state.phase === 'idle' ? void ai.analyze() : ai.open())}
+                  style={styles.flex}
+                />
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={paused ? 'Lanjutkan pemindaian' : 'Jeda pemindaian'}
+                  onPress={togglePause}
+                  style={[styles.iconButton, paused && styles.iconButtonOn]}
+                >
+                  <Ionicons name={paused ? 'play' : 'pause'} size={22} color={colors.ink} />
+                </Pressable>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={speaking ? 'Hentikan suara' : 'Bacakan hasil'}
+                  accessibilityState={{ disabled: !speakText }}
+                  disabled={!speakText}
+                  onPress={speak}
+                  style={[styles.iconButton, speaking && styles.iconButtonOn, !speakText && styles.iconButtonOff]}
+                >
+                  <Ionicons name={speaking ? 'stop' : 'volume-high-outline'} size={22} color={colors.ink} />
+                </Pressable>
+              </View>
+            </>
+          )}
         </View>
-        {!problem ? (
-          <Button
-            label={
-              ai.state.phase === 'processing'
-                ? 'Menganalisis… (lihat)'
-                : ai.state.insight
-                  ? aiStale
-                    ? 'Hasil analisis sebelumnya'
-                    : 'Lihat analisis AI'
-                  : 'Analisis dengan AI'
-            }
-            icon="sparkles-outline"
-            variant="secondary"
-            disabled={!started}
-            onPress={() => (ai.state.phase === 'idle' ? void ai.analyze() : ai.open())}
-          />
-        ) : null}
-        {problem ? <Button label="Pakai Focus Scan" icon="camera-outline" variant="secondary" onPress={toFocusScan} /> : null}
       </View>
       <AiInsightSheet
         state={ai.state}
@@ -659,35 +654,37 @@ export default function LiveScanScreen() {
   );
 }
 
+const SCRIM = 'rgba(0,0,0,0.5)';
+const BUTTON = 44;
+
 const styles = StyleSheet.create({
   dark: { flex: 1, backgroundColor: colors.camera },
-  topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
-  topTitle: { ...type.button, color: '#FFFFFF' },
-  roundButton: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.14)' },
-  roundPlaceholder: { width: MIN_TOUCH, height: MIN_TOUCH },
+  stage: { flex: 1, overflow: 'hidden', backgroundColor: '#000000' },
+  top: { position: 'absolute', top: 0, left: 0, right: 0, paddingHorizontal: spacing.sm, paddingTop: spacing.sm, gap: spacing.sm },
+  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  roundButton: { width: BUTTON, height: BUTTON, borderRadius: BUTTON / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: SCRIM },
   roundButtonActive: { backgroundColor: colors.primary },
-  toggleRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: spacing.xs, paddingHorizontal: spacing.sm, marginTop: spacing.xs },
-  regionToggle: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, minHeight: MIN_TOUCH - 8, paddingHorizontal: spacing.md, borderRadius: radius.pill, backgroundColor: 'rgba(255,255,255,0.14)' },
-  regionToggleOn: { backgroundColor: colors.primary },
-  // stable height while regions come and go, so the camera view does not jump (and the grid keeps its aspect)
-  // Fixed height (the panel scrolls inside): opening the details must never shrink the camera view.
-  regionSlot: { height: 232, justifyContent: 'center' },
-  regionScroll: { flexGrow: 0 },
-  viewport: { flex: 1, overflow: 'hidden', backgroundColor: '#000000', marginHorizontal: spacing.sm, marginTop: spacing.sm, borderRadius: radius.lg },
-  statusChip: { position: 'absolute', top: spacing.sm, left: spacing.sm, flexDirection: 'row', alignItems: 'center', gap: spacing.xs, paddingHorizontal: spacing.ms, paddingVertical: 6, borderRadius: radius.pill, backgroundColor: colors.scrim },
-  statusText: { ...type.caption, ...type.strong, color: '#FFFFFF' },
+  chipRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 36, paddingHorizontal: spacing.ms, borderRadius: radius.pill, backgroundColor: SCRIM },
+  chipOn: { backgroundColor: colors.primary },
+  chipText: { ...type.caption, ...type.strong, color: '#FFFFFF' },
+  pausedChip: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 36, paddingHorizontal: spacing.ms, borderRadius: radius.pill, backgroundColor: colors.error },
   busy: { ...StyleSheet.absoluteFill, backgroundColor: colors.scrim, alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
   busyText: { ...type.body, color: '#FFFFFF' },
-  bottom: { paddingHorizontal: spacing.md, paddingTop: spacing.md, paddingBottom: spacing.md, gap: spacing.sm },
-  card: { backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.md, gap: spacing.sm, minHeight: 88, justifyContent: 'center' },
-  resultRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  // One compact card at the bottom: the result, then a single row of controls.
+  panel: { position: 'absolute', left: spacing.sm, right: spacing.sm, bottom: spacing.sm, gap: spacing.sm, padding: spacing.ms, borderRadius: radius.lg, backgroundColor: 'rgba(255,255,255,0.96)' },
+  summary: { gap: spacing.xs, justifyContent: 'center', minHeight: 52 },
+  regionScroll: { maxHeight: 190, flexGrow: 0 },
+  resultRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.ms },
   resultText: { flex: 1, gap: 2 },
   poorRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  swatch: { width: 56, height: 56, borderRadius: radius.md, borderWidth: 2, borderColor: colors.ink },
-  colorName: { ...type.title, color: colors.ink },
+  swatch: { width: 44, height: 44, borderRadius: radius.sm, borderWidth: 2, borderColor: colors.ink },
+  colorName: { ...type.section, color: colors.ink },
   error: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, backgroundColor: colors.error, paddingVertical: spacing.sm, paddingHorizontal: spacing.md, borderRadius: radius.md },
   errorText: { ...type.body, color: '#FFFFFF', flexShrink: 1 },
-  actions: { flexDirection: 'row', gap: spacing.sm },
-  hintCaption: { ...type.caption, color: 'rgba(255,255,255,0.82)', textAlign: 'center' },
+  controls: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  iconButton: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.canvas },
+  iconButtonOn: { backgroundColor: colors.primary },
+  iconButtonOff: { opacity: 0.4 },
   flex: { flex: 1 },
 });
